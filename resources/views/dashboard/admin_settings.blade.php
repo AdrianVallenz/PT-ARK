@@ -1,0 +1,175 @@
+@extends('layouts.admin')
+
+@section('title', 'Panel Admin - Pengaturan')
+
+@section('content')
+<section class="py-20 relative bg-grid-pattern dark:bg-grid-pattern bg-grid-pattern-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Sidebar Navigation -->
+            <div class="col-span-1 lg:col-span-3">
+                <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/60 p-6 shadow-xl sticky top-24 bg-black/45">
+                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-800/60">
+                        <div class="w-10 h-10 rounded-full bg-brand-red flex items-center justify-center text-white font-extrabold text-sm">A</div>
+                        <div>
+                            <h4 class="font-bold text-slate-100 dark:text-slate-100 text-slate-900 text-sm">Administrator</h4>
+                            <span class="text-[9px] uppercase tracking-wider text-brand-red font-semibold">Tingkat Tertinggi</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-2 text-xs">
+                        <li>
+                            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg border border-slate-800/50 text-slate-300 dark:text-slate-300 text-slate-700 hover:border-brand-red hover:text-brand-red transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"></path></svg>
+                                <span>Ringkasan</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.products') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg border border-slate-800/50 text-slate-300 dark:text-slate-300 text-slate-700 hover:border-brand-red hover:text-brand-red transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                <span>Kelola Produk</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.inbox') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg border border-slate-800/50 text-slate-300 dark:text-slate-300 text-slate-700 hover:border-brand-red hover:text-brand-red transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                <span>Kotak Masuk</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.settings') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-brand-red text-white font-bold transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                <span>Pengaturan Web</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Main Panel: Settings Form -->
+            <div class="col-span-1 lg:col-span-9 space-y-8 animate-fade-in-up">
+                
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-100 dark:text-slate-100 text-slate-900 uppercase">Pengaturan Website</h2>
+                    <p class="text-xs text-brand-light-grey">Sesuaikan parameter profil perusahaan, media homepage, dan proteksi cloud storage</p>
+                </div>
+
+                <form method="POST" action="{{ route('admin.settings.update') }}" class="space-y-6 text-xs text-brand-light-grey">
+                    @csrf
+
+                    <!-- Cloud Shield settings Card -->
+                    <div class="glass-card dark:glass-card glass-card-light rounded-xl border border-slate-800/80 p-6 bg-black/35 shadow-lg relative overflow-hidden">
+                        <div class="absolute -top-12 -right-12 w-24 h-24 bg-brand-red/10 rounded-full blur-2xl"></div>
+                        <h3 class="text-lg font-bold text-slate-100 dark:text-slate-100 text-slate-900 mb-4 border-b border-slate-800/50 pb-2 uppercase flex items-center gap-2">
+                            <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                            <span>Proteksi File & Penyimpanan Cloud</span>
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-2">Driver Penyimpanan (Storage Driver) *</label>
+                                <select name="storage_disk" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm bg-slate-900 focus:outline-none focus:border-brand-red" onchange="toggleAwsFields(this.value)">
+                                    <option value="public" {{ $settings['storage_disk'] === 'public' ? 'selected' : '' }}>Local Storage (Lokal Server - folder public/storage)</option>
+                                    <option value="s3" {{ $settings['storage_disk'] === 's3' ? 'selected' : '' }}>Cloud Storage (Amazon S3 / Google Cloud / Cloudinary)</option>
+                                </select>
+                                <span class="text-[10px] text-brand-light-grey mt-1 block">Rekomendasi: Gunakan **Cloud Storage** di produksi untuk mencegah modifikasi file pada server lokal oleh hacker (*shell upload restriction*).</span>
+                            </div>
+
+                            <div id="aws-fields" class="{{ $settings['storage_disk'] === 's3' ? '' : 'hidden' }} space-y-4 pt-2 border-t border-slate-800/50">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Nama Cloud Bucket Name (AWS_BUCKET)</label>
+                                        <input type="text" name="aws_bucket" value="{{ $settings['aws_bucket'] }}" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                                    </div>
+                                    <div>
+                                        <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Cloud Region (AWS_DEFAULT_REGION)</label>
+                                        <input type="text" name="aws_region" value="{{ $settings['aws_region'] }}" placeholder="ap-southeast-3 (Jakarta)" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                                    </div>
+                                </div>
+                                <div class="p-3 bg-brand-red/5 border border-brand-red/20 rounded-lg text-[10px] leading-relaxed text-brand-red">
+                                    <strong>Catatan:</strong> Pastikan Anda telah memasukkan `AWS_ACCESS_KEY_ID` dan `AWS_SECRET_ACCESS_KEY` yang valid di berkas `.env` server Anda agar integrasi berjalan lancar.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profil Perusahaan & Homepage Details -->
+                    <div class="glass-card dark:glass-card glass-card-light rounded-xl border border-slate-800/80 p-6 bg-black/35 shadow-lg">
+                        <h3 class="text-lg font-bold text-slate-100 dark:text-slate-100 text-slate-900 mb-4 border-b border-slate-800/50 pb-2 uppercase">Profil Perusahaan & Landing Page</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Jargon Utama (Tagline Homepage)</label>
+                                    <input type="text" name="tagline" value="{{ $settings['tagline'] }}" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                                </div>
+                                <div>
+                                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Video Latar Belakang Hero (URL MP4)</label>
+                                    <input type="url" name="hero_video_url" value="{{ $settings['hero_video_url'] }}" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Deskripsi Singkat Homepage</label>
+                                <textarea name="company_description" rows="3" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">{{ $settings['company_description'] }}</textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Alamat Kontak</label>
+                                    <input type="text" name="address" value="{{ $settings['address'] }}" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                                </div>
+                                <div>
+                                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Email Kontak</label>
+                                    <input type="email" name="email" value="{{ $settings['email'] }}" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                                </div>
+                                <div>
+                                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Nomor Telepon Kontak</label>
+                                    <input type="text" name="phone" value="{{ $settings['phone'] }}" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Sejarah Detail (Halaman About)</label>
+                                <textarea name="about_text" rows="4" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">{{ $settings['about_text'] }}</textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Visi Perusahaan</label>
+                                    <textarea name="vision" rows="3" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">{{ $settings['vision'] }}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Misi Perusahaan</label>
+                                    <textarea name="mission" rows="3" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">{{ $settings['mission'] }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="w-full py-3.5 bg-brand-red hover:bg-brand-red-dark text-white rounded-lg font-bold tracking-wide uppercase transition duration-300 shadow-lg glow-red-hover flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+                        <span>Simpan Semua Pengaturan</span>
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    function toggleAwsFields(val) {
+        const fields = document.getElementById('aws-fields');
+        if (val === 's3') {
+            fields.classList.remove('hidden');
+        } else {
+            fields.classList.add('hidden');
+        }
+    }
+</script>
+@endsection
