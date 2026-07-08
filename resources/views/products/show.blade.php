@@ -32,8 +32,8 @@
                     <div class="flex gap-3">
                         <svg class="w-5 h-5 text-brand-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                         <div>
-                            <h4 class="text-xs font-bold text-slate-100 dark:text-slate-100 text-slate-900 uppercase">Cloud storage shield active</h4>
-                            <p class="text-[10px] text-brand-light-grey mt-1">
+                            <h4 class="text-xs font-bold text-black dark:text-white uppercase">Cloud storage shield active</h4>
+                            <p class="text-[10px] text-black dark:text-brand-light-grey mt-1">
                                 File gambar dan spesifikasi teknis produk ini dilayani dari CDN Cloud Storage aman yang terisolasi sepenuhnya dari server operasional utama PT ARK.
                             </p>
                         </div>
@@ -45,21 +45,21 @@
             <div class="col-span-1 lg:col-span-7">
                 <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/80 p-8 sm:p-12 shadow-xl">
                     <span class="text-xs font-bold tracking-widest text-brand-red uppercase">Detail Solusi ITS</span>
-                    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 dark:text-slate-100 text-slate-900 mt-2 uppercase">{{ $product->title }}</h1>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-black dark:text-white mt-2 uppercase">{{ $product->title }}</h1>
                     
                     <div class="mt-8 border-t border-slate-800/50 pt-8">
-                        <h3 class="text-lg font-bold text-slate-200 dark:text-slate-200 text-slate-800 mb-3">Deskripsi Produk</h3>
-                        <div class="text-sm text-brand-light-grey leading-relaxed space-y-4">
+                        <h3 class="text-lg font-bold text-black dark:text-white mb-3">Deskripsi Produk</h3>
+                        <div class="text-sm text-black dark:text-brand-light-grey leading-relaxed space-y-4">
                             {!! nl2br(e($product->description)) !!}
                         </div>
                     </div>
 
                     @if(count($product->features_array) > 0)
                         <div class="mt-8 border-t border-slate-800/50 pt-8">
-                            <h3 class="text-lg font-bold text-slate-200 dark:text-slate-200 text-slate-800 mb-4">Fitur Utama & Spesifikasi</h3>
+                            <h3 class="text-lg font-bold text-black dark:text-white mb-4">Fitur Utama & Spesifikasi</h3>
                             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 @foreach($product->features_array as $feature)
-                                    <li class="flex items-start gap-2.5 text-xs text-brand-light-grey">
+                                    <li class="flex items-start gap-2.5 text-xs text-black dark:text-brand-light-grey">
                                         <svg class="w-4.5 h-4.5 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                                         <span>{{ $feature }}</span>
                                     </li>
@@ -73,7 +73,7 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                             <span>Ajukan Penawaran / Kemitraan</span>
                         </a>
-                        <a href="https://marktel.co.id/" target="_blank" class="px-6 py-3 rounded-lg border border-slate-800 hover:border-brand-red text-slate-300 hover:text-white text-xs font-bold uppercase tracking-wider transition">
+                        <a href="https://marktel.co.id/" target="_blank" class="px-6 py-3 rounded-lg border border-slate-800 hover:border-brand-red text-black dark:text-slate-300 hover:text-brand-red text-xs font-bold uppercase tracking-wider transition">
                             Kunjungi PT Marktel
                         </a>
                     </div>

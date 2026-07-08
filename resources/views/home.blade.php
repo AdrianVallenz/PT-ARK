@@ -19,11 +19,11 @@
     <!-- Hero Content -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 text-left pt-12">
         <div class="max-w-3xl animate-fade-in-up">
-            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight uppercase font-sans" data-i18n="hero.tagline">
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight uppercase font-sans text-white dark:text-white" data-i18n="hero.tagline">
                 {{ $tagline }}
             </h1>
 
-            <p class="mt-6 text-base sm:text-lg text-slate-200 dark:text-slate-200 text-slate-800 leading-relaxed font-light" data-i18n="hero.description">
+            <p class="mt-6 text-base sm:text-lg text-white dark:text-slate-200 leading-relaxed font-light" data-i18n="hero.description">
                 {{ $description }}
             </p>
 
@@ -32,7 +32,7 @@
                     <span data-i18n="hero.explore">Jelajahi Solusi</span>
                     <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </a>
-                <a href="{{ route('contact') }}" class="px-8 py-4 rounded-lg border border-slate-700/60 hover:border-brand-red dark:hover:bg-slate-800/35 hover:bg-slate-200 text-slate-300 dark:text-slate-300 text-slate-800 font-bold tracking-wide uppercase transition" data-i18n="hero.contact">
+                <a href="{{ route('contact') }}" class="px-8 py-4 rounded-lg border border-slate-700/60 hover:border-brand-red dark:hover:bg-slate-800/35 hover:bg-slate-200 text-white dark:text-slate-300 font-bold tracking-wide uppercase transition" data-i18n="hero.contact">
                     Hubungi Kami
                 </a>
             </div>
@@ -50,7 +50,7 @@
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                 </div>
                 <div class="text-5xl font-black text-brand-red mb-2">100+</div>
-                <div class="text-sm font-semibold text-slate-300 dark:text-slate-300 text-slate-700 uppercase tracking-wider" data-i18n="stats.cities">Kota Kerjasama</div>
+                <div class="text-sm font-semibold text-black dark:text-slate-300 uppercase tracking-wider" data-i18n="stats.cities">Kota Kerjasama</div>
             </div>
 
             <!-- Companies Card -->
@@ -59,7 +59,7 @@
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
                 </div>
                 <div class="text-5xl font-black text-brand-red mb-2">50+</div>
-                <div class="text-sm font-semibold text-slate-300 dark:text-slate-300 text-slate-700 uppercase tracking-wider" data-i18n="stats.companies">Perusahaan Kerjasama</div>
+                <div class="text-sm font-semibold text-black dark:text-slate-300 uppercase tracking-wider" data-i18n="stats.companies">Perusahaan Kerjasama</div>
             </div>
 
             <!-- Systems Card -->
@@ -68,7 +68,7 @@
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                 </div>
                 <div class="text-5xl font-black text-brand-red mb-2">100+</div>
-                <div class="text-sm font-semibold text-slate-300 dark:text-slate-300 text-slate-700 uppercase tracking-wider" data-i18n="stats.systems">Sistem ITS Terpasang</div>
+                <div class="text-sm font-semibold text-black dark:text-slate-300 uppercase tracking-wider" data-i18n="stats.systems">Sistem ITS Terpasang</div>
             </div>
         </div>
     </div>
@@ -79,7 +79,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
             <span class="text-brand-red font-bold text-sm tracking-wider uppercase">Real-Time Data</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3 text-slate-100 dark:text-slate-100 text-slate-900 uppercase" data-i18n="monitoring.title">LIVE MONITORING PROJECT</h2>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3 text-black dark:text-slate-100 uppercase" data-i18n="monitoring.title">LIVE MONITORING PROJECT</h2>
             <p class="text-sm text-brand-light-grey mt-4 leading-relaxed">
                 Pantau progress project ITS kami secara real-time dengan data yang diperbarui setiap detik.
             </p>
@@ -90,7 +90,7 @@
                 <!-- Active Projects -->
                 <div class="text-center p-6 rounded-xl bg-brand-red/5 border border-brand-red/20">
                     <div class="text-4xl font-black text-brand-red mb-2" id="active-projects">24</div>
-                    <div class="text-xs font-semibold text-slate-300 dark:text-slate-300 text-slate-700 uppercase tracking-wider" data-i18n="monitoring.active">Project Aktif</div>
+                    <div class="text-xs font-semibold text-black dark:text-slate-300 uppercase tracking-wider" data-i18n="monitoring.active">Project Aktif</div>
                     <div class="mt-2 flex items-center justify-center gap-1">
                         <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
                         <span class="text-[10px] text-green-400">Live</span>
@@ -99,20 +99,20 @@
 
                 <!-- Completed Projects -->
                 <div class="text-center p-6 rounded-xl bg-brand-black/40 border border-slate-800/50">
-                    <div class="text-4xl font-black text-slate-100 dark:text-slate-100 text-slate-900 mb-2" id="completed-projects">156</div>
-                    <div class="text-xs font-semibold text-slate-300 dark:text-slate-300 text-slate-700 uppercase tracking-wider" data-i18n="monitoring.completed">Project Selesai</div>
+                    <div class="text-4xl font-black text-black dark:text-slate-100 mb-2" id="completed-projects">156</div>
+                    <div class="text-xs font-semibold text-black dark:text-slate-300 uppercase tracking-wider" data-i18n="monitoring.completed">Project Selesai</div>
                 </div>
 
                 <!-- In Progress -->
                 <div class="text-center p-6 rounded-xl bg-brand-black/40 border border-slate-800/50">
                     <div class="text-4xl font-black text-yellow-500 mb-2" id="in-progress-projects">18</div>
-                    <div class="text-xs font-semibold text-slate-300 dark:text-slate-300 text-slate-700 uppercase tracking-wider" data-i18n="monitoring.inProgress">Sedang Berjalan</div>
+                    <div class="text-xs font-semibold text-black dark:text-slate-300 uppercase tracking-wider" data-i18n="monitoring.inProgress">Sedang Berjalan</div>
                 </div>
 
                 <!-- Pending -->
                 <div class="text-center p-6 rounded-xl bg-brand-black/40 border border-slate-800/50">
                     <div class="text-4xl font-black text-slate-400 mb-2" id="pending-projects">6</div>
-                    <div class="text-xs font-semibold text-slate-300 dark:text-slate-300 text-slate-700 uppercase tracking-wider" data-i18n="monitoring.pending">Menunggu</div>
+                    <div class="text-xs font-semibold text-black dark:text-slate-300 uppercase tracking-wider" data-i18n="monitoring.pending">Menunggu</div>
                 </div>
             </div>
 
@@ -120,7 +120,7 @@
             <div class="mt-8 space-y-4">
                 <div>
                     <div class="flex justify-between text-xs mb-1">
-                        <span class="text-slate-300 dark:text-slate-300 text-slate-700">Project Completion Rate</span>
+                        <span class="text-black dark:text-slate-300">Project Completion Rate</span>
                         <span class="text-brand-red font-semibold">87%</span>
                     </div>
                     <div class="w-full bg-slate-800 rounded-full h-2">
@@ -129,7 +129,7 @@
                 </div>
                 <div>
                     <div class="flex justify-between text-xs mb-1">
-                        <span class="text-slate-300 dark:text-slate-300 text-slate-700">On-Time Delivery</span>
+                        <span class="text-black dark:text-slate-300">On-Time Delivery</span>
                         <span class="text-green-500 font-semibold">94%</span>
                     </div>
                     <div class="w-full bg-slate-800 rounded-full h-2">
@@ -305,7 +305,7 @@
                             @endif
                         </div>
 
-                        <h3 class="text-xl font-bold text-slate-100 dark:text-slate-100 text-slate-900 group-hover:text-brand-red transition-colors">{{ $product->title }}</h3>
+                        <h3 class="text-xl font-bold text-black dark:text-slate-100 group-hover:text-brand-red transition-colors">{{ $product->title }}</h3>
                         <p class="text-xs text-brand-light-grey mt-3 line-clamp-3 leading-relaxed">
                             {{ strip_tags($product->description) }}
                         </p>
@@ -313,7 +313,7 @@
 
                     <div class="mt-6 pt-4 border-t border-slate-800/50 flex justify-between items-center">
                         <span class="text-[10px] text-brand-red uppercase font-semibold tracking-wider">Terintegrasi Cloud</span>
-                        <a href="{{ route('products.show', $product->slug) }}" class="text-xs font-semibold text-white dark:text-white text-brand-black hover:text-brand-red dark:hover:text-brand-red flex items-center gap-1 group/btn">
+                        <a href="{{ route('products.show', $product->slug) }}" class="text-xs font-semibold text-black dark:text-white hover:text-brand-red dark:hover:text-brand-red flex items-center gap-1 group/btn">
                             <span>Detail Selengkapnya</span>
                             <svg class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                         </a>
@@ -389,7 +389,7 @@
                 <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-brand-red to-brand-dark-grey flex items-center justify-center mb-4">
                     <span class="text-3xl font-bold text-white">DM</span>
                 </div>
-                <h3 class="text-lg font-bold text-slate-100 dark:text-slate-100 text-slate-900">Dimes</h3>
+                <h3 class="text-lg font-bold text-black dark:text-slate-100">Dimes</h3>
                 <p class="text-xs text-brand-red uppercase tracking-wider mt-1">Lead Engineer</p>
                 <p class="text-xs text-brand-light-grey mt-3 leading-relaxed">Spesialis sistem ATCS dan integrasi traffic control.</p>
             </div>
@@ -399,7 +399,7 @@
                 <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-brand-red to-brand-dark-grey flex items-center justify-center mb-4">
                     <span class="text-3xl font-bold text-white">VK</span>
                 </div>
-                <h3 class="text-lg font-bold text-slate-100 dark:text-slate-100 text-slate-900">Viki</h3>
+                <h3 class="text-lg font-bold text-black dark:text-slate-100">Viki</h3>
                 <p class="text-xs text-brand-red uppercase tracking-wider mt-1">Project Manager</p>
                 <p class="text-xs text-brand-light-grey mt-3 leading-relaxed">Manajemen project ITS dan koordinasi klien.</p>
             </div>
@@ -409,7 +409,7 @@
                 <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-brand-red to-brand-dark-grey flex items-center justify-center mb-4">
                     <span class="text-3xl font-bold text-white">GT</span>
                 </div>
-                <h3 class="text-lg font-bold text-slate-100 dark:text-slate-100 text-slate-900">Guntur</h3>
+                <h3 class="text-lg font-bold text-black dark:text-slate-100">Guntur</h3>
                 <p class="text-xs text-brand-red uppercase tracking-wider mt-1">Technical Director</p>
                 <p class="text-xs text-brand-light-grey mt-3 leading-relaxed">Ahli rekayasa lalu lintas dan sistem sensor.</p>
             </div>
@@ -419,7 +419,7 @@
                 <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-brand-red to-brand-dark-grey flex items-center justify-center mb-4">
                     <span class="text-3xl font-bold text-white">BT</span>
                 </div>
-                <h3 class="text-lg font-bold text-slate-100 dark:text-slate-100 text-slate-900">Bintang</h3>
+                <h3 class="text-lg font-bold text-black dark:text-slate-100">Bintang</h3>
                 <p class="text-xs text-brand-red uppercase tracking-wider mt-1">Software Architect</p>
                 <p class="text-xs text-brand-light-grey mt-3 leading-relaxed">Pengembangan platform cloud dan monitoring system.</p>
             </div>

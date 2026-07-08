@@ -147,13 +147,8 @@
     <div class="register-container">
         <div class="register-card">
             <div class="logo">
-                <svg viewBox="0 0 100 100" fill="currentColor">
-                    <polygon points="10,90 40,10 60,10 30,90" />
-                    <polygon points="45,90 65,30 80,30 60,90" fill="#ffffff" />
-                    <polygon points="50,90 70,50 90,50 70,90" fill="#e01a22" />
-                </svg>
-                <h1>ANDALAN REKA KARYA</h1>
-                <p>ADMIN REGISTRATION</p>
+                <img src="{{ asset('images/logoark.png') }}" alt="PT Andalan Reka Karya Logo" class="h-20 w-auto object-contain mx-auto mb-4">
+                <h1>ADMIN REGISTRATION</h1>
             </div>
 
             <div class="warning">

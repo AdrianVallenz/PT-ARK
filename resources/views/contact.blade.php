@@ -9,8 +9,8 @@
         <!-- Page Header -->
         <div class="text-left mb-12">
             <span class="text-brand-red font-bold text-sm tracking-wider uppercase">Hubungi Kami</span>
-            <h1 class="text-4xl font-extrabold tracking-tight mt-2 text-slate-100 dark:text-slate-100 text-slate-900 uppercase">HUBUNGI PT ANDALAN REKA KARYA</h1>
-            <p class="text-xs text-brand-light-grey mt-1">Diskusikan Kebutuhan Rekayasa Lalu Lintas & Jalan Tol Anda</p>
+            <h1 class="text-4xl font-extrabold tracking-tight mt-2 text-black dark:text-slate-100 uppercase">HUBUNGI PT ANDALAN REKA KARYA</h1>
+            <p class="text-xs text-black dark:text-brand-light-grey mt-1">Diskusikan Kebutuhan Rekayasa Lalu Lintas & Jalan Tol Anda</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -18,7 +18,7 @@
             <div class="col-span-1 lg:col-span-5 space-y-6">
                 <!-- Details Card -->
                 <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/60 p-8 shadow-xl">
-                    <h2 class="text-xl font-bold text-slate-100 dark:text-slate-100 text-slate-900 mb-6 uppercase">Informasi Kontak</h2>
+                    <h2 class="text-xl font-bold text-black dark:text-slate-100 mb-6 uppercase">Informasi Kontak</h2>
                     
                     <div class="space-y-6">
                         <div class="flex items-start gap-4">
@@ -26,8 +26,8 @@
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                             </div>
                             <div>
-                                <h4 class="font-bold text-slate-200 dark:text-slate-200 text-slate-900 text-sm">Alamat Kantor Pusat</h4>
-                                <p class="text-xs text-brand-light-grey mt-1 leading-relaxed">{{ $address }}</p>
+                                <h4 class="font-bold text-black dark:text-slate-200 text-sm">Alamat Kantor Pusat</h4>
+                                <p class="text-xs text-black dark:text-brand-light-grey mt-1 leading-relaxed">{{ $address }}</p>
                             </div>
                         </div>
 
@@ -36,8 +36,8 @@
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                             </div>
                             <div>
-                                <h4 class="font-bold text-slate-200 dark:text-slate-200 text-slate-900 text-sm">Surat Elektronik (Email)</h4>
-                                <p class="text-xs text-brand-light-grey mt-1">{{ $email }}</p>
+                                <h4 class="font-bold text-black dark:text-slate-200 text-sm">Surat Elektronik (Email)</h4>
+                                <p class="text-xs text-black dark:text-brand-light-grey mt-1">{{ $email }}</p>
                             </div>
                         </div>
 
@@ -46,8 +46,8 @@
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                             </div>
                             <div>
-                                <h4 class="font-bold text-slate-200 dark:text-slate-200 text-slate-900 text-sm">Telepon / Fax</h4>
-                                <p class="text-xs text-brand-light-grey mt-1">{{ $phone }}</p>
+                                <h4 class="font-bold text-black dark:text-slate-200 text-sm">Telepon / Fax</h4>
+                                <p class="text-xs text-black dark:text-brand-light-grey mt-1">{{ $phone }}</p>
                             </div>
                         </div>
                     </div>
@@ -64,8 +64,8 @@
                 <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/60 p-8 sm:p-12 shadow-xl relative overflow-hidden">
                     <div class="absolute -top-12 -left-12 w-24 h-24 bg-brand-red/10 rounded-full blur-2xl"></div>
                     
-                    <h2 class="text-2xl font-bold text-slate-100 dark:text-slate-100 text-slate-900 mb-2 uppercase">Kirim Pesan</h2>
-                    <p class="text-xs text-brand-light-grey mb-8">Pesan Anda akan langsung masuk ke Dashboard Admin terenkripsi kami.</p>
+                    <h2 class="text-2xl font-bold text-black dark:text-slate-100 mb-2 uppercase">Kirim Pesan</h2>
+                    <p class="text-xs text-black dark:text-brand-light-grey mb-8">Pesan Anda akan langsung masuk ke Dashboard Admin terenkripsi kami.</p>
 
                     <form action="{{ route('contact.submit') }}" method="POST" class="space-y-6">
                         @csrf
@@ -79,32 +79,32 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
-                                <label for="name" class="block text-xs font-bold uppercase text-slate-300 dark:text-slate-300 text-slate-700 tracking-wider mb-2">Nama Lengkap *</label>
+                                <label for="name" class="block text-xs font-bold uppercase text-black dark:text-slate-300 tracking-wider mb-2">Nama Lengkap *</label>
                                 <input type="text" id="name" name="name" required value="{{ old('name', Auth::check() ? Auth::user()->name : '') }}" class="w-full px-4 py-3 rounded-lg glass-input dark:glass-input glass-input-light text-sm focus:outline-none focus:border-brand-red">
                                 @error('name') <span class="text-[10px] text-brand-red mt-1 block">{{ $message }}</span> @enderror
                             </div>
                             
                             <div>
-                                <label for="email" class="block text-xs font-bold uppercase text-slate-300 dark:text-slate-300 text-slate-700 tracking-wider mb-2">Alamat Email *</label>
+                                <label for="email" class="block text-xs font-bold uppercase text-black dark:text-slate-300 tracking-wider mb-2">Alamat Email *</label>
                                 <input type="email" id="email" name="email" required value="{{ old('email', Auth::check() ? Auth::user()->email : '') }}" class="w-full px-4 py-3 rounded-lg glass-input dark:glass-input glass-input-light text-sm focus:outline-none focus:border-brand-red">
                                 @error('email') <span class="text-[10px] text-brand-red mt-1 block">{{ $message }}</span> @enderror
                             </div>
                         </div>
 
                         <div>
-                            <label for="company" class="block text-xs font-bold uppercase text-slate-300 dark:text-slate-300 text-slate-700 tracking-wider mb-2">Nama Perusahaan / Instansi (Opsional)</label>
+                            <label for="company" class="block text-xs font-bold uppercase text-black dark:text-slate-300 tracking-wider mb-2">Nama Perusahaan / Instansi (Opsional)</label>
                             <input type="text" id="company" name="company" value="{{ old('company') }}" class="w-full px-4 py-3 rounded-lg glass-input dark:glass-input glass-input-light text-sm focus:outline-none focus:border-brand-red">
                             @error('company') <span class="text-[10px] text-brand-red mt-1 block">{{ $message }}</span> @enderror
                         </div>
 
                         <div>
-                            <label for="message" class="block text-xs font-bold uppercase text-slate-300 dark:text-slate-300 text-slate-700 tracking-wider mb-2">Isi Pesan Anda *</label>
+                            <label for="message" class="block text-xs font-bold uppercase text-black dark:text-slate-300 tracking-wider mb-2">Isi Pesan Anda *</label>
                             <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg glass-input dark:glass-input glass-input-light text-sm focus:outline-none focus:border-brand-red">{{ old('message') }}</textarea>
                             @error('message') <span class="text-[10px] text-brand-red mt-1 block">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="flex items-center justify-between gap-4 flex-wrap pt-4">
-                            <span class="text-[10px] text-brand-light-grey flex items-center gap-1">
+                            <span class="text-[10px] text-black dark:text-brand-light-grey flex items-center gap-1">
                                 <svg class="w-4 h-4 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                                 enkripsi SSL 256-bit aktif
                             </span>

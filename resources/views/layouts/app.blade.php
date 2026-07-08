@@ -29,7 +29,7 @@
         }
     </script>
 </head>
-<body class="bg-white text-slate-900 dark:bg-brand-black dark:text-white transition-colors duration-300 min-h-screen flex flex-col font-sans overflow-x-hidden">
+<body class="bg-white text-black dark:bg-brand-black dark:text-white transition-colors duration-300 min-h-screen flex flex-col font-sans overflow-x-hidden">
 
     <!-- Top Glow Overlay for dark mode -->
     <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-brand-red/5 rounded-full blur-[150px] pointer-events-none dark:block hidden"></div>
@@ -41,39 +41,30 @@
             <div class="flex items-center justify-between h-20">
                 <!-- Logo PT ARK -->
                 <div class="flex-shrink-0 flex items-center">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2">
-                        <!-- Custom SVG Modern Logo mimicking the red R/ARK theme -->
-                        <svg class="h-10 w-10 text-brand-red" viewBox="0 0 100 100" fill="currentColor">
-                            <polygon points="10,90 40,10 60,10 30,90" />
-                            <polygon points="45,90 65,30 80,30 60,90" fill="#ffffff" class="dark:fill-white fill-brand-dark-grey" />
-                            <polygon points="50,90 70,50 90,50 70,90" fill="#e01a22" />
-                        </svg>
-                        <span class="font-extrabold text-xl tracking-wider text-white dark:text-white text-brand-black flex flex-col leading-none">
-                            <span>ANDALAN</span>
-                            <span class="text-brand-red text-xs tracking-widest font-semibold mt-0.5">REKA KARYA</span>
-                        </span>
+                    <a href="{{ route('home') }}" class="flex items-center">
+                        <img src="{{ asset('images/logoark.png') }}" alt="PT Andalan Reka Karya Logo" class="h-12 w-auto object-contain">
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="{{ route('home') }}" data-i18n="nav.home" class="text-sm font-semibold tracking-wide hover:text-brand-red transition {{ request()->routeIs('home') ? 'text-brand-red border-b-2 border-brand-red pb-1' : 'text-slate-300 dark:text-slate-300 text-slate-700' }}">Beranda</a>
-                    <a href="{{ route('about') }}" data-i18n="nav.about" class="text-sm font-semibold tracking-wide hover:text-brand-red transition {{ request()->routeIs('about') ? 'text-brand-red border-b-2 border-brand-red pb-1' : 'text-slate-300 dark:text-slate-300 text-slate-700' }}">Tentang Kami</a>
-                    <a href="{{ route('products.index') }}" data-i18n="nav.products" class="text-sm font-semibold tracking-wide hover:text-brand-red transition {{ request()->routeIs('products.*') ? 'text-brand-red border-b-2 border-brand-red pb-1' : 'text-slate-300 dark:text-slate-300 text-slate-700' }}">Produk & Solusi</a>
-                    <a href="{{ route('contact') }}" data-i18n="nav.contact" class="text-sm font-semibold tracking-wide hover:text-brand-red transition {{ request()->routeIs('contact') ? 'text-brand-red border-b-2 border-brand-red pb-1' : 'text-slate-300 dark:text-slate-300 text-slate-700' }}">Kontak</a>
+                    <a href="{{ route('home') }}" data-i18n="nav.home" class="text-sm font-semibold tracking-wide hover:text-brand-red transition {{ request()->routeIs('home') ? 'text-brand-red border-b-2 border-brand-red pb-1' : 'text-black dark:text-slate-300' }}">Beranda</a>
+                    <a href="{{ route('about') }}" data-i18n="nav.about" class="text-sm font-semibold tracking-wide hover:text-brand-red transition {{ request()->routeIs('about') ? 'text-brand-red border-b-2 border-brand-red pb-1' : 'text-black dark:text-slate-300' }}">Tentang Kami</a>
+                    <a href="{{ route('products.index') }}" data-i18n="nav.products" class="text-sm font-semibold tracking-wide hover:text-brand-red transition {{ request()->routeIs('products.*') ? 'text-brand-red border-b-2 border-brand-red pb-1' : 'text-black dark:text-slate-300' }}">Produk & Solusi</a>
+                    <a href="{{ route('contact') }}" data-i18n="nav.contact" class="text-sm font-semibold tracking-wide hover:text-brand-red transition {{ request()->routeIs('contact') ? 'text-brand-red border-b-2 border-brand-red pb-1' : 'text-black dark:text-slate-300' }}">Kontak</a>
                 </div>
 
                 <!-- Right Nav Controls (Language, Theme Toggle, Auth) -->
                 <div class="hidden md:flex items-center space-x-6">
                     <!-- Language Selector -->
                     <div class="relative group lang-selector">
-                        <button class="flex items-center gap-1 text-sm font-medium hover:text-brand-red text-slate-300 dark:text-slate-300 text-slate-700 transition">
+                        <button class="flex items-center gap-1 text-sm font-medium hover:text-brand-red text-black dark:text-slate-300 transition">
                             <span>ID (INA)</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="absolute right-0 mt-2 w-32 rounded-md shadow-lg glass-card dark:glass-card glass-card-light opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-200 z-50 p-1">
-                            <a href="#" class="lang-option block px-4 py-2 text-xs rounded hover:bg-brand-red hover:text-white text-slate-300 dark:text-slate-300 text-slate-700" data-lang="id">Indonesia (ID)</a>
-                            <a href="#" class="lang-option block px-4 py-2 text-xs rounded hover:bg-brand-red hover:text-white text-slate-300 dark:text-slate-300 text-slate-700" data-lang="en">English (EN)</a>
+                            <a href="#" class="lang-option block px-4 py-2 text-xs rounded hover:bg-brand-red hover:text-white text-black dark:text-white" data-lang="id">Indonesia (ID)</a>
+                            <a href="#" class="lang-option block px-4 py-2 text-xs rounded hover:bg-brand-red hover:text-white text-black dark:text-white" data-lang="en">English (EN)</a>
                         </div>
                     </div>
 
@@ -100,7 +91,7 @@
                         <svg id="theme-toggle-dark-icon-mob" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
                     </button>
                     
-                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-brand-red focus:outline-none">
+                    <button id="mobile-menu-btn" class="text-black dark:text-slate-300 hover:text-brand-red focus:outline-none">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                     </button>
                 </div>
@@ -109,24 +100,24 @@
 
         <!-- Mobile Drawer Menu -->
         <div id="mobile-menu" class="hidden md:hidden glass-navbar dark:glass-navbar glass-navbar-light border-b border-slate-800/80 px-4 pt-2 pb-6 space-y-2 animate-fade-in-up">
-            <a href="{{ route('home') }}" class="block px-3 py-2 rounded text-base font-semibold hover:bg-brand-red/10 hover:text-brand-red transition">Beranda</a>
-            <a href="{{ route('about') }}" class="block px-3 py-2 rounded text-base font-semibold hover:bg-brand-red/10 hover:text-brand-red transition">Tentang Kami</a>
-            <a href="{{ route('products.index') }}" class="block px-3 py-2 rounded text-base font-semibold hover:bg-brand-red/10 hover:text-brand-red transition">Produk & Solusi</a>
-            <a href="{{ route('contact') }}" class="block px-3 py-2 rounded text-base font-semibold hover:bg-brand-red/10 hover:text-brand-red transition">Kontak</a>
+            <a href="{{ route('home') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Beranda</a>
+            <a href="{{ route('about') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Tentang Kami</a>
+            <a href="{{ route('products.index') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Produk & Solusi</a>
+            <a href="{{ route('contact') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Kontak</a>
             <hr class="border-slate-800 my-2">
             @auth
-                <div class="px-3 py-2 text-xs text-brand-light-grey">Akses: {{ Auth::user()->role === 'admin' ? 'Admin' : 'Pengguna' }}</div>
+                <div class="px-3 py-2 text-xs text-black dark:text-brand-light-grey">Akses: {{ Auth::user()->role === 'admin' ? 'Admin' : 'Pengguna' }}</div>
                 @if(Auth::user()->isAdmin())
-                    <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2 rounded text-base font-semibold hover:bg-brand-red/10 hover:text-brand-red transition">Panel Admin</a>
+                    <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Panel Admin</a>
                 @else
-                    <a href="{{ route('user.dashboard') }}" class="block px-3 py-2 rounded text-base font-semibold hover:bg-brand-red/10 hover:text-brand-red transition">Dashboard Saya</a>
+                    <a href="{{ route('user.dashboard') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Dashboard Saya</a>
                 @endif
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="w-full text-left block px-3 py-2 rounded text-base font-semibold hover:bg-brand-red/10 hover:text-brand-red transition">Keluar (Logout)</button>
+                    <button type="submit" class="w-full text-left block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Keluar (Logout)</button>
                 </form>
             @else
-                <a href="{{ route('login') }}" class="block text-center py-2 rounded border border-slate-700 hover:border-brand-red text-base font-semibold">Masuk</a>
+                <a href="{{ route('login') }}" class="block text-center py-2 rounded border border-slate-700 hover:border-brand-red text-base font-semibold text-black dark:text-white">Masuk</a>
                 <a href="{{ route('register') }}" class="block text-center py-2 rounded bg-brand-red hover:bg-brand-red-dark text-white text-base font-semibold glow-red">Daftar</a>
             @endauth
         </div>
@@ -145,14 +136,10 @@
                 <!-- Company Info & Map -->
                 <div class="col-span-1 lg:col-span-2">
                     <div class="flex items-center gap-2 mb-4">
-                        <svg class="h-8 w-8 text-brand-red" viewBox="0 0 100 100" fill="currentColor">
-                            <polygon points="10,90 40,10 60,10 30,90" />
-                            <polygon points="45,90 65,30 80,30 60,90" fill="#ffffff" class="dark:fill-white fill-brand-dark-grey" />
-                            <polygon points="50,90 70,50 90,50 70,90" fill="#e01a22" />
-                        </svg>
-                        <span class="font-bold text-lg tracking-wider text-slate-900 dark:text-white">PT ANDALAN REKA KARYA</span>
+                        <img src="{{ asset('images/logoark.png') }}" alt="PT Andalan Reka Karya Logo" class="h-8 w-auto object-contain">
+                        <span class="font-bold text-lg tracking-wider text-black dark:text-white">PT ANDALAN REKA KARYA</span>
                     </div>
-                    <p class="text-xs text-brand-light-grey max-w-sm leading-relaxed mb-4">
+                    <p class="text-xs text-black dark:text-brand-light-grey max-w-sm leading-relaxed mb-4">
                         Menghadirkan solusi rekayasa lalu lintas dan Intelligent Transportation System (ITS) yang inovatif, andal, dan berkualitas untuk mendukung infrastruktur transportasi Indonesia.
                     </p>
 
@@ -167,11 +154,11 @@
                     <!-- Contact Info -->
                     <div>
                         <h3 class="text-brand-red font-semibold text-sm tracking-wider uppercase mb-4">Kontak Kami</h3>
-                        <ul class="space-y-3 text-xs text-brand-light-grey">
+                        <ul class="space-y-3 text-xs text-black dark:text-brand-light-grey">
                             <li class="flex items-start gap-2">
                                 <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                                 <span>
-                                    <strong class="text-slate-300 dark:text-slate-300 text-slate-700">Alamat:</strong><br>
+                                    <strong class="text-black dark:text-slate-300">Alamat:</strong><br>
                                     Jl. Duren No.94b, Griyan, Baturan<br>
                                     Kec. Colomadu, Kabupaten Karanganyar<br>
                                     Jawa Tengah 57171
@@ -191,28 +178,28 @@
                     <!-- Navigation -->
                     <div>
                         <h3 class="text-brand-red font-semibold text-sm tracking-wider uppercase mb-4">Navigasi</h3>
-                        <ul class="space-y-2 text-xs text-brand-light-grey">
-                            <li><a href="{{ route('home') }}" class="hover:text-brand-red transition">Beranda</a></li>
-                            <li><a href="{{ route('about') }}" class="hover:text-brand-red transition">Tentang Kami</a></li>
-                            <li><a href="{{ route('products.index') }}" class="hover:text-brand-red transition">Produk & Solusi</a></li>
-                            <li><a href="{{ route('contact') }}" class="hover:text-brand-red transition">Kontak</a></li>
+                        <ul class="space-y-2 text-xs text-black dark:text-brand-light-grey">
+                            <li><a href="{{ route('home') }}" class="text-black dark:text-white hover:text-brand-red transition">Beranda</a></li>
+                            <li><a href="{{ route('about') }}" class="text-black dark:text-white hover:text-brand-red transition">Tentang Kami</a></li>
+                            <li><a href="{{ route('products.index') }}" class="text-black dark:text-white hover:text-brand-red transition">Produk & Solusi</a></li>
+                            <li><a href="{{ route('contact') }}" class="text-black dark:text-white hover:text-brand-red transition">Kontak</a></li>
                         </ul>
                     </div>
 
                     <!-- Subsidiary Badge -->
                     <div class="text-xs px-3 py-2 rounded-lg bg-brand-red/10 border border-brand-red/20 text-brand-red inline-block">
-                        Anak Perusahaan Resmi dari <span class="font-semibold text-slate-300 dark:text-slate-300 text-slate-700">PT Marktel</span>
+                        Anak Perusahaan Resmi dari <span class="font-semibold text-black dark:text-slate-300">PT Marktel</span>
                     </div>
                 </div>
             </div>
 
-            <div class="border-t border-slate-800/80 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-brand-light-grey">
+            <div class="border-t border-slate-800/80 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-black dark:text-brand-light-grey">
                 <div>
                     &copy; {{ date('Y') }} PT Andalan Reka Karya. Hak Cipta Dilindungi Undang-Undang.
                 </div>
                 <div class="flex items-center gap-4">
-                    <a href="#" class="hover:text-white transition">Kebijakan Privasi</a>
-                    <a href="#" class="hover:text-white transition">Syarat & Ketentuan</a>
+                    <a href="#" class="text-black dark:text-brand-light-grey hover:text-brand-red transition">Kebijakan Privasi</a>
+                    <a href="#" class="text-black dark:text-brand-light-grey hover:text-brand-red transition">Syarat & Ketentuan</a>
                 </div>
             </div>
         </div>
@@ -245,7 +232,7 @@
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
                     </div>
                     <div class="bg-white dark:bg-slate-800 rounded-lg p-3 max-w-[80%] shadow-sm">
-                        <p class="text-sm text-slate-700 dark:text-slate-300">Halo! Selamat datang di PT Andalan Reka Karya. Ada yang bisa saya bantu?</p>
+                        <p class="text-sm text-white dark:text-slate-300 text-black">Halo! Selamat datang di PT Andalan Reka Karya. Ada yang bisa saya bantu?</p>
                     </div>
                 </div>
             </div>
@@ -253,7 +240,7 @@
             <!-- Chat Input -->
             <div class="p-4 border-t border-slate-800/50 bg-white dark:bg-slate-900">
                 <form id="chat-form" class="flex gap-2">
-                    <input type="text" id="chat-input" placeholder="Ketik pesan Anda..." class="flex-1 px-4 py-2 rounded-lg border border-slate-800/50 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-red transition">
+                    <input type="text" id="chat-input" placeholder="Ketik pesan Anda..." class="flex-1 px-4 py-2 rounded-lg border border-slate-800/50 bg-slate-50 dark:bg-slate-800 text-white dark:text-white text-black text-sm focus:outline-none focus:border-brand-red transition">
                     <button type="submit" class="px-4 py-2 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white text-sm font-semibold transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                     </button>
@@ -274,8 +261,8 @@
                     @endif
                 </div>
                 <div class="flex-grow">
-                    <h4 class="text-sm font-semibold dark:text-white text-slate-800">{{ session('success') ? 'Berhasil' : 'Galat/Error' }}</h4>
-                    <p class="text-xs text-brand-light-grey mt-1">{{ session('success') ?? session('error') }}</p>
+                    <h4 class="text-sm font-semibold text-white dark:text-white text-black">{{ session('success') ? 'Berhasil' : 'Galat/Error' }}</h4>
+                    <p class="text-xs text-white dark:text-brand-light-grey text-black mt-1">{{ session('success') ?? session('error') }}</p>
                 </div>
                 <button onclick="document.getElementById('toast').remove()" class="shrink-0 text-brand-light-grey hover:text-white">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
