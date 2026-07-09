@@ -17,7 +17,7 @@
             <!-- Left Column: Story -->
             <div class="col-span-1 lg:col-span-7 space-y-6">
                 <!-- Director's Welcome Message -->
-                <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/60 p-8 shadow-xl relative overflow-hidden">
+                <div class="glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/60 p-8 shadow-xl relative overflow-hidden">
                     <div class="absolute -top-12 -right-12 w-24 h-24 bg-brand-red/10 rounded-full blur-2xl"></div>
 
                     <div class="flex items-start gap-4 mb-6">
@@ -40,7 +40,7 @@
                     </div>
                 </div>
 
-                <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/60 p-8 shadow-xl">
+                <div class="glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/60 p-8 shadow-xl">
                     <h2 class="text-2xl font-bold text-black dark:text-slate-100 mb-4" data-i18n="about.history">Sejarah & Kemitraan</h2>
                     <p class="text-sm text-black dark:text-brand-light-grey leading-relaxed">
                         PT Andalan Reka Karya didirikan sebagai respon atas meningkatnya kebutuhan sistem transportasi cerdas di Indonesia. Sebagai anak perusahaan dari <strong>PT Marktel</strong>, perusahaan elektronik dan telekomunikasi terkemuka yang telah memiliki pengalaman puluhan tahun, PT Andalan Reka Karya hadir dengan komitmen tinggi untuk menghadirkan keahlian rekayasa lalu lintas (*Traffic Engineering*) dan sistem navigasi digital.
@@ -50,24 +50,12 @@
                     </p>
                 </div>
 
-                <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/60 p-8 shadow-xl">
-                    <h2 class="text-2xl font-bold text-black dark:text-slate-100 mb-4">Kepatuhan Standar Industri</h2>
-                    <p class="text-sm text-black dark:text-brand-light-grey leading-relaxed">
-                        Seluruh produk yang kami kembangkan dan pasang di berbagai kota besar di Indonesia telah memenuhi spesifikasi teknis dari:
-                    </p>
-                    <ul class="mt-4 space-y-2 text-xs text-black dark:text-brand-light-grey list-disc pl-5">
-                        <li><strong>Kementerian Perhubungan (Kemenhub) Republik Indonesia</strong>.</li>
-                        <li><strong>Dinas Perhubungan (Dishub) Provinsi/Kota/Kabupaten</strong>.</li>
-                        <li><strong>Sertifikasi Standar Nasional Indonesia (SNI)</strong> untuk produk lampu isyarat (APILL) dan keselamatan jalan.</li>
-                        <li><strong>Standar mutu ISO 9001</strong> untuk manajemen manufaktur dan perakitan elektronik.</li>
-                    </ul>
-                </div>
             </div>
 
             <!-- Right Column: Visi, Misi & Cloud Security -->
             <div class="col-span-1 lg:col-span-5 space-y-6">
                 <!-- Vision & Mission -->
-                <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/60 p-8 shadow-xl relative overflow-hidden">
+                <div class="glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/60 p-8 shadow-xl relative overflow-hidden">
                     <div class="absolute -top-12 -right-12 w-24 h-24 bg-brand-red/10 rounded-full blur-2xl"></div>
 
                     <h3 class="text-lg font-bold text-black dark:text-slate-100 mb-2 uppercase border-l-4 border-brand-red pl-3" data-i18n="about.vision">Visi</h3>
@@ -84,13 +72,21 @@
                 </div>
 
                 <!-- Cloud Security Statement -->
-                <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-700/50 p-8 shadow-xl text-center bg-brand-red/5">
-                    <svg class="w-12 h-12 text-brand-red mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                    <h3 class="text-lg font-bold text-black dark:text-slate-100 mb-2 uppercase">Jaminan Keamanan Platform</h3>
-                    <p class="text-xs text-black dark:text-brand-light-grey leading-relaxed">
-                        Kami menjamin bahwa semua data kemitraan, formulir kontak, dan berkas transaksi perusahaan di website ini aman dari peretasan. Website didesain menggunakan arsitektur Laravel yang tangguh, validasi ketat, serta pemisahan data unggahan ke sistem penyimpanan cloud pihak ketiga (S3/Cloud Disk) untuk mencegah modifikasi file pada server lokal.
+
+                <!-- Kepatuhan Standar Industri -->
+                <div class="glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/60 p-8 shadow-xl">
+                    <h2 class="text-2xl font-bold text-black dark:text-slate-100 mb-4">Kepatuhan Standar Industri</h2>
+                    <p class="text-sm text-black dark:text-brand-light-grey leading-relaxed">
+                        Seluruh produk yang kami kembangkan dan pasang di berbagai kota besar di Indonesia telah memenuhi spesifikasi teknis dari:
                     </p>
+                    <ul class="mt-4 space-y-2 text-xs text-black dark:text-brand-light-grey list-disc pl-5">
+                        <li><strong>Kementerian Perhubungan (Kemenhub) Republik Indonesia</strong>.</li>
+                        <li><strong>Dinas Perhubungan (Dishub) Provinsi/Kota/Kabupaten</strong>.</li>
+                        <li><strong>Sertifikasi Standar Nasional Indonesia (SNI)</strong> untuk produk lampu isyarat (APILL) dan keselamatan jalan.</li>
+                        <li><strong>Standar mutu ISO 9001</strong> untuk manajemen manufaktur dan perakitan elektronik.</li>
+                    </ul>
                 </div>
+                
             </div>
         </div>
 
@@ -110,7 +106,7 @@
                     <!-- 2018 -->
                     <div class="flex flex-col md:flex-row items-center gap-8">
                         <div class="flex-1 text-right md:pr-8">
-                            <div class="glass-card dark:glass-card glass-card-light rounded-xl border border-slate-800/50 p-6">
+                            <div class="glass-card-light dark:glass-card rounded-xl border border-slate-200 dark:border-slate-800/50 p-6">
                                 <span class="text-2xl font-black text-brand-red">2018</span>
                                 <h3 class="text-lg font-bold text-black dark:text-slate-100 mt-2">Pendirian PT Andalan Reka Karya</h3>
                                 <p class="text-xs text-black dark:text-brand-light-grey mt-2 leading-relaxed">Didirikan sebagai anak perusahaan PT Marktel untuk fokus pada solusi Intelligent Transportation System (ITS) di Indonesia.</p>
@@ -125,7 +121,7 @@
                         <div class="flex-1 md:pr-8"></div>
                         <div class="w-4 h-4 rounded-full bg-brand-red border-4 border-brand-black z-10 hidden md:block"></div>
                         <div class="flex-1 md:pl-8">
-                            <div class="glass-card dark:glass-card glass-card-light rounded-xl border border-slate-800/50 p-6">
+                            <div class="glass-card-light dark:glass-card rounded-xl border border-slate-200 dark:border-slate-800/50 p-6">
                                 <span class="text-2xl font-black text-brand-red">2019</span>
                                 <h3 class="text-lg font-bold text-black dark:text-slate-100 mt-2">Sertifikasi SNI Pertama</h3>
                                 <p class="text-xs text-black dark:text-brand-light-grey mt-2 leading-relaxed">Memperoleh sertifikasi SNI untuk produk APILL dan memulai kerjasama dengan Dinas Perhubungan di beberapa kota.</p>
@@ -136,7 +132,7 @@
                     <!-- 2020 -->
                     <div class="flex flex-col md:flex-row items-center gap-8">
                         <div class="flex-1 text-right md:pr-8">
-                            <div class="glass-card dark:glass-card glass-card-light rounded-xl border border-slate-800/50 p-6">
+                            <div class="glass-card-light dark:glass-card rounded-xl border border-slate-200 dark:border-slate-800/50 p-6">
                                 <span class="text-2xl font-black text-brand-red">2020</span>
                                 <h3 class="text-lg font-bold text-black dark:text-slate-100 mt-2">Ekspansi ke Jalan Tol</h3>
                                 <p class="text-xs text-black dark:text-brand-light-grey mt-2 leading-relaxed">Memulai proyek VMS dan sistem monitoring untuk jalan tol bebas hambatan di Jawa dan Sumatera.</p>
@@ -151,7 +147,7 @@
                         <div class="flex-1 md:pr-8"></div>
                         <div class="w-4 h-4 rounded-full bg-brand-red border-4 border-brand-black z-10 hidden md:block"></div>
                         <div class="flex-1 md:pl-8">
-                            <div class="glass-card dark:glass-card glass-card-light rounded-xl border border-slate-800/50 p-6">
+                            <div class="glass-card-light dark:glass-card rounded-xl border border-slate-200 dark:border-slate-800/50 p-6">
                                 <span class="text-2xl font-black text-brand-red">2022</span>
                                 <h3 class="text-lg font-bold text-black dark:text-slate-100 mt-2">Implementasi ATCS Terpusat</h3>
                                 <p class="text-xs text-black dark:text-brand-light-grey mt-2 leading-relaxed">Berhasil mengimplementasikan sistem ATCS terpusat berbasis cloud untuk 50+ persimpangan di kota-kota besar.</p>
@@ -162,7 +158,7 @@
                     <!-- 2024 -->
                     <div class="flex flex-col md:flex-row items-center gap-8">
                         <div class="flex-1 text-right md:pr-8">
-                            <div class="glass-card dark:glass-card glass-card-light rounded-xl border border-slate-800/50 p-6">
+                            <div class="glass-card-light dark:glass-card rounded-xl border border-slate-200 dark:border-slate-800/50 p-6">
                                 <span class="text-2xl font-black text-brand-red">2024</span>
                                 <h3 class="text-lg font-bold text-black dark:text-slate-100 mt-2">100+ Sistem ITS Terpasang</h3>
                                 <p class="text-xs text-black dark:text-brand-light-grey mt-2 leading-relaxed">Mencapai milestone 100+ sistem ITS terpasang di 100+ kota kerjasama di seluruh Indonesia dengan tingkat kepuasan klien tinggi.</p>

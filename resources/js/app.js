@@ -238,15 +238,10 @@ function initTrafficMap() {
     // Store map instance globally for theme updates
     window.trafficMapInstance = map;
 
-    // Add tile layer based on theme
-    const isDark = document.documentElement.classList.contains('dark');
-    const tileLayerUrl = isDark
-        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-
-    L.tileLayer(tileLayerUrl, {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
+    // Load Google Maps Traffic layer directly to show Surakarta traffic conditions
+    L.tileLayer('https://{s}.google.com/vt/lyrs=m,traffic&x={x}&y={y}&z={z}', {
+        attribution: '&copy; Google Maps Traffic',
+        subdomains: ['mt0','mt1','mt2','mt3'],
         maxZoom: 20
     }).addTo(map);
 
@@ -336,25 +331,20 @@ function updateMapTheme() {
     const mapContainer = document.getElementById('traffic-map');
     if (!mapContainer) return;
 
-    // Remove existing tile layers
     const map = window.trafficMapInstance;
     if (!map) return;
 
+    // Remove existing tile layers
     map.eachLayer(layer => {
         if (layer instanceof L.TileLayer) {
             map.removeLayer(layer);
         }
     });
 
-    // Add new tile layer based on theme
-    const isDark = document.documentElement.classList.contains('dark');
-    const tileLayerUrl = isDark
-        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-
-    L.tileLayer(tileLayerUrl, {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
+    // Re-add Google Maps Traffic layer to preserve live traffic monitoring
+    L.tileLayer('https://{s}.google.com/vt/lyrs=m,traffic&x={x}&y={y}&z={z}', {
+        attribution: '&copy; Google Maps Traffic',
+        subdomains: ['mt0','mt1','mt2','mt3'],
         maxZoom: 20
     }).addTo(map);
 }
@@ -453,7 +443,7 @@ function initCustomerServiceChat() {
                 <div class="bg-brand-red text-white rounded-lg p-3 max-w-[80%] shadow-sm">
                     <p class="text-sm">${text}</p>
                 </div>
-                <div class="w-8 h-8 rounded-full bg-slate-300 dark:bg-slate-700 flex items-center justify-center shrink-0">
+                <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4 text-slate-600 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                 </div>
             `;
@@ -462,8 +452,8 @@ function initCustomerServiceChat() {
                 <div class="w-8 h-8 rounded-full bg-brand-red flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
                 </div>
-                <div class="bg-white dark:bg-slate-800 rounded-lg p-3 max-w-[80%] shadow-sm">
-                    <p class="text-sm text-slate-700 dark:text-slate-300">${text}</p>
+                <div class="bg-slate-200/80 dark:bg-slate-800 rounded-lg p-3 max-w-[80%] shadow-sm">
+                    <p class="text-sm text-slate-800 dark:text-slate-200">${text}</p>
                 </div>
             `;
         }
@@ -480,7 +470,7 @@ function initCustomerServiceChat() {
             <div class="w-8 h-8 rounded-full bg-brand-red flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
             </div>
-            <div class="bg-white dark:bg-slate-800 rounded-lg p-3 shadow-sm">
+            <div class="bg-slate-200/80 dark:bg-slate-800 rounded-lg p-3 shadow-sm">
                 <div class="flex gap-1">
                     <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></div>
                     <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
@@ -497,54 +487,47 @@ function initCustomerServiceChat() {
         if (typingIndicator) {
             typingIndicator.remove();
         }
-    }
-
-    function getAIResponse(message) {
+       function getAIResponse(message) {
         const lowerMessage = message.toLowerCase();
 
-        // Simple AI response logic (in production, use real AI API)
-        if (lowerMessage.includes('harga') || lowerMessage.includes('price')) {
-            return 'Untuk informasi harga produk ITS kami, silakan hubungi tim sales kami melalui halaman Kontak atau email ke info@ark.co.id. Kami akan memberikan penawaran yang sesuai dengan kebutuhan Anda.';
-        } else if (lowerMessage.includes('produk') || lowerMessage.includes('layanan')) {
-            return 'Kami menyediakan berbagai solusi ITS seperti APILL (Traffic Light), ATCS (Area Traffic Control), VMS (Variable Message Sign), dan sistem monitoring lalu lintas. Kunjungi halaman Produk & Solusi untuk detail lebih lanjut.';
-        } else if (lowerMessage.includes('kontak') || lowerMessage.includes('hubungi')) {
-            return 'Anda dapat menghubungi kami melalui email info@ark.co.id atau telepon +62 271 123 4567. Kantor kami berlokasi di Jl. Duren No.94b, Griyan, Baturan, Kec. Colomadu, Kabupaten Karanganyar, Jawa Tengah 57171.';
-        } else if (lowerMessage.includes('lokasi') || lowerMessage.includes('alamat')) {
-            return 'Kantor kami berlokasi di Jl. Duren No.94b, Griyan, Baturan, Kec. Colomadu, Kabupaten Karanganyar, Jawa Tengah 57171. Anda bisa melihat peta lokasi kami di bagian footer website.';
-        } else if (lowerMessage.includes('jam') || lowerMessage.includes('buka')) {
-            return 'Kantor kami buka Senin-Jumat, pukul 08.00-17.00 WIB. Untuk keadaan darurat, tim teknis kami tersedia 24/7.';
-        } else if (lowerMessage.includes('terima kasih') || lowerMessage.includes('thanks')) {
-            return 'Sama-sama! Senang bisa membantu Anda. Ada pertanyaan lain?';
-        } else if (lowerMessage.includes('halo') || lowerMessage.includes('hi') || lowerMessage.includes('selamat')) {
-            return 'Halo! Selamat datang di PT Andalan Reka Karya. Ada yang bisa saya bantu terkait solusi transportasi cerdas kami?';
-        } else if (lowerMessage.includes('perusahaan') || lowerMessage.includes('company') || lowerMessage.includes('apa itu') || lowerMessage.includes('tentang perusahaan')) {
-            return 'PT Andalan Reka Karya adalah anak perusahaan dari PT Marktel yang bergerak di bidang Intelligent Transportation System (ITS). Kami menyediakan solusi rekayasa lalu lintas dan transportasi cerdas untuk mendukung infrastruktur transportasi Indonesia yang aman dan berkelanjutan.';
-        } else if (lowerMessage.includes('sejarah') || lowerMessage.includes('history') || lowerMessage.includes('berdiri') || lowerMessage.includes('didirikan')) {
-            return 'PT Andalan Reka Karya didirikan pada tahun 2018 sebagai anak perusahaan PT Marktel. Kami telah berkembang dari perusahaan start-up menjadi penyedia solusi ITS terkemuka dengan proyek di lebih dari 100 kota di Indonesia.';
-        } else if (lowerMessage.includes('visi') || lowerMessage.includes('misi') || lowerMessage.includes('vision') || lowerMessage.includes('mission')) {
-            return 'Visi kami adalah menjadi pemimpin dalam solusi transportasi cerdas di Indonesia. Misi kami adalah menghadirkan teknologi ITS yang inovatif, andal, dan berkualitas untuk menciptakan sistem transportasi yang lebih efisien, aman, dan berkelanjutan.';
-        } else if (lowerMessage.includes('apill') || lowerMessage.includes('traffic light') || lowerMessage.includes('lampu lalu lintas')) {
-            return 'APILL (Adaptive Traffic Light Control) adalah sistem lampu lalu lintas adaptif yang kami sediakan. Sistem ini menggunakan sensor dan algoritma cerdas untuk mengatur durasi lampu secara real-time berdasarkan volume kendaraan, mengurangi kemacetan dan meningkatkan efisiensi lalu lintas.';
-        } else if (lowerMessage.includes('atcs') || lowerMessage.includes('area traffic control')) {
-            return 'ATCS (Area Traffic Control System) adalah sistem kontrol lalu lintas terpusat yang memungkinkan monitoring dan pengendalian seluruh persimpangan di suatu area dari satu pusat kendali. Sistem ini membantu koordinasi lalu lintas secara optimal.';
-        } else if (lowerMessage.includes('vms') || lowerMessage.includes('variable message') || lowerMessage.includes('papan informasi')) {
-            return 'VMS (Variable Message Sign) adalah papan informasi digital yang dapat menampilkan pesan dinamis seperti informasi lalu lintas, peringatan cuaca, dan informasi penting lainnya kepada pengendara secara real-time.';
-        } else if (lowerMessage.includes('monitoring') || lowerMessage.includes('cctv') || lowerMessage.includes('kamera')) {
-            return 'Kami menyediakan sistem monitoring lalu lintas dengan CCTV dan sensor yang terintegrasi. Sistem ini memungkinkan pemantauan kondisi lalu lintas secara real-time dan pengumpulan data untuk analisis dan perencanaan transportasi.';
-        } else if (lowerMessage.includes('marktel')) {
-            return 'PT Marktel adalah perusahaan induk (holding company) dari PT Andalan Reka Karya. Marktel adalah perusahaan teknologi yang bergerak di berbagai bidang termasuk telekomunikasi dan solusi digital.';
-        } else if (lowerMessage.includes('surakarta') || lowerMessage.includes('solo')) {
-            return 'Kantor kami berlokasi di Colomadu, Kabupaten Karanganyar, Jawa Tengah (dekat Surakarta). Lokasi ini strategis di jantung pulau Jawa dengan akses mudah ke berbagai kota besar.';
-        } else if (lowerMessage.includes('proyek') || lowerMessage.includes('project') || lowerMessage.includes('klien')) {
-            return 'Kami telah mengerjakan lebih dari 100 proyek di berbagai kota di Indonesia. Klien kami mencakup pemerintah daerah, BUMN, dan perusahaan swasta yang membutuhkan solusi transportasi cerdas.';
-        } else if (lowerMessage.includes('tim') || lowerMessage.includes('team') || lowerMessage.includes('karyawan') || lowerMessage.includes('staff')) {
-            return 'Tim kami terdiri dari para ahli di bidang rekayasa lalu lintas, teknologi informasi, dan sistem transportasi. Kami memiliki tim teknis yang berpengalaman dan tersedia 24/7 untuk dukungan darurat.';
-        } else if (lowerMessage.includes('sertifikat') || lowerMessage.includes('iso') || lowerMessage.includes('akreditasi')) {
-            return 'Kami telah memegang berbagai sertifikasi standar industri dan terus berupaya meningkatkan kualitas layanan kami sesuai standar internasional.';
-        } else if (lowerMessage.includes('web') || lowerMessage.includes('website') || lowerMessage.includes('isi web')) {
-            return 'Website kami menampilkan informasi lengkap tentang perusahaan, produk ITS yang kami tawarkan, solusi transportasi cerdas, dan cara menghubungi kami. Anda juga bisa melihat peta lalu lintas real-time di halaman Beranda.';
+        if (lowerMessage.includes('harga') || lowerMessage.includes('price') || lowerMessage.includes('biaya') || lowerMessage.includes('ongkos')) {
+            return 'Informasi terkait harga dan pembiayaan solusi ITS kami sangat bergantung pada lingkup proyek, spesifikasi perangkat keras (seperti kapasitas Solar Cell, jenis sensor radar/kamera AI), serta kompleksitas integrasi sistem. Silakan isi formulir di halaman Kontak, atau kirim email langsung ke sales kami di info@ark.co.id. Tim sales kami akan segera merumuskan penawaran komersial (Quotation) terbaik untuk Anda.';
+        } else if (lowerMessage.includes('produk') || lowerMessage.includes('layanan') || lowerMessage.includes('fitur') || lowerMessage.includes('alat')) {
+            return 'Kami menyediakan berbagai solusi Intelligent Transportation System (ITS) terintegrasi, antara lain:\n1. **APILL Cerdas (Smart Traffic Light)**: Mengatur durasi lampu secara adaptif menggunakan sensor radar atau kamera berbasis AI.\n2. **ATCS (Area Traffic Control System)**: Pusat kendali lalu lintas terintegrasi untuk pemantauan real-time kota.\n3. **VMS Digital (Variable Message Sign)**: Papan informasi jalan tol digital dinamis dengan sistem CMS cloud.\n4. **Sistem Monitoring IoT**: Sensor loop induktif, klasifikasi kendaraan otomatis, dan monitoring kecepatan.\nSilakan jelajahi halaman Produk untuk info spesifikasi lengkap.';
+        } else if (lowerMessage.includes('kontak') || lowerMessage.includes('hubungi') || lowerMessage.includes('telepon') || lowerMessage.includes('email') || lowerMessage.includes('alamat') || lowerMessage.includes('lokasi') || lowerMessage.includes('kantor') || lowerMessage.includes('posisi') || lowerMessage.includes('tempat')) {
+            return 'Anda dapat menghubungi kantor pusat kami di:\n- **Alamat**: Jl. Duren No.94b, Griyan, Baturan, Kec. Colomadu, Kabupaten Karanganyar, Jawa Tengah 57171 (dekat Surakarta).\n- **Telepon**: +62 271 123 4567\n- **Email**: info@ark.co.id\n- **Jam Operasional**: Senin - Jumat, 08.00 - 17.00 WIB. Tim teknis support proyek kami selalu siaga 24/7.';
+        } else if (lowerMessage.includes('jam') || lowerMessage.includes('buka') || lowerMessage.includes('operasional')) {
+            return 'Kantor kami buka setiap hari Senin - Jumat, pukul 08.00 - 17.00 WIB. Namun untuk monitoring sistem dan dukungan darurat bagi instansi mitra (CCTV, ATCS, APILL), tim teknis lapangan kami siaga penuh 24 jam sehari, 7 hari seminggu.';
+        } else if (lowerMessage.includes('terima kasih') || lowerMessage.includes('thanks') || lowerMessage.includes('makasih') || lowerMessage.includes('suwun')) {
+            return 'Sama-sama! Senang bisa membantu Anda. Jika ada hal lain yang ingin Anda tanyakan seputar rekayasa lalu lintas atau sistem ITS kami, jangan ragu untuk bertanya lagi.';
+        } else if (lowerMessage.includes('halo') || lowerMessage.includes('hi') || lowerMessage.includes('selamat') || lowerMessage.includes('pagi') || lowerMessage.includes('siang') || lowerMessage.includes('sore') || lowerMessage.includes('malam')) {
+            return 'Halo! Selamat datang di layanan asisten virtual PT Andalan Reka Karya. Ada yang bisa saya bantu terkait solusi rekayasa lalu lintas dan Intelligent Transportation System (ITS) kami?';
+        } else if (lowerMessage.includes('perusahaan') || lowerMessage.includes('company') || lowerMessage.includes('apa itu') || lowerMessage.includes('tentang')) {
+            return 'PT Andalan Reka Karya (ARK) adalah anak perusahaan resmi dari PT Marktel yang bergerak di bidang Intelligent Transportation System (ITS). Kami berfokus pada penyusunan perangkat keras dan perangkat lunak cerdas untuk manajemen lalu lintas jalan perkotaan dan jalan tol di seluruh Indonesia guna mewujudkan mobilitas yang aman, lancar, dan efisien.';
+        } else if (lowerMessage.includes('sejarah') || lowerMessage.includes('history') || lowerMessage.includes('berdiri') || lowerMessage.includes('didirikan') || lowerMessage.includes('journey')) {
+            return 'PT Andalan Reka Karya didirikan pada tahun 2018 sebagai wujud komitmen PT Marktel dalam melahirkan anak perusahaan yang fokus khusus pada solusi integrasi transportasi pintar (ITS) dan rekayasa lalu lintas. Kami kini telah dipercaya untuk memasang dan mengelola sistem transportasi di lebih dari 100 kota di Indonesia.';
+        } else if (lowerMessage.includes('visi') || lowerMessage.includes('misi')) {
+            return 'Visi kami adalah menjadi pelopor utama penyedia teknologi transportasi pintar terintegrasi di Indonesia yang meningkatkan keselamatan dan efisiensi berkendara. Misi kami meliputi pengembangan hardware-software berstandar nasional, membantu pemerintah menanggulangi kemacetan, serta menjaga kepatuhan TKDN dalam negeri.';
+        } else if (lowerMessage.includes('apill') || lowerMessage.includes('traffic light') || lowerMessage.includes('lampu lalu lintas') || lowerMessage.includes('merah')) {
+            return 'Sistem APILL (Alat Pemberi Isyarat Lalu Lintas) adaptif kami menggunakan radar pendeteksi panjang antrean kendaraan dan kamera kecerdasan buatan (AI). Sistem secara otomatis menghitung durasi hijau optimum sesuai kepadatan jalan, serta terintegrasi dengan koordinasi lampu hijau beruntun (Green Wave) antar persimpangan.';
+        } else if (lowerMessage.includes('atcs') || lowerMessage.includes('area traffic')) {
+            return 'ATCS (Area Traffic Control System) kami mengintegrasikan seluruh persimpangan jalan kota ke dalam server terpusat. Dilengkapi dengan deteksi otomatis pelanggaran lalu lintas (E-TLE friendly), pelacakan nomor kendaraan, penghitungan volume kendaraan otomatis, serta live streaming kamera pemantau untuk respon cepat manajemen jalan.';
+        } else if (lowerMessage.includes('vms') || lowerMessage.includes('variable message') || lowerMessage.includes('papan informasi') || lowerMessage.includes('led')) {
+            return 'VMS (Variable Message Sign) kami menggunakan modul LED luar ruangan (outdoor) berkepadatan tinggi yang tahan air dan panas ekstrim. Dikelola secara cloud menggunakan software CMS berbasis web, sehingga operator jalan tol atau dinas perhubungan dapat memperbarui info kemacetan, kecelakaan, atau pengalihan jalan secara instan.';
+        } else if (lowerMessage.includes('monitoring') || lowerMessage.includes('cctv') || lowerMessage.includes('kamera') || lowerMessage.includes('sensor')) {
+            return 'Kami merancang sistem monitoring lalu lintas berbasis Internet of Things (IoT) yang mencakup CCTV cerdas (computer vision), sensor radar, dan loop induktif. Data real-time disajikan dalam dashboard visual untuk analisis kecepatan rata-rata, volume kendaraan, dan deteksi kemacetan dini.';
+        } else if (lowerMessage.includes('marktel') || lowerMessage.includes('induk')) {
+            return 'PT Andalan Reka Karya adalah anak perusahaan resmi dari **PT Marktel**, produsen sistem telekomunikasi dan elektronik lalu lintas terkemuka di Indonesia. Kolaborasi ini menjamin pasokan hardware lokal bersertifikasi Kemenhub dengan TKDN tinggi serta dukungan layanan purna jual yang andal.';
+        } else if (lowerMessage.includes('surakarta') || lowerMessage.includes('solo') || lowerMessage.includes('karanganyar') || lowerMessage.includes('colomadu')) {
+            return 'Kantor operasional kami berada di Colomadu, Kabupaten Karanganyar, Jawa Tengah (wilayah Solo Raya / Surakarta). Kami sangat bangga melayani kebutuhan infrastruktur jalan pintar di daerah Surakarta dan sekitarnya, serta terus melakukan ekspansi proyek ke seluruh Indonesia.';
+        } else if (lowerMessage.includes('proyek') || lowerMessage.includes('project') || lowerMessage.includes('klien') || lowerMessage.includes('kerjasama') || lowerMessage.includes('mitra')) {
+            return 'Kami bekerja sama erat dengan Dinas Perhubungan (Dishub) tingkat kota, kabupaten, dan provinsi, Kementerian Perhubungan (Kemenhub) RI, serta Badan Usaha Jalan Tol (BUJT) swasta maupun BUMN. Kami telah menyelesaikan lebih dari 100 instalasi sistem pintar di seluruh Indonesia.';
+        } else if (lowerMessage.includes('sertifikat') || lowerMessage.includes('iso') || lowerMessage.includes('sni') || lowerMessage.includes('standar')) {
+            return 'Seluruh produk lampu isyarat (APILL), kontroler ATCS, dan papan VMS kami telah memenuhi spesifikasi teknis resmi dari Kementerian Perhubungan, memiliki sertifikasi Standar Nasional Indonesia (SNI), serta diproduksi di bawah manajemen mutu ISO 9051.';
+        } else if (lowerMessage.includes('web') || lowerMessage.includes('website') || lowerMessage.includes('fitur web')) {
+            return 'Website kami menampilkan informasi lengkap mengenai rekayasa transportasi, profil tim, modul ATCS, live monitoring data, dan peta lalu lintas Surakarta. Anda juga dapat menggunakan formulir kontak untuk berkonsultasi mengenai kebutuhan proyek Anda.';
         } else {
-            return 'Terima kasih atas pertanyaan Anda. Untuk informasi lebih detail, tim admin kami akan segera merespons. Silakan tinggalkan kontak Anda jika perlu follow-up.';
+            return 'Terima kasih atas pesan Anda. Terkait pertanyaan spesifik Anda, silakan ajukan secara resmi melalui email ke info@ark.co.id, atau tim admin kami akan segera menanggapi langsung chat ini apabila Anda meninggalkan kontak nama, email, atau nomor telepon aktif.';
         }
-    }
+    }   }
 }

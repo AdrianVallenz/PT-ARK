@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -44,11 +45,7 @@
         color: #ffffff !important;
     }
 
-    /* Force white background for all light mode elements */
-    html:not(.dark) * {
-        background-color: transparent !important;
-    }
-
+    
     html:not(.dark) .glass-card-light,
     html:not(.dark) .glass-navbar-light {
         background-color: #ffffff !important;

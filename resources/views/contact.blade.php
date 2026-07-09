@@ -17,7 +17,7 @@
             <!-- Left Column: Contact details & Map -->
             <div class="col-span-1 lg:col-span-5 space-y-6">
                 <!-- Details Card -->
-                <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/60 p-8 shadow-xl">
+                <div class="glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/60 p-8 shadow-xl">
                     <h2 class="text-xl font-bold text-black dark:text-slate-100 mb-6 uppercase">Informasi Kontak</h2>
                     
                     <div class="space-y-6">
@@ -54,14 +54,14 @@
                 </div>
 
                 <!-- Leaflet map container -->
-                <div class="rounded-2xl glass-card dark:glass-card glass-card-light border border-slate-800/60 overflow-hidden shadow-xl p-2 bg-brand-black/40">
+                <div class="rounded-2xl glass-card-light dark:glass-card border border-slate-200 dark:border-slate-800/60 overflow-hidden shadow-xl p-2 bg-slate-100 dark:bg-brand-black/40">
                     <div id="map" class="w-full h-64 rounded-xl z-10 border border-slate-850"></div>
                 </div>
             </div>
 
             <!-- Right Column: Interactive glassmorphism form -->
             <div class="col-span-1 lg:col-span-7">
-                <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/60 p-8 sm:p-12 shadow-xl relative overflow-hidden">
+                <div class="glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/60 p-8 sm:p-12 shadow-xl relative overflow-hidden">
                     <div class="absolute -top-12 -left-12 w-24 h-24 bg-brand-red/10 rounded-full blur-2xl"></div>
                     
                     <h2 class="text-2xl font-bold text-black dark:text-slate-100 mb-2 uppercase">Kirim Pesan</h2>
@@ -80,26 +80,26 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
                                 <label for="name" class="block text-xs font-bold uppercase text-black dark:text-slate-300 tracking-wider mb-2">Nama Lengkap *</label>
-                                <input type="text" id="name" name="name" required value="{{ old('name', Auth::check() ? Auth::user()->name : '') }}" class="w-full px-4 py-3 rounded-lg glass-input dark:glass-input glass-input-light text-sm focus:outline-none focus:border-brand-red">
+                                <input type="text" id="name" name="name" required value="{{ old('name', Auth::check() ? Auth::user()->name : '') }}" class="w-full px-4 py-3 rounded-lg glass-input-light dark:glass-input text-sm focus:outline-none focus:border-brand-red">
                                 @error('name') <span class="text-[10px] text-brand-red mt-1 block">{{ $message }}</span> @enderror
                             </div>
                             
                             <div>
                                 <label for="email" class="block text-xs font-bold uppercase text-black dark:text-slate-300 tracking-wider mb-2">Alamat Email *</label>
-                                <input type="email" id="email" name="email" required value="{{ old('email', Auth::check() ? Auth::user()->email : '') }}" class="w-full px-4 py-3 rounded-lg glass-input dark:glass-input glass-input-light text-sm focus:outline-none focus:border-brand-red">
+                                <input type="email" id="email" name="email" required value="{{ old('email', Auth::check() ? Auth::user()->email : '') }}" class="w-full px-4 py-3 rounded-lg glass-input-light dark:glass-input text-sm focus:outline-none focus:border-brand-red">
                                 @error('email') <span class="text-[10px] text-brand-red mt-1 block">{{ $message }}</span> @enderror
                             </div>
                         </div>
 
                         <div>
                             <label for="company" class="block text-xs font-bold uppercase text-black dark:text-slate-300 tracking-wider mb-2">Nama Perusahaan / Instansi (Opsional)</label>
-                            <input type="text" id="company" name="company" value="{{ old('company') }}" class="w-full px-4 py-3 rounded-lg glass-input dark:glass-input glass-input-light text-sm focus:outline-none focus:border-brand-red">
+                            <input type="text" id="company" name="company" value="{{ old('company') }}" class="w-full px-4 py-3 rounded-lg glass-input-light dark:glass-input text-sm focus:outline-none focus:border-brand-red">
                             @error('company') <span class="text-[10px] text-brand-red mt-1 block">{{ $message }}</span> @enderror
                         </div>
 
                         <div>
                             <label for="message" class="block text-xs font-bold uppercase text-black dark:text-slate-300 tracking-wider mb-2">Isi Pesan Anda *</label>
-                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg glass-input dark:glass-input glass-input-light text-sm focus:outline-none focus:border-brand-red">{{ old('message') }}</textarea>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg glass-input-light dark:glass-input text-sm focus:outline-none focus:border-brand-red">{{ old('message') }}</textarea>
                             @error('message') <span class="text-[10px] text-brand-red mt-1 block">{{ $message }}</span> @enderror
                         </div>
 

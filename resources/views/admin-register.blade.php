@@ -147,7 +147,7 @@
     <div class="register-container">
         <div class="register-card">
             <div class="logo">
-                <img src="{{ asset('images/logoark.png') }}" alt="PT Andalan Reka Karya Logo" class="h-20 w-auto object-contain mx-auto mb-4">
+                <img src="{{ asset('images/logoark.png') }}" alt="PT Andalan Reka Karya Logo" style="width: 200px; height: auto; object-fit: contain;" class="mx-auto mb-2">
                 <h1>ADMIN REGISTRATION</h1>
             </div>
 

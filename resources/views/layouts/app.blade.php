@@ -207,7 +207,7 @@
 
     <!-- Customer Service Chat Widget -->
     <div id="chat-widget" class="fixed bottom-6 right-6 z-50 hidden">
-        <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/50 shadow-2xl w-96 max-w-[calc(100vw-2rem)] overflow-hidden">
+        <div class="glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/50 shadow-2xl w-96 max-w-[calc(100vw-2rem)] overflow-hidden">
             <!-- Chat Header -->
             <div class="bg-brand-red p-4 flex items-center justify-between">
                 <div class="flex items-center gap-3">
@@ -225,22 +225,22 @@
             </div>
 
             <!-- Chat Messages -->
-            <div id="chat-messages" class="h-80 overflow-y-auto p-4 space-y-4 bg-slate-50 dark:bg-slate-900">
+            <div id="chat-messages" class="h-80 overflow-y-auto p-4 space-y-4 bg-slate-50 dark:bg-slate-905">
                 <!-- Welcome Message -->
                 <div class="flex items-start gap-3">
                     <div class="w-8 h-8 rounded-full bg-brand-red flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
                     </div>
-                    <div class="bg-white dark:bg-slate-800 rounded-lg p-3 max-w-[80%] shadow-sm">
-                        <p class="text-sm text-white dark:text-slate-300 text-black">Halo! Selamat datang di PT Andalan Reka Karya. Ada yang bisa saya bantu?</p>
+                    <div class="bg-slate-200/80 dark:bg-slate-800 rounded-lg p-3 max-w-[80%] shadow-sm">
+                        <p class="text-sm text-slate-800 dark:text-slate-200">Halo! Selamat datang di PT Andalan Reka Karya. Ada yang bisa saya bantu?</p>
                     </div>
                 </div>
             </div>
 
             <!-- Chat Input -->
-            <div class="p-4 border-t border-slate-800/50 bg-white dark:bg-slate-900">
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800/50 bg-slate-50 dark:bg-slate-900">
                 <form id="chat-form" class="flex gap-2">
-                    <input type="text" id="chat-input" placeholder="Ketik pesan Anda..." class="flex-1 px-4 py-2 rounded-lg border border-slate-800/50 bg-slate-50 dark:bg-slate-800 text-white dark:text-white text-black text-sm focus:outline-none focus:border-brand-red transition">
+                    <input type="text" id="chat-input" placeholder="Ketik pesan Anda..." class="flex-1 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800/50 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:outline-none focus:border-brand-red transition">
                     <button type="submit" class="px-4 py-2 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white text-sm font-semibold transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                     </button>
