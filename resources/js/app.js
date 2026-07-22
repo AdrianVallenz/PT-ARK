@@ -16,12 +16,13 @@ const translations = {
             tagline: 'SOLUSI MOBILITAS CERDAS',
             description: 'PT Andalan Reka Karya menghadirkan solusi Intelligent Transportation System (ITS) terintegrasi untuk transportasi masa depan Indonesia.',
             explore: 'Jelajahi Solusi',
-            contact: 'Hubungi Kami'
+            contact: 'Hubungi Kami',
+            ecatalog: 'E-Katalog LKPP'
         },
         stats: {
             cities: 'Kota Kerjasama',
-            companies: 'Perusahaan Kerjasama',
-            systems: 'Sistem ITS Terpasang'
+            companies: 'Mitra Kerjasama',
+            systems: 'Perangkat ATCS/ITS Terpasang'
         },
         about: {
             title: 'TENTANG PT ANDALAN REKA KARYA',
@@ -47,8 +48,12 @@ const translations = {
             moderate: 'Sedang',
             smooth: 'Lancar'
         },
+        ourTeam: {
+            title: 'OUR TEAM',
+            subtitle: 'Tim profesional berpengalaman di bidang ITS'
+        },
         whyChooseUs: {
-            title: 'MENGAPA MEMILIH KAMI?',
+            title: 'OUR TEAM',
             subtitle: 'Tim profesional berpengalaman di bidang ITS'
         }
     },
@@ -68,7 +73,8 @@ const translations = {
             tagline: 'SMART MOBILITY SOLUTION',
             description: 'PT Andalan Reka Karya provides integrated Intelligent Transportation System (ITS) solutions for Indonesia\'s future transportation.',
             explore: 'Explore Solutions',
-            contact: 'Contact Us'
+            contact: 'Contact Us',
+            ecatalog: 'E-Catalog LKPP'
         },
         stats: {
             cities: 'Partner Cities',
@@ -99,8 +105,12 @@ const translations = {
             moderate: 'Moderate',
             smooth: 'Smooth'
         },
+        ourTeam: {
+            title: 'OUR TEAM',
+            subtitle: 'Experienced professional team in ITS field'
+        },
         whyChooseUs: {
-            title: 'WHY CHOOSE US?',
+            title: 'OUR TEAM',
             subtitle: 'Experienced professional team in ITS field'
         }
     }
@@ -120,7 +130,7 @@ function setLanguage(lang) {
 function updateLanguage() {
     const t = translations[currentLang];
     
-    // Update navigation
+    // Update all data-i18n elements
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         const keys = key.split('.');
@@ -132,11 +142,23 @@ function updateLanguage() {
     // Update HTML lang attribute
     document.documentElement.lang = currentLang;
 
-    // Update language selector display
+    // Update language selector display (desktop)
     const langSelector = document.querySelector('.lang-selector span');
     if (langSelector) {
         langSelector.textContent = currentLang === 'id' ? 'ID (INA)' : 'EN (USA)';
     }
+
+    // Update active state on ALL lang-option buttons (desktop + mobile)
+    document.querySelectorAll('.lang-option').forEach(btn => {
+        const btnLang = btn.getAttribute('data-lang');
+        if (btnLang === currentLang) {
+            btn.classList.add('bg-brand-red', 'text-white', 'border-brand-red');
+            btn.classList.remove('text-black', 'dark:text-white');
+        } else {
+            btn.classList.remove('bg-brand-red', 'text-white', 'border-brand-red');
+            btn.classList.add('text-black', 'dark:text-white');
+        }
+    });
 }
 
 // Initialize language on page load
@@ -245,59 +267,7 @@ function initTrafficMap() {
         maxZoom: 20
     }).addTo(map);
 
-    // Sample traffic data for Surakarta
-    const trafficData = [
-        { lat: -7.5615, lng: 110.8294, status: 'congested', name: 'Jl. Slamet Riyadi' },
-        { lat: -7.5515, lng: 110.8394, status: 'moderate', name: 'Jl. Brigjen Suryadi' },
-        { lat: -7.5715, lng: 110.8194, status: 'smooth', name: 'Jl. Moewardi' },
-        { lat: -7.5455, lng: 110.8354, status: 'congested', name: 'Jl. Yosodipuro' },
-        { lat: -7.5755, lng: 110.8454, status: 'moderate', name: 'Jl. Dr. Rajiman' },
-        { lat: -7.5585, lng: 110.8154, status: 'smooth', name: 'Jl. Adi Sucipto' },
-    ];
-
-    // Add markers for traffic conditions
-    trafficData.forEach(point => {
-        const color = point.status === 'congested' ? '#dc2626' :
-                     point.status === 'moderate' ? '#eab308' : '#22c55e';
-
-        const marker = L.circleMarker([point.lat, point.lng], {
-            radius: 15,
-            fillColor: color,
-            color: '#fff',
-            weight: 2,
-            opacity: 1,
-            fillOpacity: 0.8
-        }).addTo(map);
-
-        marker.bindPopup(`
-            <div style="color: #000;">
-                <strong>${point.name}</strong><br>
-                Status: <span style="color: ${color}; font-weight: bold;">
-                    ${point.status === 'congested' ? 'Macet' :
-                      point.status === 'moderate' ? 'Sedang' : 'Lancar'}
-                </span>
-            </div>
-        `);
-    });
-
-    // Update traffic data periodically (simulation)
-    setInterval(() => {
-        trafficData.forEach(point => {
-            // Randomly change traffic status
-            const statuses = ['congested', 'moderate', 'smooth'];
-            point.status = statuses[Math.floor(Math.random() * statuses.length)];
-        });
-
-        // Update markers
-        map.eachLayer(layer => {
-            if (layer instanceof L.CircleMarker) {
-                const randomPoint = trafficData[Math.floor(Math.random() * trafficData.length)];
-                const color = randomPoint.status === 'congested' ? '#dc2626' :
-                             randomPoint.status === 'moderate' ? '#eab308' : '#22c55e';
-                layer.setStyle({ fillColor: color });
-            }
-        });
-    }, 10000); // Update every 10 seconds
+    // Google Maps Traffic layer is enough, no need for redundant circle overlays
 }
 
 // Footer Map Initialization
@@ -305,8 +275,9 @@ function initFooterMap() {
     const mapContainer = document.getElementById('footer-map');
     if (!mapContainer) return;
 
-    // Initialize Leaflet map - Colomadu, Karanganyar coordinates
-    const map = L.map('footer-map').setView([-7.4667, 110.8167], 15);
+    // Initialize Leaflet map - Colomadu, Karanganyar exact coordinates
+    const mapCoords = [-7.5452515, 110.7815365];
+    const map = L.map('footer-map').setView(mapCoords, 16);
 
     // Add tile layer based on theme
     const isDark = document.documentElement.classList.contains('dark');
@@ -321,8 +292,8 @@ function initFooterMap() {
     }).addTo(map);
 
     // Add marker for company location
-    L.marker([-7.4667, 110.8167]).addTo(map)
-        .bindPopup('<strong>PT Andalan Reka Karya</strong><br>Jl. Duren No.94b, Griyan, Baturan<br>Kec. Colomadu, Kabupaten Karanganyar')
+    L.marker(mapCoords).addTo(map)
+        .bindPopup('<strong>PT Andalan Reka Karya</strong><br>Jl. Duren No.94b, Griyan, Baturan<br>Kec. Colomadu, Kabupaten Karanganyar, Jawa Tengah 57171')
         .openPopup();
 }
 
@@ -371,19 +342,30 @@ function togglePassword(inputId) {
 function initCustomerServiceChat() {
     const chatWidget = document.getElementById('chat-widget');
     const customerServiceBtn = document.getElementById('customer-service-btn');
+    const customerServiceBtnMobile = document.getElementById('customer-service-btn-mobile');
     const closeChatBtn = document.getElementById('close-chat');
     const chatForm = document.getElementById('chat-form');
     const chatInput = document.getElementById('chat-input');
     const chatMessages = document.getElementById('chat-messages');
 
     // Toggle chat widget
-    customerServiceBtn.addEventListener('click', () => {
-        chatWidget.classList.toggle('hidden');
-    });
+    if (customerServiceBtn) {
+        customerServiceBtn.addEventListener('click', () => {
+            chatWidget.classList.toggle('hidden');
+        });
+    }
 
-    closeChatBtn.addEventListener('click', () => {
-        chatWidget.classList.add('hidden');
-    });
+    if (customerServiceBtnMobile) {
+        customerServiceBtnMobile.addEventListener('click', () => {
+            chatWidget.classList.toggle('hidden');
+        });
+    }
+
+    if (closeChatBtn) {
+        closeChatBtn.addEventListener('click', () => {
+            chatWidget.classList.add('hidden');
+        });
+    }
 
     // Handle chat form submission
     chatForm.addEventListener('submit', async (e) => {
@@ -434,6 +416,18 @@ function initCustomerServiceChat() {
         }
     });
 
+    function formatChatMessage(text) {
+        if (!text) return '';
+        let str = String(text)
+            .replace(/\\n/g, '\n')
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+        // Convert **text** to <strong>text</strong>
+        str = str.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        return str;
+    }
+
     function addMessage(text, sender) {
         const messageDiv = document.createElement('div');
         messageDiv.className = 'flex items-start gap-3 ' + (sender === 'user' ? 'flex-row-reverse' : '');
@@ -441,7 +435,7 @@ function initCustomerServiceChat() {
         if (sender === 'user') {
             messageDiv.innerHTML = `
                 <div class="bg-brand-red text-white rounded-lg p-3 max-w-[80%] shadow-sm">
-                    <p class="text-sm">${text}</p>
+                    <p class="text-sm whitespace-pre-line leading-relaxed">${formatChatMessage(text)}</p>
                 </div>
                 <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4 text-slate-600 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
@@ -452,8 +446,8 @@ function initCustomerServiceChat() {
                 <div class="w-8 h-8 rounded-full bg-brand-red flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
                 </div>
-                <div class="bg-slate-200/80 dark:bg-slate-800 rounded-lg p-3 max-w-[80%] shadow-sm">
-                    <p class="text-sm text-slate-800 dark:text-slate-200">${text}</p>
+                <div class="bg-slate-200/80 dark:bg-slate-800 rounded-lg p-3 max-w-[85%] shadow-sm">
+                    <p class="text-sm text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed">${formatChatMessage(text)}</p>
                 </div>
             `;
         }
@@ -487,15 +481,17 @@ function initCustomerServiceChat() {
         if (typingIndicator) {
             typingIndicator.remove();
         }
-       function getAIResponse(message) {
+    }
+
+    function getAIResponse(message) {
         const lowerMessage = message.toLowerCase();
 
         if (lowerMessage.includes('harga') || lowerMessage.includes('price') || lowerMessage.includes('biaya') || lowerMessage.includes('ongkos')) {
-            return 'Informasi terkait harga dan pembiayaan solusi ITS kami sangat bergantung pada lingkup proyek, spesifikasi perangkat keras (seperti kapasitas Solar Cell, jenis sensor radar/kamera AI), serta kompleksitas integrasi sistem. Silakan isi formulir di halaman Kontak, atau kirim email langsung ke sales kami di info@ark.co.id. Tim sales kami akan segera merumuskan penawaran komersial (Quotation) terbaik untuk Anda.';
+            return 'Informasi terkait harga dan pembiayaan solusi ITS kami sangat bergantung pada lingkup proyek, spesifikasi perangkat keras, serta kompleksitas integrasi sistem. Silakan isi formulir di halaman Kontak, atau kirim email langsung ke sales kami di andalanrekakarya@gmail.com. Tim sales kami akan segera merumuskan penawaran komersial (Quotation) terbaik untuk Anda.';
         } else if (lowerMessage.includes('produk') || lowerMessage.includes('layanan') || lowerMessage.includes('fitur') || lowerMessage.includes('alat')) {
-            return 'Kami menyediakan berbagai solusi Intelligent Transportation System (ITS) terintegrasi, antara lain:\n1. **APILL Cerdas (Smart Traffic Light)**: Mengatur durasi lampu secara adaptif menggunakan sensor radar atau kamera berbasis AI.\n2. **ATCS (Area Traffic Control System)**: Pusat kendali lalu lintas terintegrasi untuk pemantauan real-time kota.\n3. **VMS Digital (Variable Message Sign)**: Papan informasi jalan tol digital dinamis dengan sistem CMS cloud.\n4. **Sistem Monitoring IoT**: Sensor loop induktif, klasifikasi kendaraan otomatis, dan monitoring kecepatan.\nSilakan jelajahi halaman Produk untuk info spesifikasi lengkap.';
+            return "Kami menyediakan berbagai solusi Intelligent Transportation System (ITS) terintegrasi:\n\n1. APILL Cerdas (Smart Traffic Light): Mengatur durasi lampu secara adaptif.\n2. ATCS (Area Traffic Control System): Pusat kendali lalu lintas terintegrasi.\n3. VMS Digital (Variable Message Sign): Papan informasi jalan tol digital.\n4. Sistem Monitoring IoT: Sensor loop induktif & klasifikasi kendaraan.\n\nSilakan jelajahi halaman Produk untuk spesifikasi lengkap.";
         } else if (lowerMessage.includes('kontak') || lowerMessage.includes('hubungi') || lowerMessage.includes('telepon') || lowerMessage.includes('email') || lowerMessage.includes('alamat') || lowerMessage.includes('lokasi') || lowerMessage.includes('kantor') || lowerMessage.includes('posisi') || lowerMessage.includes('tempat')) {
-            return 'Anda dapat menghubungi kantor pusat kami di:\n- **Alamat**: Jl. Duren No.94b, Griyan, Baturan, Kec. Colomadu, Kabupaten Karanganyar, Jawa Tengah 57171 (dekat Surakarta).\n- **Telepon**: +62 271 123 4567\n- **Email**: info@ark.co.id\n- **Jam Operasional**: Senin - Jumat, 08.00 - 17.00 WIB. Tim teknis support proyek kami selalu siaga 24/7.';
+            return "Anda dapat menghubungi kantor pusat kami di:\n\n• Alamat: Jl. Duren No.94b, Griyan, Baturan, Kec. Colomadu, Kabupaten Karanganyar, Jawa Tengah 57171 (dekat Surakarta)\n• Telepon: +62 271 123 4567\n• Email: andalanrekakarya@gmail.com\n• Jam Operasional: Senin - Jumat, 08.00 - 17.00 WIB\n\nTim teknis support proyek kami selalu siaga 24/7.";
         } else if (lowerMessage.includes('jam') || lowerMessage.includes('buka') || lowerMessage.includes('operasional')) {
             return 'Kantor kami buka setiap hari Senin - Jumat, pukul 08.00 - 17.00 WIB. Namun untuk monitoring sistem dan dukungan darurat bagi instansi mitra (CCTV, ATCS, APILL), tim teknis lapangan kami siaga penuh 24 jam sehari, 7 hari seminggu.';
         } else if (lowerMessage.includes('terima kasih') || lowerMessage.includes('thanks') || lowerMessage.includes('makasih') || lowerMessage.includes('suwun')) {
@@ -505,7 +501,7 @@ function initCustomerServiceChat() {
         } else if (lowerMessage.includes('perusahaan') || lowerMessage.includes('company') || lowerMessage.includes('apa itu') || lowerMessage.includes('tentang')) {
             return 'PT Andalan Reka Karya (ARK) adalah anak perusahaan resmi dari PT Marktel yang bergerak di bidang Intelligent Transportation System (ITS). Kami berfokus pada penyusunan perangkat keras dan perangkat lunak cerdas untuk manajemen lalu lintas jalan perkotaan dan jalan tol di seluruh Indonesia guna mewujudkan mobilitas yang aman, lancar, dan efisien.';
         } else if (lowerMessage.includes('sejarah') || lowerMessage.includes('history') || lowerMessage.includes('berdiri') || lowerMessage.includes('didirikan') || lowerMessage.includes('journey')) {
-            return 'PT Andalan Reka Karya didirikan pada tahun 2018 sebagai wujud komitmen PT Marktel dalam melahirkan anak perusahaan yang fokus khusus pada solusi integrasi transportasi pintar (ITS) dan rekayasa lalu lintas. Kami kini telah dipercaya untuk memasang dan mengelola sistem transportasi di lebih dari 100 kota di Indonesia.';
+            return 'PT Andalan Reka Karya didirikan sebagai wujud komitmen PT Marktel dalam melahirkan anak perusahaan yang fokus khusus pada solusi integrasi transportasi pintar (ITS) dan rekayasa lalu lintas. Kami kini telah dipercaya untuk memasang dan mengelola sistem transportasi di berbagai kota di Indonesia.';
         } else if (lowerMessage.includes('visi') || lowerMessage.includes('misi')) {
             return 'Visi kami adalah menjadi pelopor utama penyedia teknologi transportasi pintar terintegrasi di Indonesia yang meningkatkan keselamatan dan efisiensi berkendara. Misi kami meliputi pengembangan hardware-software berstandar nasional, membantu pemerintah menanggulangi kemacetan, serta menjaga kepatuhan TKDN dalam negeri.';
         } else if (lowerMessage.includes('apill') || lowerMessage.includes('traffic light') || lowerMessage.includes('lampu lalu lintas') || lowerMessage.includes('merah')) {
@@ -521,13 +517,137 @@ function initCustomerServiceChat() {
         } else if (lowerMessage.includes('surakarta') || lowerMessage.includes('solo') || lowerMessage.includes('karanganyar') || lowerMessage.includes('colomadu')) {
             return 'Kantor operasional kami berada di Colomadu, Kabupaten Karanganyar, Jawa Tengah (wilayah Solo Raya / Surakarta). Kami sangat bangga melayani kebutuhan infrastruktur jalan pintar di daerah Surakarta dan sekitarnya, serta terus melakukan ekspansi proyek ke seluruh Indonesia.';
         } else if (lowerMessage.includes('proyek') || lowerMessage.includes('project') || lowerMessage.includes('klien') || lowerMessage.includes('kerjasama') || lowerMessage.includes('mitra')) {
-            return 'Kami bekerja sama erat dengan Dinas Perhubungan (Dishub) tingkat kota, kabupaten, dan provinsi, Kementerian Perhubungan (Kemenhub) RI, serta Badan Usaha Jalan Tol (BUJT) swasta maupun BUMN. Kami telah menyelesaikan lebih dari 100 instalasi sistem pintar di seluruh Indonesia.';
+            return 'Kami bekerja sama erat dengan Dinas Perhubungan (Dishub) tingkat kota, kabupaten, dan provinsi, Kementerian Perhubungan (Kemenhub) RI, serta Badan Usaha Jalan Tol (BUJT) swasta maupun BUMN. Silakan cek halaman Kota Kerjasama untuk melihat daftar sebaran kota.';
         } else if (lowerMessage.includes('sertifikat') || lowerMessage.includes('iso') || lowerMessage.includes('sni') || lowerMessage.includes('standar')) {
             return 'Seluruh produk lampu isyarat (APILL), kontroler ATCS, dan papan VMS kami telah memenuhi spesifikasi teknis resmi dari Kementerian Perhubungan, memiliki sertifikasi Standar Nasional Indonesia (SNI), serta diproduksi di bawah manajemen mutu ISO 9051.';
         } else if (lowerMessage.includes('web') || lowerMessage.includes('website') || lowerMessage.includes('fitur web')) {
             return 'Website kami menampilkan informasi lengkap mengenai rekayasa transportasi, profil tim, modul ATCS, live monitoring data, dan peta lalu lintas Surakarta. Anda juga dapat menggunakan formulir kontak untuk berkonsultasi mengenai kebutuhan proyek Anda.';
         } else {
-            return 'Terima kasih atas pesan Anda. Terkait pertanyaan spesifik Anda, silakan ajukan secara resmi melalui email ke info@ark.co.id, atau tim admin kami akan segera menanggapi langsung chat ini apabila Anda meninggalkan kontak nama, email, atau nomor telepon aktif.';
+            return 'Terima kasih atas pesan Anda. Silakan sampaikan detail kebutuhan Anda, atau ajukan pertanyaan resmi melalui email ke andalanrekakarya@gmail.com atau formulir di halaman Kontak.';
         }
     }   }
 }
+
+/* =============================================
+   SCROLL REVEAL ANIMATIONS (IntersectionObserver)
+   ============================================= */
+
+(function initScrollReveal() {
+    // All reveal selectors
+    const revealSelectors = '.reveal, .reveal-left, .reveal-right, .reveal-zoom';
+
+    const revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                // Once revealed, stop observing to save resources
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12,       // trigger when 12% of element is visible
+        rootMargin: '0px 0px -40px 0px'  // slightly before the element enters
+    });
+
+    // Also trigger section-title-line animated underline
+    const titleLineObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                titleLineObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    function attachObservers() {
+        document.querySelectorAll(revealSelectors).forEach(function(el) {
+            revealObserver.observe(el);
+        });
+        document.querySelectorAll('.section-title-line').forEach(function(el) {
+            titleLineObserver.observe(el);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachObservers);
+    } else {
+        attachObservers();
+    }
+})();
+
+/* =============================================
+   ANIMATED NUMBER COUNTER (stat-number)
+   ============================================= */
+
+(function initCounterAnimations() {
+    /**
+     * Smoothly count up a number from 0 to target
+     * @param {HTMLElement} el  - the element to update
+     * @param {number} target   - final number value
+     * @param {string} suffix   - appended text (e.g. "+")
+     * @param {number} duration - animation duration in ms
+     */
+    function animateCounter(el, target, suffix, duration) {
+        suffix = suffix || '';
+        duration = duration || 1800;
+
+        var startTime = null;
+        var startValue = 0;
+
+        // Easing function: ease-out cubic
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        function step(timestamp) {
+            if (!startTime) startTime = timestamp;
+            var elapsed = timestamp - startTime;
+            var progress = Math.min(elapsed / duration, 1);
+            var eased = easeOutCubic(progress);
+            var current = Math.floor(eased * (target - startValue) + startValue);
+            el.textContent = current + suffix;
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                // Snap to final value
+                el.textContent = target + suffix;
+                el.classList.add('counting'); // trigger pop animation
+                setTimeout(function() { el.classList.remove('counting'); }, 400);
+            }
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    var counterObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                var el = entry.target;
+                var target = parseInt(el.getAttribute('data-counter'), 10);
+                var suffix = el.getAttribute('data-suffix') || '';
+                if (!isNaN(target)) {
+                    animateCounter(el, target, suffix, 1600);
+                }
+                counterObserver.unobserve(el);
+            }
+        });
+    }, {
+        threshold: 0.5
+    });
+
+    function attachCounterObservers() {
+        document.querySelectorAll('[data-counter]').forEach(function(el) {
+            // Set initial display to 0 so counter starts from 0
+            var suffix = el.getAttribute('data-suffix') || '';
+            el.textContent = '0' + suffix;
+            counterObserver.observe(el);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachCounterObservers);
+    } else {
+        attachCounterObservers();
+    }
+})();

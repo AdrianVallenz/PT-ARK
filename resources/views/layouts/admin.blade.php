@@ -55,6 +55,12 @@
                 <a href="{{ route('admin.chats.index') }}" class="px-4 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('admin.chats*') ? 'bg-brand-red text-white' : 'text-black dark:text-slate-300 hover:bg-slate-700/50' }} transition">
                     Chats
                 </a>
+                <a href="{{ route('admin.partners') }}" class="px-4 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('admin.partners*') || request()->routeIs('admin.partner.*') ? 'bg-brand-red text-white' : 'text-black dark:text-slate-300 hover:bg-slate-700/50' }} transition">
+                    Logo Partner
+                </a>
+                <a href="{{ route('admin.team') }}" class="px-4 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('admin.team*') ? 'bg-brand-red text-white' : 'text-black dark:text-slate-300 hover:bg-slate-700/50' }} transition">
+                    Our Team
+                </a>
                 <a href="{{ route('admin.settings') }}" class="px-4 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('admin.settings*') ? 'bg-brand-red text-white' : 'text-black dark:text-slate-300 hover:bg-slate-700/50' }} transition">
                     Settings
                 </a>
@@ -63,7 +69,7 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="w-full py-4">
         @yield('content')
     </main>
 

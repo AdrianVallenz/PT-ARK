@@ -40,9 +40,9 @@ class DatabaseSeeder extends Seeder
 
         // 3. Setup Company Settings
         $settings = [
-            'address' => 'Jl. Soekarno Hatta No. 732, Gedebage, Bandung, Jawa Barat, Indonesia',
-            'email' => 'info@ark.co.id',
-            'phone' => '+62 22 783 1234',
+            'address' => 'Jl. Duren No.94b, Griyan, Baturan, Kec. Colomadu, Kabupaten Karanganyar, Jawa Tengah 57171, Indonesia',
+            'email' => 'andalanrekakarya@gmail.com',
+            'phone' => '+62 271 123 4567',
             'hero_video_url' => 'https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c054ba2011c750bb206eedaf0e86b937&profile_id=139&oauth2_token_id=57447761',
             'tagline' => 'SMART MOBILITY SOLUTIONS',
             'company_description' => 'PT Andalan Reka Karya menghadirkan solusi rekayasa lalu lintas dan Intelligent Transportation System (ITS) yang inovatif, andal, dan berkualitas untuk mendukung terciptanya infrastruktur transportasi yang aman, efisien, dan berkelanjutan di Indonesia.',
@@ -88,6 +88,61 @@ class DatabaseSeeder extends Seeder
                     'description' => $prod['description'],
                     'features' => $prod['features'],
                 ]
+            );
+        }
+
+        $this->call(CooperationDataSeeder::class);
+
+        // 5. Setup Sample Project Locations (Map Pins)
+        $projectLocations = [
+            [
+                'name' => 'ATCS Kota Bandung',
+                'address' => 'Jl. Soekarno-Hatta, Gedebage, Kota Bandung, Jawa Barat',
+                'description' => 'Penyusunan Kontroler APILL Cerdas & Kamera AI',
+                'year' => 2024,
+                'status' => 'Selesai',
+            ],
+            [
+                'name' => 'Sistem APILL Adaptif Surakarta',
+                'address' => 'Jl. Slamet Riyadi, Kota Surakarta, Jawa Tengah',
+                'description' => 'Instalasi APILL Adaptif Cerdas Terintegrasi',
+                'year' => 2025,
+                'status' => 'Selesai',
+            ],
+            [
+                'name' => 'VMS Tol Cipali',
+                'address' => 'Gerbang Tol Cikopo, Purwakarta, Jawa Barat',
+                'description' => 'Penyediaan Variable Message Sign (VMS) Tol',
+                'year' => 2026,
+                'status' => 'Berjalan',
+            ],
+            [
+                'name' => 'ATCS Kota Semarang',
+                'address' => 'Simpang Lima, Kota Semarang, Jawa Tengah',
+                'description' => 'Integrasi Pusat Kendali ATCS Kota',
+                'year' => 2023,
+                'status' => 'Selesai',
+            ],
+            [
+                'name' => 'Monitoring Kamera AI Surabaya',
+                'address' => 'Jl. Tunjungan, Kota Surabaya, Jawa Timur',
+                'description' => 'Sensor Kamera AI Klasifikasi Kendaraan',
+                'year' => 2025,
+                'status' => 'Maintenance',
+            ],
+            [
+                'name' => 'ATCS Kota Denpasar',
+                'address' => 'Jl. Teuku Umar, Kota Denpasar, Bali',
+                'description' => 'Penyusunan Kontroler APILL Cerdas',
+                'year' => 2024,
+                'status' => 'Selesai',
+            ],
+        ];
+
+        foreach ($projectLocations as $loc) {
+            \App\Models\ProjectLocation::updateOrCreate(
+                ['name' => $loc['name']],
+                $loc
             );
         }
     }

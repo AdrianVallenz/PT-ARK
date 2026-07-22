@@ -10,42 +10,7 @@
             
             <!-- Left Sidebar Navigation -->
             <div class="col-span-1 lg:col-span-3">
-                <div class="glass-card dark:glass-card glass-card-light rounded-2xl border border-slate-800/60 p-6 shadow-xl sticky top-24 bg-black/45">
-                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-800/60">
-                        <div class="w-10 h-10 rounded-full bg-brand-red flex items-center justify-center text-white font-extrabold text-sm">A</div>
-                        <div>
-                            <h4 class="font-bold text-slate-100 dark:text-slate-100 text-slate-900 text-sm">Administrator</h4>
-                            <span class="text-[9px] uppercase tracking-wider text-brand-red font-semibold">Tingkat Tertinggi</span>
-                        </div>
-                    </div>
-                    
-                    <ul class="space-y-2 text-xs">
-                        <li>
-                            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg border border-slate-800/50 text-slate-300 dark:text-slate-300 text-slate-700 hover:border-brand-red hover:text-brand-red transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"></path></svg>
-                                <span>Ringkasan</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('admin.products') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg border border-slate-800/50 text-slate-300 dark:text-slate-300 text-slate-700 hover:border-brand-red hover:text-brand-red transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                                <span>Kelola Produk</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('admin.inbox') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-brand-red text-white font-bold transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                                <span>Kotak Masuk</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('admin.settings') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg border border-slate-800/50 text-slate-300 dark:text-slate-300 text-slate-700 hover:border-brand-red hover:text-brand-red transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                                <span>Pengaturan Web</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+                @include('dashboard.partials.sidebar')
             </div>
 
             <!-- Right Main Panel: Inbox Submissions List -->
@@ -56,46 +21,116 @@
                     <p class="text-xs text-brand-light-grey">Lihat pengajuan kemitraan, pertanyaan, dan proposal penawaran dari calon klien</p>
                 </div>
 
+                {{-- Flash success message --}}
+                @if(session('success'))
+                    <div class="p-4 rounded-xl bg-green-500/10 border border-green-500/30 text-green-400 text-sm font-semibold flex items-center gap-2">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                {{-- Error messages --}}
+                @if($errors->any())
+                    <div class="p-4 rounded-xl bg-brand-red/10 border border-brand-red/30 text-brand-red text-sm font-semibold flex items-start gap-2">
+                        <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div>{{ $errors->first() }}</div>
+                    </div>
+                @endif
+
                 <div class="space-y-6">
                     @forelse($submissions as $sub)
-                        <div class="glass-card dark:glass-card glass-card-light rounded-xl border border-slate-800/80 p-6 flex flex-col justify-between overflow-hidden shadow-lg bg-black/35">
+                        <div class="glass-card dark:glass-card glass-card-light rounded-xl border border-slate-800/80 overflow-hidden shadow-lg bg-black/35">
                             
                             <!-- Header info -->
-                            <div class="flex justify-between items-start gap-4 flex-wrap border-b border-slate-800/50 pb-3 mb-4">
-                                <div class="text-xs">
-                                    <h4 class="font-bold text-sm text-slate-200">{{ $sub->name }}</h4>
-                                    <span class="text-brand-light-grey block mt-0.5">Email: <strong>{{ $sub->email }}</strong> @if($sub->company) | Perusahaan: <strong>{{ $sub->company }}</strong> @endif</span>
+                            <div class="p-6 pb-4">
+                                <div class="flex justify-between items-start gap-4 flex-wrap border-b border-slate-800/50 pb-3 mb-4">
+                                    <div class="text-xs">
+                                        <h4 class="font-bold text-sm text-slate-200">{{ $sub->name }}</h4>
+                                        <span class="text-brand-light-grey block mt-0.5">Email: <strong>{{ $sub->email }}</strong> @if($sub->company) | Perusahaan: <strong>{{ $sub->company }}</strong> @endif</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="text-[9px] text-brand-light-grey font-mono">{{ $sub->created_at->format('d M Y H:i') }} WIB</span>
+                                        @if($sub->replied_at)
+                                            <span class="text-[9px] px-2.5 py-0.5 rounded bg-blue-500/15 border border-blue-500/25 text-blue-400 uppercase font-semibold">Sudah Dibalas</span>
+                                        @endif
+                                        @if($sub->status === 'unread')
+                                            <span class="text-[9px] px-2.5 py-0.5 rounded bg-brand-red/15 border border-brand-red/25 text-brand-red uppercase font-semibold animate-pulse">Belum Dibaca</span>
+                                        @else
+                                            <span class="text-[9px] px-2.5 py-0.5 rounded bg-green-500/15 border border-green-500/25 text-green-400 uppercase font-semibold">Telah Dibaca</span>
+                                        @endif
+                                    </div>
                                 </div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-[9px] text-brand-light-grey font-mono">{{ $sub->created_at->format('d M Y H:i') }} WIB</span>
-                                    @if($sub->status === 'unread')
-                                        <span class="text-[9px] px-2.5 py-0.5 rounded bg-brand-red/15 border border-brand-red/25 text-brand-red uppercase font-semibold animate-pulse">Belum Dibaca</span>
-                                    @else
-                                        <span class="text-[9px] px-2.5 py-0.5 rounded bg-green-500/15 border border-green-500/25 text-green-400 uppercase font-semibold">Telah Dibaca</span>
-                                    @endif
+
+                                <!-- Message content -->
+                                <p class="text-xs text-slate-300 dark:text-slate-300 text-slate-800 leading-relaxed whitespace-pre-wrap">{{ $sub->message }}</p>
+
+                                <!-- Actions -->
+                                <div class="mt-5 pt-4 border-t border-slate-800/50 flex justify-between items-center flex-wrap gap-3 text-xs">
+                                    <div class="flex items-center gap-3">
+                                        <!-- Toggle Read -->
+                                        <form method="POST" action="{{ route('admin.inbox.toggle', $sub->id) }}">
+                                            @csrf
+                                            <button type="submit" class="text-xs font-semibold {{ $sub->status === 'unread' ? 'text-blue-400 hover:text-blue-300' : 'text-slate-400 hover:text-white' }} transition">
+                                                {{ $sub->status === 'unread' ? 'Tandai Telah Dibaca' : 'Tandai Belum Dibaca' }}
+                                            </button>
+                                        </form>
+
+                                        @if($sub->email)
+                                            <!-- Reply Button -->
+                                            <button type="button"
+                                                onclick="toggleReplyForm({{ $sub->id }})"
+                                                class="text-xs font-semibold text-green-400 hover:text-green-300 transition flex items-center gap-1">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
+                                                Balas via Email
+                                            </button>
+                                        @endif
+                                    </div>
+
+                                    <!-- Delete -->
+                                    <form method="POST" action="{{ route('admin.inbox.destroy', $sub->id) }}" onsubmit="return confirm('Apakah Anda yakin ingin menghapus pesan ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-xs font-semibold text-brand-red hover:text-brand-red-dark transition">
+                                            Hapus Pesan
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
 
-                            <!-- Message content -->
-                            <p class="text-xs text-slate-300 dark:text-slate-300 text-slate-800 leading-relaxed whitespace-pre-wrap">{{ $sub->message }}</p>
+                            <!-- Reply Form (hidden by default) -->
+                            @if($sub->email)
+                            <div id="reply-form-{{ $sub->id }}" class="hidden border-t border-slate-700/50 bg-slate-900/40 dark:bg-slate-900/60 p-5">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
+                                    <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Balas ke: <span class="text-green-400">{{ $sub->email }}</span></span>
+                                </div>
 
-                            <!-- Actions -->
-                            <div class="mt-6 pt-4 border-t border-slate-800/50 flex justify-between items-center flex-wrap gap-4 text-xs">
-                                <form method="POST" action="{{ route('admin.inbox.toggle', $sub->id) }}">
+                                <form method="POST" action="{{ route('admin.inbox.reply', $sub->id) }}" class="space-y-3">
                                     @csrf
-                                    <button type="submit" class="text-xs font-semibold {{ $sub->status === 'unread' ? 'text-blue-400 hover:text-blue-300' : 'text-slate-400 hover:text-white' }} transition">
-                                        {{ $sub->status === 'unread' ? 'Tandai Telah Dibaca' : 'Tandai Belum Dibaca' }}
-                                    </button>
-                                </form>
-
-                                <form method="POST" action="{{ route('admin.inbox.destroy', $sub->id) }}" onsubmit="return confirm('Apakah Anda yakin ingin menghapus pesan ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-xs font-semibold text-brand-red hover:text-brand-red-dark transition">
-                                        Hapus Pesan
-                                    </button>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-slate-400 tracking-wider mb-1.5">Pesan Balasan *</label>
+                                        <textarea
+                                            name="reply_message"
+                                            rows="5"
+                                            required
+                                            placeholder="Tulis balasan Anda di sini. Email akan dikirim langsung ke {{ $sub->email }}..."
+                                            class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 placeholder-slate-500 text-xs focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition resize-y"
+                                        ></textarea>
+                                        <p class="text-[10px] text-slate-500 mt-1">Email akan dikirim dengan format terstruktur beserta pesan asli pengirim.</p>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <button type="submit" class="px-5 py-2.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                                            Kirim Balasan
+                                        </button>
+                                        <button type="button" onclick="toggleReplyForm({{ $sub->id }})" class="text-xs text-slate-400 hover:text-white transition">
+                                            Batal
+                                        </button>
+                                    </div>
                                 </form>
                             </div>
+                            @endif
+
                         </div>
                     @empty
                         <div class="text-center py-20 glass-card rounded-xl border border-slate-800/60 p-8">
@@ -114,4 +149,16 @@
         </div>
     </div>
 </section>
+
+<script>
+    function toggleReplyForm(id) {
+        const form = document.getElementById('reply-form-' + id);
+        if (form) {
+            form.classList.toggle('hidden');
+            if (!form.classList.contains('hidden')) {
+                form.querySelector('textarea')?.focus();
+            }
+        }
+    }
+</script>
 @endsection

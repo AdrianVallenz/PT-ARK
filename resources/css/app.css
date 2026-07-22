@@ -83,11 +83,11 @@
 
 /* Glassmorphism Utilities */
 @utility glass-card {
-    background: rgba(26, 26, 26, 0.45);
+    background: rgba(75, 75, 75, 0.45);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
 }
 
 @utility glass-card-light {
@@ -184,3 +184,214 @@
         linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
 }
+
+/* =============================================
+   SCROLL REVEAL ANIMATIONS
+   ============================================= */
+
+/* Base hidden state for scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-zoom {
+    opacity: 0;
+    transform: scale(0.88);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+/* Visible state triggered by IntersectionObserver */
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-zoom.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Stagger delays for child card items */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* =============================================
+   NUMBER COUNTER ANIMATION
+   ============================================= */
+
+.stat-number {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.stat-number.counting {
+    animation: stat-pop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes stat-pop {
+    0% { transform: scale(0.7); opacity: 0.4; }
+    70% { transform: scale(1.08); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Glowing number effect */
+.stat-number-glow {
+    text-shadow: 0 0 20px rgba(224, 26, 34, 0.4), 0 0 40px rgba(224, 26, 34, 0.15);
+}
+
+/* =============================================
+   SECTION HEADING DECORATIVE UNDERLINE
+   ============================================= */
+
+.section-title-line {
+    display: inline-block;
+    position: relative;
+}
+
+.section-title-line::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    transform: translateX(-50%) scaleX(0);
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e01a22, transparent);
+    border-radius: 2px;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-title-line.visible::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* =============================================
+   ENHANCED CARD AESTHETICS
+   ============================================= */
+
+/* Subtle gradient top border on cards */
+.card-gradient-border {
+    position: relative;
+}
+
+.card-gradient-border::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e01a22 50%, transparent);
+    border-radius: 2px 2px 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card-gradient-border:hover::before {
+    opacity: 1;
+}
+
+/* Floating animation for hero section decorative elements */
+@keyframes float-gentle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+@utility float-gentle {
+    animation: float-gentle 4s ease-in-out infinite;
+}
+
+/* Shimmer effect on stat cards */
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+.stat-shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(224, 26, 34, 0.08) 50%, transparent 100%);
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+}
+
+/* =============================================
+   CUSTOM LEAFLET MAP AESTHETICS
+   ============================================= */
+
+.custom-map-pin {
+    overflow: visible !important;
+}
+
+.map-pulse-ring {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    opacity: 0.65;
+    animation: pinPulse 1.8s infinite ease-out;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes pinPulse {
+    0% { transform: scale(0.5); opacity: 0.8; }
+    100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Glassmorphism Popup styling */
+.leaflet-popup-content-wrapper {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    border-radius: 14px !important;
+    color: #0b0b0b !important;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15) !important;
+    padding: 2px !important;
+}
+
+.dark .leaflet-popup-content-wrapper {
+    background: rgba(15, 15, 15, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #f4f4f4 !important;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-popup-tip {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(12px) !important;
+}
+
+.dark .leaflet-popup-tip {
+    background: rgba(15, 15, 15, 0.85) !important;
+}
+
+.leaflet-popup-content {
+    margin: 12px 14px !important;
+    line-height: 1.4 !important;
+}
+
+.leaflet-container {
+    font-family: 'Outfit', sans-serif !important;
+}
+

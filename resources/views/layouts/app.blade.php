@@ -28,6 +28,21 @@
             document.documentElement.classList.remove('dark');
         }
     </script>
+    <style>
+        /* Force modals and toast notifications to render on top of all maps and elements */
+        #privacy-modal, #terms-modal {
+            z-index: 9999999 !important;
+            position: fixed !important;
+        }
+        #toast {
+            z-index: 99999999 !important;
+            position: fixed !important;
+        }
+        /* Keep Leaflet map containers beneath modals */
+        .leaflet-container, .leaflet-pane, .leaflet-top, .leaflet-bottom {
+            z-index: 10 !important;
+        }
+    </style>
 </head>
 <body class="bg-white text-black dark:bg-brand-black dark:text-white transition-colors duration-300 min-h-screen flex flex-col font-sans overflow-x-hidden">
 
@@ -40,9 +55,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Logo PT ARK -->
-                <div class="flex-shrink-0 flex items-center">
+                <div class="flex-shrink-0 flex items-center py-1">
                     <a href="{{ route('home') }}" class="flex items-center">
-                        <img src="{{ asset('images/logoark.png') }}" alt="PT Andalan Reka Karya Logo" class="h-12 w-auto object-contain">
+                        <img src="{{ asset('images/logoark.png') }}" alt="PT Andalan Reka Karya Logo" class="h-10 sm:h-11 w-auto object-contain transition-transform duration-200 hover:scale-105">
                     </a>
                 </div>
 
@@ -57,12 +72,12 @@
                 <!-- Right Nav Controls (Language, Theme Toggle, Auth) -->
                 <div class="hidden md:flex items-center space-x-6">
                     <!-- Language Selector -->
-                    <div class="relative group lang-selector">
-                        <button class="flex items-center gap-1 text-sm font-medium hover:text-brand-red text-black dark:text-slate-300 transition">
+                    <div class="relative lang-selector" id="lang-selector-wrapper">
+                        <button id="lang-selector-btn" class="flex items-center gap-1 text-sm font-medium hover:text-brand-red text-black dark:text-slate-300 transition focus:outline-none">
                             <span>ID (INA)</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
-                        <div class="absolute right-0 mt-2 w-32 rounded-md shadow-lg glass-card dark:glass-card glass-card-light opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-200 z-50 p-1">
+                        <div id="lang-selector-menu" class="absolute right-0 mt-2 w-32 rounded-md shadow-lg glass-card dark:glass-card glass-card-light opacity-0 invisible transition-all duration-200 z-50 p-1">
                             <a href="#" class="lang-option block px-4 py-2 text-xs rounded hover:bg-brand-red hover:text-white text-black dark:text-white" data-lang="id">Indonesia (ID)</a>
                             <a href="#" class="lang-option block px-4 py-2 text-xs rounded hover:bg-brand-red hover:text-white text-black dark:text-white" data-lang="en">English (EN)</a>
                         </div>
@@ -90,6 +105,12 @@
                         <svg id="theme-toggle-light-icon-mob" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 2.293a1 1 0 011.414 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zm4 4.707a1 1 0 011 1v1a1 1 0 11-2 0V10a1 1 0 011-1zm-2.293 4a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 14a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.707 13.707a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM2 10a1 1 0 011-1h1a1 1 0 110 2H3a1 1 0 01-1-1zm2.293-4.707a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM14 10a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                         <svg id="theme-toggle-dark-icon-mob" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
                     </button>
+
+                    <!-- Mobile Customer Service -->
+                    <button id="customer-service-btn-mobile" class="p-2 rounded text-brand-red hover:bg-slate-800/30 relative">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-brand-red rounded-full animate-pulse"></span>
+                    </button>
                     
                     <button id="mobile-menu-btn" class="text-black dark:text-slate-300 hover:text-brand-red focus:outline-none">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
@@ -100,27 +121,37 @@
 
         <!-- Mobile Drawer Menu -->
         <div id="mobile-menu" class="hidden md:hidden glass-navbar dark:glass-navbar glass-navbar-light border-b border-slate-800/80 px-4 pt-2 pb-6 space-y-2 animate-fade-in-up">
-            <a href="{{ route('home') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Beranda</a>
-            <a href="{{ route('about') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Tentang Kami</a>
-            <a href="{{ route('products.index') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Produk & Solusi</a>
-            <a href="{{ route('contact') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Kontak</a>
+            <a href="{{ route('home') }}" data-i18n="nav.home" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Beranda</a>
+            <a href="{{ route('about') }}" data-i18n="nav.about" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Tentang Kami</a>
+            <a href="{{ route('products.index') }}" data-i18n="nav.products" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Produk & Solusi</a>
+            <a href="{{ route('contact') }}" data-i18n="nav.contact" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Kontak</a>
+            <hr class="border-slate-800 my-2">
+            {{-- Mobile Language Switcher --}}
+            <div class="px-3 py-2">
+                <p class="text-xs text-slate-500 dark:text-slate-500 uppercase tracking-wider font-semibold mb-2">Bahasa / Language</p>
+                <div class="flex gap-2">
+                    <button class="lang-option flex-1 py-2 px-3 rounded-lg text-sm font-bold border border-slate-300 dark:border-slate-700 hover:bg-brand-red hover:border-brand-red hover:text-white text-black dark:text-white transition" data-lang="id">
+                        🇮🇩 Indonesia
+                    </button>
+                    <button class="lang-option flex-1 py-2 px-3 rounded-lg text-sm font-bold border border-slate-300 dark:border-slate-700 hover:bg-brand-red hover:border-brand-red hover:text-white text-black dark:text-white transition" data-lang="en">
+                        🇺🇸 English
+                    </button>
+                </div>
+            </div>
             <hr class="border-slate-800 my-2">
             @auth
                 <div class="px-3 py-2 text-xs text-black dark:text-brand-light-grey">Akses: {{ Auth::user()->role === 'admin' ? 'Admin' : 'Pengguna' }}</div>
                 @if(Auth::user()->isAdmin())
-                    <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Panel Admin</a>
+                    <a href="{{ route('admin.dashboard') }}" data-i18n="nav.adminPanel" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Panel Admin</a>
                 @else
-                    <a href="{{ route('user.dashboard') }}" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Dashboard Saya</a>
+                    <a href="{{ route('user.dashboard') }}" data-i18n="nav.userDashboard" class="block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Dashboard Saya</a>
                 @endif
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="w-full text-left block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Keluar (Logout)</button>
+                    <button type="submit" data-i18n="nav.logout" class="w-full text-left block px-3 py-2 rounded text-base font-semibold text-black dark:text-white hover:bg-brand-red/10 hover:text-brand-red transition">Keluar (Logout)</button>
                 </form>
-            @else
-                <a href="{{ route('login') }}" class="block text-center py-2 rounded border border-slate-700 hover:border-brand-red text-base font-semibold text-black dark:text-white">Masuk</a>
-                <a href="{{ route('register') }}" class="block text-center py-2 rounded bg-brand-red hover:bg-brand-red-dark text-white text-base font-semibold glow-red">Daftar</a>
             @endauth
-        </div>
+        </div>      </div>
     </nav>
 
     <!-- Main Content wrapper -->
@@ -161,16 +192,20 @@
                                     <strong class="text-black dark:text-slate-300">Alamat:</strong><br>
                                     Jl. Duren No.94b, Griyan, Baturan<br>
                                     Kec. Colomadu, Kabupaten Karanganyar<br>
-                                    Jawa Tengah 57171
+                                    Jawa Tengah 57171, Indonesia
                                 </span>
                             </li>
                             <li class="flex items-center gap-2">
                                 <svg class="w-4 h-4 text-brand-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                                <span>info@ark.co.id</span>
+                                <a href="mailto:{{ \App\Models\CompanySetting::getVal('email', 'andalanrekakarya@gmail.com') }}" class="hover:text-brand-red transition">
+                                    {{ \App\Models\CompanySetting::getVal('email', 'andalanrekakarya@gmail.com') }}
+                                </a>
                             </li>
                             <li class="flex items-center gap-2">
                                 <svg class="w-4 h-4 text-brand-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                                <span>+62 271 123 4567</span>
+                                <a href="tel:{{ \App\Models\CompanySetting::getVal('phone', '+62 271 123 4567') }}" class="hover:text-brand-red transition">
+                                    {{ \App\Models\CompanySetting::getVal('phone', '+62 271 123 4567') }}
+                                </a>
                             </li>
                         </ul>
                     </div>
@@ -198,8 +233,8 @@
                     &copy; {{ date('Y') }} PT Andalan Reka Karya. Hak Cipta Dilindungi Undang-Undang.
                 </div>
                 <div class="flex items-center gap-4">
-                    <a href="#" class="text-black dark:text-brand-light-grey hover:text-brand-red transition">Kebijakan Privasi</a>
-                    <a href="#" class="text-black dark:text-brand-light-grey hover:text-brand-red transition">Syarat & Ketentuan</a>
+                    <button type="button" onclick="openPrivacyModal()" class="text-black dark:text-brand-light-grey hover:text-brand-red transition font-medium">Kebijakan Privasi</button>
+                    <button type="button" onclick="openTermsModal()" class="text-black dark:text-brand-light-grey hover:text-brand-red transition font-medium">Syarat & Ketentuan</button>
                 </div>
             </div>
         </div>
@@ -249,22 +284,22 @@
         </div>
     </div>
 
-    <!-- Toast Notification Widget -->
+    <!-- Toast Notification Widget (Readable in both Light and Dark mode) -->
     @if(session('success') || session('error'))
-        <div id="toast" class="fixed bottom-5 right-5 z-50 glass-card dark:glass-card glass-card-light rounded-lg border-l-4 {{ session('success') ? 'border-green-500' : 'border-brand-red' }} shadow-xl max-w-sm p-4 animate-fade-in-up duration-300">
+        <div id="toast" class="fixed bottom-5 right-5 z-[999999] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl border-l-4 {{ session('success') ? 'border-l-green-500' : 'border-l-brand-red' }} shadow-2xl max-w-sm p-4 animate-fade-in-up duration-300">
             <div class="flex items-start gap-3">
                 <div class="shrink-0 mt-0.5">
                     @if(session('success'))
-                        <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     @else
                         <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                     @endif
                 </div>
                 <div class="flex-grow">
-                    <h4 class="text-sm font-semibold text-white dark:text-white text-black">{{ session('success') ? 'Berhasil' : 'Galat/Error' }}</h4>
-                    <p class="text-xs text-white dark:text-brand-light-grey text-black mt-1">{{ session('success') ?? session('error') }}</p>
+                    <h4 class="text-sm font-bold text-slate-900 dark:text-white">{{ session('success') ? 'Berhasil' : 'Galat/Error' }}</h4>
+                    <p class="text-xs text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">{{ session('success') ?? session('error') }}</p>
                 </div>
-                <button onclick="document.getElementById('toast').remove()" class="shrink-0 text-brand-light-grey hover:text-white">
+                <button onclick="document.getElementById('toast').remove()" class="shrink-0 text-slate-400 hover:text-slate-700 dark:hover:text-white">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
@@ -277,18 +312,96 @@
         </script>
     @endif
 
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-modal" class="fixed inset-0 hidden bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm" style="z-index: 9999999 !important;">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800" style="z-index: 10000000 !important;">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white uppercase">Kebijakan Privasi</h3>
+                <button onclick="closePrivacyModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="space-y-4 text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
+                <p><strong>PT Andalan Reka Karya</strong> berkomitmen melindungi privasi data pribadi Anda saat menggunakan website kami.</p>
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">1. Pengumpulan Data</h4>
+                <p>Kami mengumpulkan informasi yang Anda berikan secara sukarela seperti nama, email, perusahaan, dan pesan melalui formulir Kontak atau fitur Customer Service.</p>
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">2. Penggunaan Data</h4>
+                <p>Informasi yang terkumpul digunakan khusus untuk memberikan respon teknis, layanan konsultasi proyek ITS, serta tindak lanjut komunikasi kerja sama bisnis.</p>
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">3. Keamanan Data</h4>
+                <p>Sistem kami dilengkapi dengan enkripsi SSL 256-bit dan perlindungan server untuk mencegah akses pihak ketiga yang tidak berwenang.</p>
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">4. Kontak Privasi</h4>
+                <p>Pertanyaan terkait perlindungan data pribadi dapat dikirimkan melalui email resmi kami di <a href="mailto:andalanrekakarya@gmail.com" class="text-brand-red font-semibold">andalanrekakarya@gmail.com</a>.</p>
+            </div>
+            <div class="pt-6 border-t border-slate-200 dark:border-slate-800 mt-6 flex justify-end">
+                <button onclick="closePrivacyModal()" class="px-6 py-2 rounded-lg bg-brand-red text-white text-xs font-bold uppercase">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="terms-modal" class="fixed inset-0 hidden bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm" style="z-index: 9999999 !important;">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800" style="z-index: 10000000 !important;">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white uppercase">Syarat & Ketentuan</h3>
+                <button onclick="closeTermsModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="space-y-4 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <p>Dengan mengakses website <strong>PT Andalan Reka Karya</strong>, Anda menyetujui Syarat & Ketentuan berikut:</p>
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">1. Hak Kekayaan Intelektual</h4>
+                <p>Seluruh konten, merek dagang, gambar produk ITS, serta materi teknis pada website ini adalah milik sah PT Andalan Reka Karya dan dilindungi undang-undang hak cipta.</p>
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">2. Penggunaan Informasi Produk</h4>
+                <p>Spesifikasi sistem (APILL, ATCS, VMS, IoT) yang ditampilkan pada website adalah untuk tujuan informasi umum dan konsultasi awal proyek.</p>
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">3. Batasan Tanggung Jawab</h4>
+                <p>PT Andalan Reka Karya berhak melakukan pembaruan materi dan informasi solusi kapan saja tanpa pemberitahuan sebelumnya demi peningkatan mutu pelayanan.</p>
+            </div>
+            <div class="pt-6 border-t border-slate-200 dark:border-slate-800 mt-6 flex justify-end">
+                <button onclick="closeTermsModal()" class="px-6 py-2 rounded-lg bg-brand-red text-white text-xs font-bold uppercase">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPrivacyModal() {
+            document.getElementById('privacy-modal').classList.remove('hidden');
+        }
+        function closePrivacyModal() {
+            document.getElementById('privacy-modal').classList.add('hidden');
+        }
+        function openTermsModal() {
+            document.getElementById('terms-modal').classList.remove('hidden');
+        }
+        function closeTermsModal() {
+            document.getElementById('terms-modal').classList.add('hidden');
+        }
+    </script>
+
     <!-- Main Navigation Scripts & Dark Mode Switcher -->
     <script>
-        // Navbar scroll effect
+        // Navbar hide-on-scroll effect
+        let lastScrollY = window.scrollY;
+        const navbar = document.getElementById('navbar');
+
         window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 20) {
+            const currentScrollY = window.scrollY;
+            
+            if (currentScrollY > 20) {
                 navbar.classList.remove('h-20');
                 navbar.classList.add('h-16', 'shadow-lg');
             } else {
                 navbar.classList.remove('h-16', 'shadow-lg');
                 navbar.classList.add('h-20');
             }
+
+            // Slide out when scrolling down, slide in when scrolling up
+            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollY = currentScrollY;
         });
 
         // Mobile Menu toggle
@@ -297,6 +410,23 @@
         mobileMenuBtn.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
         });
+
+        // Desktop Language Dropdown Toggle (Click-based)
+        const langSelectorBtn = document.getElementById('lang-selector-btn');
+        const langSelectorMenu = document.getElementById('lang-selector-menu');
+        if (langSelectorBtn && langSelectorMenu) {
+            langSelectorBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                langSelectorMenu.classList.toggle('opacity-0');
+                langSelectorMenu.classList.toggle('invisible');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!langSelectorBtn.contains(e.target) && !langSelectorMenu.contains(e.target)) {
+                    langSelectorMenu.classList.add('opacity-0', 'invisible');
+                }
+            });
+        }
 
         // Theme Switcher Logic
         const themeToggleBtn = document.getElementById('theme-toggle');

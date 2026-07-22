@@ -80,13 +80,13 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
                                 <label for="name" class="block text-xs font-bold uppercase text-black dark:text-slate-300 tracking-wider mb-2">Nama Lengkap *</label>
-                                <input type="text" id="name" name="name" required value="{{ old('name', Auth::check() ? Auth::user()->name : '') }}" class="w-full px-4 py-3 rounded-lg glass-input-light dark:glass-input text-sm focus:outline-none focus:border-brand-red">
+                                <input type="text" id="name" name="name" required value="{{ old('name') }}" class="w-full px-4 py-3 rounded-lg glass-input-light dark:glass-input text-sm focus:outline-none focus:border-brand-red">
                                 @error('name') <span class="text-[10px] text-brand-red mt-1 block">{{ $message }}</span> @enderror
                             </div>
                             
                             <div>
                                 <label for="email" class="block text-xs font-bold uppercase text-black dark:text-slate-300 tracking-wider mb-2">Alamat Email *</label>
-                                <input type="email" id="email" name="email" required value="{{ old('email', Auth::check() ? Auth::user()->email : '') }}" class="w-full px-4 py-3 rounded-lg glass-input-light dark:glass-input text-sm focus:outline-none focus:border-brand-red">
+                                <input type="email" id="email" name="email" required value="{{ old('email') }}" class="w-full px-4 py-3 rounded-lg glass-input-light dark:glass-input text-sm focus:outline-none focus:border-brand-red">
                                 @error('email') <span class="text-[10px] text-brand-red mt-1 block">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -124,10 +124,9 @@
 <!-- Leaflet Map Script Initialization -->
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        // Location coordinates for Bandung (office PT Marktel / ARK)
-        // Let's set it to Bandung Center
-        var mapCoords = [-6.917464, 107.619122];
-        var map = L.map('map', { scrollWheelZoom: false }).setView(mapCoords, 14);
+        // Location coordinates for PT Andalan Reka Karya office (Colomadu, Karanganyar)
+        var mapCoords = [-7.5452515, 110.7815365];
+        var map = L.map('map', { scrollWheelZoom: false }).setView(mapCoords, 16);
 
         // Check if dark mode is active
         var isDarkMode = document.documentElement.classList.contains('dark');
@@ -141,7 +140,7 @@
 
         // Add Marker
         var marker = L.marker(mapCoords).addTo(map);
-        marker.bindPopup("<b>PT Andalan Reka Karya</b><br>Smart Mobility & Traffic Engineering.").openPopup();
+        marker.bindPopup("<b>PT Andalan Reka Karya</b><br>Jl. Duren No.94b, Griyan, Baturan<br>Kec. Colomadu, Kab. Karanganyar").openPopup();
 
         // Listen for theme toggle changes to reload map tile layers with matching design
         const themeBtn = document.getElementById('theme-toggle');
