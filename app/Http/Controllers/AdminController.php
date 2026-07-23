@@ -341,9 +341,14 @@ class AdminController extends Controller
             'storage_disk' => CompanySetting::getVal('storage_disk', 'public'),
             'aws_bucket' => CompanySetting::getVal('aws_bucket'),
             'aws_region' => CompanySetting::getVal('aws_region'),
+            'home_featured_product_1' => CompanySetting::getVal('home_featured_product_1'),
+            'home_featured_product_2' => CompanySetting::getVal('home_featured_product_2'),
+            'home_featured_product_3' => CompanySetting::getVal('home_featured_product_3'),
         ];
 
-        return view('dashboard.admin_settings', compact('settings'));
+        $allProducts = Product::orderBy('title')->get();
+
+        return view('dashboard.admin_settings', compact('settings', 'allProducts'));
     }
 
     /**
@@ -364,6 +369,9 @@ class AdminController extends Controller
             'storage_disk' => ['required', 'in:public,s3'],
             'aws_bucket' => ['nullable', 'required_if:storage_disk,s3', 'string'],
             'aws_region' => ['nullable', 'required_if:storage_disk,s3', 'string'],
+            'home_featured_product_1' => ['nullable', 'exists:products,id'],
+            'home_featured_product_2' => ['nullable', 'exists:products,id'],
+            'home_featured_product_3' => ['nullable', 'exists:products,id'],
         ]);
 
         foreach ($request->except('_token') as $key => $value) {
@@ -407,6 +415,37 @@ class AdminController extends Controller
         ]);
 
         return back()->with('success', 'Logo partner berhasil ditambahkan.');
+    }
+
+    /**
+     * Update partner logo.
+     */
+    public function partnerUpdate(Request $request, $id)
+    {
+        $logo = PartnerLogo::findOrFail($id);
+
+        $request->validate([
+            'name'      => ['nullable', 'string', 'max:100'],
+            'logo'      => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:5120'], // Max 5MB
+            'order'     => ['nullable', 'integer', 'min:0'],
+            'is_active' => ['nullable'],
+            'url'       => ['nullable', 'url', 'max:255'],
+        ]);
+
+        if ($request->hasFile('logo')) {
+            if ($logo->logo_path && Storage::disk('public')->exists($logo->logo_path)) {
+                Storage::disk('public')->delete($logo->logo_path);
+            }
+            $logo->logo_path = $this->compressAndSaveLogo($request->file('logo'));
+        }
+
+        $logo->name = $request->name;
+        $logo->order = $request->order ?? 0;
+        $logo->is_active = $request->has('is_active');
+        $logo->url = $request->url;
+        $logo->save();
+
+        return back()->with('success', 'Logo partner berhasil diperbarui.');
     }
 
     /**
@@ -479,6 +518,44 @@ class AdminController extends Controller
         $member->delete();
 
         return back()->with('success', 'Anggota tim berhasil dihapus.');
+    }
+
+    /**
+     * Update existing team member.
+     */
+    public function teamMemberUpdate(Request $request, $id)
+    {
+        $member = \App\Models\TeamMember::findOrFail($id);
+
+        $request->validate([
+            'name'        => ['required', 'string', 'max:100'],
+            'position'    => ['required', 'string', 'max:150'],
+            'photo'       => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:5120'],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'order'       => ['nullable', 'integer', 'min:0'],
+            'is_active'   => ['nullable'],
+        ]);
+
+        $path = $member->photo_path;
+
+        if ($request->hasFile('photo')) {
+            // Delete old photo
+            if ($path && Storage::disk('public')->exists($path)) {
+                Storage::disk('public')->delete($path);
+            }
+            $path = $this->compressAndSavePhoto($request->file('photo'));
+        }
+
+        $member->update([
+            'name'        => $request->name,
+            'position'    => $request->position,
+            'photo_path'  => $path,
+            'description' => $request->description,
+            'order'       => $request->order ?? 0,
+            'is_active'   => $request->has('is_active'),
+        ]);
+
+        return back()->with('success', 'Data anggota tim berhasil diperbarui.');
     }
 
     /**

@@ -275,15 +275,23 @@ function initFooterMap() {
     const mapContainer = document.getElementById('footer-map');
     if (!mapContainer) return;
 
-    // Initialize Leaflet map - Colomadu, Karanganyar exact coordinates
-    const mapCoords = [-7.5452515, 110.7815365];
-    const map = L.map('footer-map').setView(mapCoords, 16);
+    // Initialize Leaflet map - Colomadu, Karanganyar exact coordinates (Zoom 17 for detailed street view)
+    const mapCoords = [-7.545255, 110.784100];
+    const map = L.map('footer-map', {
+        scrollWheelZoom: true,
+        zoomControl: true,
+        doubleClickZoom: true,
+        touchZoom: true
+    }).setView(mapCoords, 17);
 
-    // Add tile layer based on theme
+    // Store footer map instance globally for theme toggling
+    window.footerMapInstance = map;
+
+    // Add high-detail tile layer based on theme (Voyager for vivid detailed street view in light mode)
     const isDark = document.documentElement.classList.contains('dark');
     const tileLayerUrl = isDark
         ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+        : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
 
     L.tileLayer(tileLayerUrl, {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
@@ -291,33 +299,64 @@ function initFooterMap() {
         maxZoom: 20
     }).addTo(map);
 
-    // Add marker for company location
+    // Rich popup content with Google Maps link
+    const popupContent = `
+        <div style="font-family: system-ui, sans-serif; padding: 2px;">
+            <strong style="color: #ef4444; font-size: 13px; display: block; margin-bottom: 2px;">PT Andalan Reka Karya</strong>
+            <span style="font-size: 11px; color: #334155; line-height: 1.4; display: block;">
+                Jl. Duren No.94b, Griyan, Baturan<br>
+                Kec. Colomadu, Kab. Karanganyar<br>
+                Jawa Tengah 57171
+            </span>
+            <a href="https://www.google.com/maps/search/?api=1&query=-7.545255,110.784100" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 6px; font-size: 11px; color: #ef4444; font-weight: 700; text-decoration: underline;">
+                📍 Buka di Google Maps &rarr;
+            </a>
+        </div>
+    `;
+
     L.marker(mapCoords).addTo(map)
-        .bindPopup('<strong>PT Andalan Reka Karya</strong><br>Jl. Duren No.94b, Griyan, Baturan<br>Kec. Colomadu, Kabupaten Karanganyar, Jawa Tengah 57171')
+        .bindPopup(popupContent)
         .openPopup();
 }
 
-// Update map theme when theme is toggled
+// Update map themes when theme is toggled
 function updateMapTheme() {
-    const mapContainer = document.getElementById('traffic-map');
-    if (!mapContainer) return;
+    // 1. Update Traffic Map if present
+    const trafficContainer = document.getElementById('traffic-map');
+    if (trafficContainer && window.trafficMapInstance) {
+        const tMap = window.trafficMapInstance;
+        tMap.eachLayer(layer => {
+            if (layer instanceof L.TileLayer) {
+                tMap.removeLayer(layer);
+            }
+        });
+        L.tileLayer('https://{s}.google.com/vt/lyrs=m,traffic&x={x}&y={y}&z={z}', {
+            attribution: '&copy; Google Maps Traffic',
+            subdomains: ['mt0','mt1','mt2','mt3'],
+            maxZoom: 20
+        }).addTo(tMap);
+    }
 
-    const map = window.trafficMapInstance;
-    if (!map) return;
+    // 2. Update Footer Map if present
+    const footerContainer = document.getElementById('footer-map');
+    if (footerContainer && window.footerMapInstance) {
+        const fMap = window.footerMapInstance;
+        fMap.eachLayer(layer => {
+            if (layer instanceof L.TileLayer) {
+                fMap.removeLayer(layer);
+            }
+        });
+        const isDark = document.documentElement.classList.contains('dark');
+        const tileLayerUrl = isDark
+            ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+            : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
 
-    // Remove existing tile layers
-    map.eachLayer(layer => {
-        if (layer instanceof L.TileLayer) {
-            map.removeLayer(layer);
-        }
-    });
-
-    // Re-add Google Maps Traffic layer to preserve live traffic monitoring
-    L.tileLayer('https://{s}.google.com/vt/lyrs=m,traffic&x={x}&y={y}&z={z}', {
-        attribution: '&copy; Google Maps Traffic',
-        subdomains: ['mt0','mt1','mt2','mt3'],
-        maxZoom: 20
-    }).addTo(map);
+        L.tileLayer(tileLayerUrl, {
+            attribution: '&copy; OpenStreetMap & CARTO',
+            subdomains: 'abcd',
+            maxZoom: 20
+        }).addTo(fMap);
+    }
 }
 
 // Password visibility toggle
@@ -525,7 +564,7 @@ function initCustomerServiceChat() {
         } else {
             return 'Terima kasih atas pesan Anda. Silakan sampaikan detail kebutuhan Anda, atau ajukan pertanyaan resmi melalui email ke andalanrekakarya@gmail.com atau formulir di halaman Kontak.';
         }
-    }   }
+    }
 }
 
 /* =============================================

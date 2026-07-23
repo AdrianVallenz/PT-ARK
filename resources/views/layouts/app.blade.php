@@ -55,7 +55,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Logo PT ARK -->
-                <div class="flex-shrink-0 flex items-center py-1">
+                <div class="flex-shrink-0 flex items-center -mt-1.5 sm:-mt-2.5">
                     <a href="{{ route('home') }}" class="flex items-center">
                         <img src="{{ asset('images/logoark.png') }}" alt="PT Andalan Reka Karya Logo" class="h-10 sm:h-11 w-auto object-contain transition-transform duration-200 hover:scale-105">
                     </a>

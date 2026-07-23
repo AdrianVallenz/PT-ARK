@@ -19,7 +19,35 @@ class PublicController extends Controller
      */
     public function index()
     {
-        $products = Product::latest()->take(3)->get();
+        // Fetch featured products for home page chosen by admin in Website Settings
+        $p1Id = CompanySetting::getVal('home_featured_product_1');
+        $p2Id = CompanySetting::getVal('home_featured_product_2');
+        $p3Id = CompanySetting::getVal('home_featured_product_3');
+
+        $featuredIds = array_filter([$p1Id, $p2Id, $p3Id]);
+
+        if (!empty($featuredIds)) {
+            $featuredProducts = Product::whereIn('id', $featuredIds)
+                ->get()
+                ->sortBy(function ($model) use ($featuredIds) {
+                    return array_search($model->id, $featuredIds);
+                })
+                ->values();
+
+            if ($featuredProducts->count() < 3) {
+                $remainingCount = 3 - $featuredProducts->count();
+                $existingIds = $featuredProducts->pluck('id')->toArray();
+                $fillProducts = Product::whereNotIn('id', $existingIds)
+                    ->latest()
+                    ->take($remainingCount)
+                    ->get();
+                $products = $featuredProducts->concat($fillProducts);
+            } else {
+                $products = $featuredProducts;
+            }
+        } else {
+            $products = Product::latest()->take(3)->get();
+        }
         $partnerLogos = PartnerLogo::active()->get();
         $teamMembers = \App\Models\TeamMember::where('is_active', true)->orderBy('order')->orderBy('id')->get();
 

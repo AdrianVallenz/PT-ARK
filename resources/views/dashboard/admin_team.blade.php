@@ -176,16 +176,26 @@
                                     <!-- Order & Actions -->
                                     <div class="flex items-center justify-between border-t border-slate-800/60 pt-3">
                                         <span class="text-[9px] text-slate-650">Urutan: {{ $member->order }}</span>
-                                        <form method="POST" action="{{ route('admin.team.destroy', $member->id) }}" 
-                                              onsubmit="return confirm('Hapus {{ $member->name }} dari anggota tim?')"
-                                              class="inline-block">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" 
-                                                class="px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-slate-700 text-slate-500 hover:border-red-650 hover:text-red-500 hover:bg-red-950/20 transition flex items-center gap-1">
-                                                Hapus
+                                        <div class="flex items-center gap-1.5">
+                                            <!-- Edit button -->
+                                            <button type="button"
+                                                onclick="openEditMemberModal({{ json_encode(['id' => $member->id, 'name' => $member->name, 'position' => $member->position, 'description' => $member->description ?? '', 'order' => $member->order, 'is_active' => $member->is_active, 'photo_url' => $member->photo_path ? Storage::disk('public')->url($member->photo_path) : null]) }})"
+                                                class="px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-slate-700 text-slate-400 hover:border-brand-red/60 hover:text-brand-red hover:bg-brand-red/10 transition flex items-center gap-1">
+                                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                                Edit
                                             </button>
-                                        </form>
+                                            <!-- Delete button -->
+                                            <form method="POST" action="{{ route('admin.team.destroy', $member->id) }}"
+                                                  onsubmit="return confirm('Hapus {{ $member->name }} dari anggota tim?')"
+                                                  class="inline-block">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit"
+                                                    class="px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-slate-700 text-slate-500 hover:border-red-650 hover:text-red-500 hover:bg-red-950/20 transition flex items-center gap-1">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        </div>
                                     </div>
                                 </div>
                             @endforeach
@@ -197,6 +207,89 @@
         </div>
     </div>
 </section>
+
+<!-- Edit Member Modal -->
+<dialog id="edit-member-modal" class="rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl p-0 w-full max-w-lg backdrop:bg-black/60 backdrop:backdrop-blur-sm">
+    <div class="p-6 space-y-5">
+        <div class="flex items-center justify-between mb-1">
+            <h3 class="text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                Edit Anggota Tim
+            </h3>
+            <button onclick="document.getElementById('edit-member-modal').close()" class="text-slate-500 hover:text-slate-200 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <form method="POST" id="edit-member-form" action="" enctype="multipart/form-data" class="space-y-4">
+            @csrf
+            @method('PUT')
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Nama Lengkap *</label>
+                    <input type="text" name="name" id="edit-member-name" required
+                        class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-red transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Jabatan / Posisi *</label>
+                    <input type="text" name="position" id="edit-member-position" required
+                        class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-red transition">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Urutan (Order)</label>
+                    <input type="number" name="order" id="edit-member-order" min="0"
+                        class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-red transition">
+                </div>
+                <div class="flex items-center pt-7">
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" name="is_active" id="edit-member-active" value="1" class="sr-only peer">
+                        <div class="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full relative peer peer-checked:after:translate-x-[20px] after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-red"></div>
+                    </label>
+                    <label for="edit-member-active" class="text-xs text-slate-300 ml-3 cursor-pointer">Tampilkan di Halaman Utama</label>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Deskripsi Singkat (Opsional)</label>
+                <textarea name="description" id="edit-member-description" rows="2"
+                    class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-red transition placeholder-slate-650"></textarea>
+            </div>
+
+            <!-- Foto -->
+            <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Ganti Foto Profil (Opsional)</label>
+                <div id="edit-drop-zone"
+                    class="relative border-2 border-dashed border-slate-700 hover:border-brand-red rounded-xl p-5 text-center cursor-pointer transition-colors group"
+                    onclick="document.getElementById('edit-photo-input').click()">
+                    <img id="edit-photo-preview" src="" alt="Preview" class="hidden mx-auto max-h-20 mb-2 object-contain rounded-full border border-slate-700">
+                    <div id="edit-drop-placeholder">
+                        <svg class="w-7 h-7 text-slate-600 group-hover:text-brand-red mx-auto mb-1 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <p class="text-slate-400 text-[11px] font-semibold">Klik atau drag foto baru (biarkan kosong untuk tetap pakai foto lama)</p>
+                    </div>
+                    <input type="file" name="photo" id="edit-photo-input" accept="image/*" class="hidden">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-800">
+                <button type="button" onclick="document.getElementById('edit-member-modal').close()"
+                    class="px-5 py-2 rounded-lg border border-slate-700 text-slate-400 text-xs font-bold uppercase tracking-wider hover:border-slate-500 transition">
+                    Batal
+                </button>
+                <button type="submit"
+                    class="px-6 py-2.5 rounded-lg bg-brand-red hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </div>
+</dialog>
 
 <script>
 // Drag & Drop + Preview untuk Foto
@@ -245,6 +338,79 @@ dropZone.addEventListener('drop', (e) => {
         dt.items.add(file);
         photoInput.files = dt.files;
         showPreview(file);
+    }
+});
+
+// ─── Edit Member Modal ────────────────────────────────────────────
+const editModal       = document.getElementById('edit-member-modal');
+const editForm        = document.getElementById('edit-member-form');
+const editPhotoInput  = document.getElementById('edit-photo-input');
+const editPhotoPreview= document.getElementById('edit-photo-preview');
+const editDropPlaceholder = document.getElementById('edit-drop-placeholder');
+const editDropZone    = document.getElementById('edit-drop-zone');
+
+function openEditMemberModal(member) {
+    // Set form action
+    editForm.action = `/admin/team/${member.id}`;
+    // Fill in fields
+    document.getElementById('edit-member-name').value        = member.name;
+    document.getElementById('edit-member-position').value    = member.position;
+    document.getElementById('edit-member-description').value = member.description || '';
+    document.getElementById('edit-member-order').value       = member.order;
+    document.getElementById('edit-member-active').checked    = !!member.is_active;
+
+    // Show existing photo if present
+    if (member.photo_url) {
+        editPhotoPreview.src = member.photo_url;
+        editPhotoPreview.classList.remove('hidden');
+        editDropPlaceholder.classList.add('hidden');
+    } else {
+        editPhotoPreview.src = '';
+        editPhotoPreview.classList.add('hidden');
+        editDropPlaceholder.classList.remove('hidden');
+    }
+
+    // Reset photo input
+    editPhotoInput.value = '';
+    editModal.showModal();
+}
+
+// Edit photo preview on file select
+editPhotoInput.addEventListener('change', () => {
+    if (editPhotoInput.files.length) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            editPhotoPreview.src = e.target.result;
+            editPhotoPreview.classList.remove('hidden');
+            editDropPlaceholder.classList.add('hidden');
+        };
+        reader.readAsDataURL(editPhotoInput.files[0]);
+    }
+});
+
+// Drag & drop for edit photo
+editDropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    editDropZone.classList.add('border-brand-red', 'bg-brand-red/5');
+});
+editDropZone.addEventListener('dragleave', () => {
+    editDropZone.classList.remove('border-brand-red', 'bg-brand-red/5');
+});
+editDropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    editDropZone.classList.remove('border-brand-red', 'bg-brand-red/5');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        editPhotoInput.files = dt.files;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            editPhotoPreview.src = ev.target.result;
+            editPhotoPreview.classList.remove('hidden');
+            editDropPlaceholder.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
     }
 });
 </script>

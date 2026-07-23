@@ -124,9 +124,13 @@
 <!-- Leaflet Map Script Initialization -->
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        // Location coordinates for PT Andalan Reka Karya office (Colomadu, Karanganyar)
-        var mapCoords = [-7.5452515, 110.7815365];
-        var map = L.map('map', { scrollWheelZoom: false }).setView(mapCoords, 16);
+        var mapCoords = [-7.545255, 110.784100];
+        var map = L.map('map', {
+            scrollWheelZoom: true,
+            zoomControl: true,
+            doubleClickZoom: true,
+            touchZoom: true
+        }).setView(mapCoords, 17);
 
         // Check if dark mode is active
         var isDarkMode = document.documentElement.classList.contains('dark');
@@ -135,12 +139,26 @@
             : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
 
         var tiles = L.tileLayer(tileUrl, {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            maxZoom: 20
         }).addTo(map);
 
-        // Add Marker
+        // Add Marker with rich popup
+        var popupContent = `
+            <div style="font-family: system-ui, sans-serif; padding: 2px;">
+                <strong style="color: #ef4444; font-size: 13px; display: block; margin-bottom: 2px;">PT Andalan Reka Karya</strong>
+                <span style="font-size: 11px; color: #334155; line-height: 1.4; display: block;">
+                    Jl. Duren No.94b, Griyan, Baturan<br>
+                    Kec. Colomadu, Kab. Karanganyar<br>
+                    Jawa Tengah 57171
+                </span>
+                <a href="https://www.google.com/maps/search/?api=1&query=-7.545255,110.784100" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 6px; font-size: 11px; color: #ef4444; font-weight: 700; text-decoration: underline;">
+                    📍 Buka di Google Maps &rarr;
+                </a>
+            </div>
+        `;
         var marker = L.marker(mapCoords).addTo(map);
-        marker.bindPopup("<b>PT Andalan Reka Karya</b><br>Jl. Duren No.94b, Griyan, Baturan<br>Kec. Colomadu, Kab. Karanganyar").openPopup();
+        marker.bindPopup(popupContent).openPopup();
 
         // Listen for theme toggle changes to reload map tile layers with matching design
         const themeBtn = document.getElementById('theme-toggle');

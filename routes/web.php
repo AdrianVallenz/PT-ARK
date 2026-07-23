@@ -69,11 +69,13 @@ Route::middleware('auth')->group(function () {
         // Partner Logos (Marquee)
         Route::get('/partners', [AdminController::class, 'partners'])->name('admin.partners');
         Route::post('/partners', [AdminController::class, 'partnerStore'])->name('admin.partner.store');
+        Route::put('/partners/{id}', [AdminController::class, 'partnerUpdate'])->name('admin.partner.update');
         Route::delete('/partners/{id}', [AdminController::class, 'partnerDestroy'])->name('admin.partner.destroy');
 
         // Team Members CRUD
         Route::get('/team', [AdminController::class, 'teamMembers'])->name('admin.team');
         Route::post('/team', [AdminController::class, 'teamMemberStore'])->name('admin.team.store');
+        Route::put('/team/{id}', [AdminController::class, 'teamMemberUpdate'])->name('admin.team.update');
         Route::delete('/team/{id}', [AdminController::class, 'teamMemberDestroy'])->name('admin.team.destroy');
 
         // Cooperation Cities CRUD

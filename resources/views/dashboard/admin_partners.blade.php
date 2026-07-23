@@ -158,18 +158,25 @@
                                         <p class="text-[10px] text-slate-600 mt-0.5">Urutan: {{ $logo->order }}</p>
                                     </div>
 
-                                    <!-- Delete button -->
-                                    <form method="POST" action="{{ route('admin.partner.destroy', $logo->id) }}" 
-                                          onsubmit="return confirm('Hapus logo {{ $logo->name ?: 'ini' }}?')"
-                                          class="w-full">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" 
-                                            class="w-full px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border border-slate-700 text-slate-500 hover:border-red-600 hover:text-red-500 hover:bg-red-900/20 transition flex items-center justify-center gap-1">
-                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                                            Hapus
+                                    <!-- Action buttons (Edit & Delete) -->
+                                    <div class="grid grid-cols-2 gap-2 w-full pt-1">
+                                        <button type="button" onclick="openEditPartnerModal({{ json_encode($logo) }})"
+                                            class="w-full px-2 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border border-blue-500/30 text-blue-400 hover:bg-blue-500/10 hover:text-blue-300 transition flex items-center justify-center gap-1">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                            Edit
                                         </button>
-                                    </form>
+                                        <form method="POST" action="{{ route('admin.partner.destroy', $logo->id) }}" 
+                                              onsubmit="return confirm('Hapus logo {{ $logo->name ?: 'ini' }}?')"
+                                              class="w-full">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" 
+                                                class="w-full px-2 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border border-slate-700 text-slate-500 hover:border-red-600 hover:text-red-500 hover:bg-red-900/20 transition flex items-center justify-center gap-1">
+                                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                                Hapus
+                                            </button>
+                                        </form>
+                                    </div>
                                 </div>
                             @endforeach
                         </div>
@@ -215,6 +222,67 @@
     </div>
 </section>
 
+<!-- EDIT PARTNER LOGO MODAL DIALOG -->
+<div id="edit-partner-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center overflow-y-auto py-8 px-4">
+    <div class="glass-card rounded-2xl border border-slate-800 max-w-lg w-full p-6 sm:p-8 relative bg-brand-black shadow-2xl my-auto">
+        <div class="flex justify-between items-center pb-4 border-b border-slate-800/80 mb-5">
+            <h3 class="text-lg font-bold text-slate-100 uppercase">Ubah Logo Partner</h3>
+            <button onclick="document.getElementById('edit-partner-modal').classList.add('hidden')" class="text-brand-light-grey hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <form id="edit-partner-form" method="POST" enctype="multipart/form-data" class="space-y-4 text-xs">
+            @csrf
+            @method('PUT')
+
+            <div>
+                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Nama Partner / Instansi</label>
+                <input type="text" id="edit-partner-name" name="name" placeholder="Contoh: Dishub Surakarta" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+            </div>
+
+            <div>
+                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">URL / Link Website (Opsional)</label>
+                <input type="url" id="edit-partner-url" name="url" placeholder="https://example.com" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Urutan Tampil (Order)</label>
+                    <input type="number" id="edit-partner-order" name="order" min="0" value="0" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                </div>
+
+                <div>
+                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Status Visibilitas</label>
+                    <label class="flex items-center gap-2 mt-2 cursor-pointer text-slate-300 font-semibold">
+                        <input type="checkbox" id="edit-partner-active" name="is_active" value="1" class="rounded bg-slate-950 border-slate-700 text-brand-red focus:ring-brand-red">
+                        <span>Tampilkan di Marquee</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Current Logo & Replace Upload Zone -->
+            <div>
+                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Ganti File Logo (Kosongkan jika tidak diganti)</label>
+                <div class="flex items-center gap-4 p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+                    <div class="w-16 h-16 shrink-0 rounded-lg bg-white/10 border border-slate-700 overflow-hidden flex items-center justify-center p-1">
+                        <img id="edit-partner-current-img" src="" alt="Current logo" class="max-h-full max-w-full object-contain">
+                    </div>
+                    <div class="flex-1">
+                        <input type="file" name="logo" accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml" class="w-full text-slate-300 text-xs bg-slate-950 rounded border border-slate-700 p-1.5 focus:outline-none focus:border-brand-red">
+                        <span class="text-[9px] text-slate-500 mt-1 block">PNG, JPG, WEBP, SVG • Maks 5MB</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 flex justify-end gap-3">
+                <button type="button" onclick="document.getElementById('edit-partner-modal').classList.add('hidden')" class="px-5 py-2.5 rounded border border-slate-700 hover:border-brand-red uppercase font-semibold">Batal</button>
+                <button type="submit" class="px-5 py-2.5 bg-brand-red hover:bg-brand-red-dark text-white rounded uppercase font-semibold glow-red">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <style>
 @keyframes marquee-scroll {
     0% { transform: translateX(0); }
@@ -227,7 +295,23 @@
 </style>
 
 <script>
-// Drag & Drop + Preview
+const storageUrl = "{{ Storage::disk('public')->url('') }}";
+
+function openEditPartnerModal(logo) {
+    document.getElementById('edit-partner-form').action = '/admin/partners/' + logo.id;
+    document.getElementById('edit-partner-name').value = logo.name || '';
+    document.getElementById('edit-partner-url').value = logo.url || '';
+    document.getElementById('edit-partner-order').value = logo.order || 0;
+    document.getElementById('edit-partner-active').checked = !!logo.is_active;
+
+    const imgEl = document.getElementById('edit-partner-current-img');
+    if (logo.logo_path) {
+        imgEl.src = logo.logo_path.startsWith('http') ? logo.logo_path : (storageUrl + logo.logo_path);
+    }
+    document.getElementById('edit-partner-modal').classList.remove('hidden');
+}
+
+// Drag & Drop + Preview for Add Logo Form
 const dropZone = document.getElementById('drop-zone');
 const logoInput = document.getElementById('logo-input');
 const logoPreview = document.getElementById('logo-preview');
@@ -251,29 +335,33 @@ function showPreview(file) {
     reader.readAsDataURL(file);
 }
 
-logoInput.addEventListener('change', () => {
-    if (logoInput.files.length) showPreview(logoInput.files[0]);
-});
+if (logoInput) {
+    logoInput.addEventListener('change', () => {
+        if (logoInput.files.length) showPreview(logoInput.files[0]);
+    });
+}
 
-dropZone.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    dropZone.classList.add('border-brand-red', 'bg-brand-red/5');
-});
+if (dropZone) {
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-brand-red', 'bg-brand-red/5');
+    });
 
-dropZone.addEventListener('dragleave', () => {
-    dropZone.classList.remove('border-brand-red', 'bg-brand-red/5');
-});
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-brand-red', 'bg-brand-red/5');
+    });
 
-dropZone.addEventListener('drop', (e) => {
-    e.preventDefault();
-    dropZone.classList.remove('border-brand-red', 'bg-brand-red/5');
-    const file = e.dataTransfer.files[0];
-    if (file) {
-        const dt = new DataTransfer();
-        dt.items.add(file);
-        logoInput.files = dt.files;
-        showPreview(file);
-    }
-});
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-brand-red', 'bg-brand-red/5');
+        const file = e.dataTransfer.files[0];
+        if (file) {
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            logoInput.files = dt.files;
+            showPreview(file);
+        }
+    });
+}
 </script>
 @endsection

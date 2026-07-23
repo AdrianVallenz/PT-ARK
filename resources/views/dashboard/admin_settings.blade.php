@@ -58,6 +58,64 @@
                                 </div>
                             </div>
                         </div>
+                    <!-- Produk Pilihan Katalog Beranda -->
+                    <div class="glass-card dark:glass-card glass-card-light rounded-xl border border-slate-800/80 p-6 bg-black/35 shadow-lg relative overflow-hidden">
+                        <div class="absolute -top-12 -right-12 w-24 h-24 bg-brand-red/10 rounded-full blur-2xl"></div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-2 border-b border-slate-300 dark:border-slate-800/50 pb-2 uppercase flex items-center gap-2">
+                            <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                            <span>Produk Pilihan Katalog Beranda</span>
+                        </h3>
+                        <p class="text-xs text-slate-400 mb-4">Pilih produk yang ingin ditampilkan di 3 posisi kartu **Katalog Pilihan / Solusi Utama Kami** pada Beranda.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Slot 1 -->
+                            <div>
+                                <label class="block font-bold uppercase text-brand-red tracking-wider mb-1.5 flex items-center gap-1">
+                                    <span class="w-5 h-5 rounded-full bg-brand-red/20 text-brand-red text-[11px] flex items-center justify-center font-black">1</span>
+                                    <span>Produk Slot 1 (Kiri)</span>
+                                </label>
+                                <select name="home_featured_product_1" class="w-full px-3 py-2.5 rounded-lg glass-input text-xs bg-slate-900 focus:outline-none focus:border-brand-red">
+                                    <option value="">-- Otomatis (Terbaru) --</option>
+                                    @foreach($allProducts as $p)
+                                        <option value="{{ $p->id }}" {{ (string)($settings['home_featured_product_1'] ?? '') === (string)$p->id ? 'selected' : '' }}>
+                                            {{ $p->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <!-- Slot 2 -->
+                            <div>
+                                <label class="block font-bold uppercase text-brand-red tracking-wider mb-1.5 flex items-center gap-1">
+                                    <span class="w-5 h-5 rounded-full bg-brand-red/20 text-brand-red text-[11px] flex items-center justify-center font-black">2</span>
+                                    <span>Produk Slot 2 (Tengah)</span>
+                                </label>
+                                <select name="home_featured_product_2" class="w-full px-3 py-2.5 rounded-lg glass-input text-xs bg-slate-900 focus:outline-none focus:border-brand-red">
+                                    <option value="">-- Otomatis (Terbaru) --</option>
+                                    @foreach($allProducts as $p)
+                                        <option value="{{ $p->id }}" {{ (string)($settings['home_featured_product_2'] ?? '') === (string)$p->id ? 'selected' : '' }}>
+                                            {{ $p->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <!-- Slot 3 -->
+                            <div>
+                                <label class="block font-bold uppercase text-brand-red tracking-wider mb-1.5 flex items-center gap-1">
+                                    <span class="w-5 h-5 rounded-full bg-brand-red/20 text-brand-red text-[11px] flex items-center justify-center font-black">3</span>
+                                    <span>Produk Slot 3 (Kanan)</span>
+                                </label>
+                                <select name="home_featured_product_3" class="w-full px-3 py-2.5 rounded-lg glass-input text-xs bg-slate-900 focus:outline-none focus:border-brand-red">
+                                    <option value="">-- Otomatis (Terbaru) --</option>
+                                    @foreach($allProducts as $p)
+                                        <option value="{{ $p->id }}" {{ (string)($settings['home_featured_product_3'] ?? '') === (string)$p->id ? 'selected' : '' }}>
+                                            {{ $p->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Profil Perusahaan & Homepage Details -->

@@ -152,30 +152,34 @@
                 <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Fitur Utama & Spesifikasi Teknis (Satu fitur per baris)</label>
                 <textarea name="features" rows="3" placeholder="Contoh:&#10;Catu Daya Solar Cell 100W&#10;Lampu LED Visibilitas Tinggi 500m&#10;Sertifikasi Kemenhub Hubdat" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red"></textarea>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <label class="block font-bold uppercase text-slate-350 tracking-wider text-xs">Pilih Foto Produk (Maksimal 10 Foto) *</label>
-                        <button type="button" onclick="addPhotoInputRow('add-photo-container')" class="px-2 py-0.5 rounded bg-brand-red/20 border border-brand-red/40 text-brand-red hover:bg-brand-red hover:text-white text-[10px] font-bold transition flex items-center gap-1">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                            <span>+ Tambah Foto</span>
-                        </button>
-                    </div>
-                    
-                    <div id="add-photo-container" class="space-y-2 max-h-48 overflow-y-auto pr-1">
-                        <!-- Dynamic Photo Rows -->
-                    </div>
-                    
-                    <span class="text-[10px] text-amber-400 font-semibold mt-1 flex items-start gap-1">
-                        <svg class="w-3.5 h-3.5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        <span>Format: <strong>PNG, JPG, JPEG, WEBP, SVG</strong> (Maks <strong>10MB</strong> per foto). Rekomendasi dimensi: <strong>1080 x 1080 px</strong> (Persegi/Kotak 1:1).</span>
-                    </span>
+            <!-- Photo Upload Section -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="block font-bold uppercase text-slate-350 tracking-wider text-xs">Foto Produk & Galeri *</label>
+                    <span id="add-photo-counter" class="text-[11px] font-bold text-brand-red bg-brand-red/10 px-2.5 py-0.5 rounded-full border border-brand-red/30">0 / 10 Foto</span>
                 </div>
-                <div>
-                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Urutan Sematan (Pin Order)</label>
-                    <input type="number" name="pin_order" min="0" value="0" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
-                    <span class="text-[9px] text-brand-light-grey mt-1 block">0 = tidak disematkan. Isi 1–6 untuk menyematkan.</span>
+
+                <!-- Dropzone Box -->
+                <div id="add-dropzone" onclick="document.getElementById('add-images-input').click()" 
+                     class="border-2 border-dashed border-slate-700 hover:border-brand-red/80 bg-slate-900/60 hover:bg-slate-900 rounded-xl p-4 text-center cursor-pointer transition-all duration-200 group">
+                    <input type="file" id="add-images-input" name="images[]" multiple accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml" class="hidden" onchange="handleAddPhotos(this)">
+                    <div class="flex flex-col items-center justify-center gap-1.5 py-1">
+                        <div class="w-9 h-9 rounded-full bg-brand-red/10 group-hover:bg-brand-red/20 text-brand-red flex items-center justify-center transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-200">Klik atau Tarik Foto ke Sini untuk Upload</p>
+                        <p class="text-[10px] text-slate-400">Pilih hingga 10 foto sekaligus (PNG, JPG, WEBP, SVG • Maks 10MB/foto)</p>
+                    </div>
                 </div>
+
+                <!-- Thumbnail Preview Grid -->
+                <div id="add-photo-preview-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5 pt-1 hidden"></div>
+            </div>
+
+            <div>
+                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Urutan Sematan (Pin Order)</label>
+                <input type="number" name="pin_order" min="0" value="0" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                <span class="text-[9px] text-brand-light-grey mt-1 block">0 = tidak disematkan. Isi 1–6 untuk menyematkan di urutan teratas halaman Produk & Solusi (/produk).</span>
             </div>
             <div>
                 <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1.5">Pilih Kategori Produk (Bisa lebih dari satu)</label>
@@ -242,32 +246,37 @@
                 <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Fitur Utama & Spesifikasi Teknis (Satu fitur per baris)</label>
                 <textarea id="edit-features" name="features" rows="3" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red"></textarea>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <label class="block font-bold uppercase text-slate-350 tracking-wider text-xs">Foto Produk & Galeri (Maks 10 Foto)</label>
-                        <button type="button" onclick="addPhotoInputRow('edit-photo-container')" class="px-2 py-0.5 rounded bg-brand-red/20 border border-brand-red/40 text-brand-red hover:bg-brand-red hover:text-white text-[10px] font-bold transition flex items-center gap-1">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                            <span>+ Tambah Foto Baru</span>
-                        </button>
+            <!-- Photo Upload Section -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="block font-bold uppercase text-slate-350 tracking-wider text-xs">Foto Produk & Galeri</label>
+                    <span id="edit-photo-counter" class="text-[11px] font-bold text-brand-red bg-brand-red/10 px-2.5 py-0.5 rounded-full border border-brand-red/30">0 / 10 Foto</span>
+                </div>
+
+                <!-- Existing Photos Grid -->
+                <div id="edit-existing-photos-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5 hidden"></div>
+
+                <!-- Dropzone Box -->
+                <div id="edit-dropzone" onclick="document.getElementById('edit-images-input').click()"
+                     class="border-2 border-dashed border-slate-700 hover:border-brand-red/80 bg-slate-900/60 hover:bg-slate-900 rounded-xl p-4 text-center cursor-pointer transition-all duration-200 group">
+                    <input type="file" id="edit-images-input" name="images[]" multiple accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml" class="hidden" onchange="handleEditPhotos(this)">
+                    <div class="flex flex-col items-center justify-center gap-1.5 py-1">
+                        <div class="w-9 h-9 rounded-full bg-brand-red/10 group-hover:bg-brand-red/20 text-brand-red flex items-center justify-center transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-200">Klik atau Tarik Foto Baru ke Sini</p>
+                        <p class="text-[10px] text-slate-400">PNG, JPG, WEBP, SVG • Maks 10MB/foto</p>
                     </div>
-
-                    <!-- Existing photos preview container -->
-                    <div id="edit-existing-photos-grid" class="flex flex-wrap gap-2 p-2 rounded-lg bg-slate-900 border border-slate-800 hidden"></div>
-
-                    <!-- New Photo Input Rows -->
-                    <div id="edit-photo-container" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
-
-                    <span class="text-[10px] text-amber-400 font-semibold mt-1 flex items-start gap-1">
-                        <svg class="w-3.5 h-3.5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        <span>Format: <strong>PNG, JPG, JPEG, WEBP, SVG</strong> (Maks <strong>10MB</strong> per foto). Rekomendasi dimensi: <strong>1080 x 1080 px</strong> (Persegi/Kotak 1:1).</span>
-                    </span>
                 </div>
-                <div>
-                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Urutan Sematan (Pin Order)</label>
-                    <input type="number" id="edit-pin-order" name="pin_order" min="0" value="0" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
-                    <span class="text-[9px] text-brand-light-grey mt-1 block">0 = tidak disematkan. Isi 1–6 untuk menyematkan.</span>
-                </div>
+
+                <!-- New Photo Preview Grid -->
+                <div id="edit-photo-preview-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5 pt-1 hidden"></div>
+            </div>
+
+            <div>
+                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Urutan Sematan (Pin Order)</label>
+                <input type="number" id="edit-pin-order" name="pin_order" min="0" value="0" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                <span class="text-[9px] text-brand-light-grey mt-1 block">0 = tidak disematkan. Isi 1–6 untuk menyematkan di urutan teratas halaman Produk & Solusi (/produk).</span>
             </div>
             <div>
                 <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1.5">Pilih Kategori Produk (Bisa lebih dari satu)</label>
@@ -501,60 +510,134 @@
 <script>
     const storageUrl = "{{ Storage::disk(App\Models\CompanySetting::getVal('storage_disk', 'public'))->url('') }}";
 
-    function addPhotoInputRow(containerId) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
+    // ── Shared: File collection for Add modal ──
+    let addFiles = [];       // Array of File objects
+    let editNewFiles = [];   // Array of File objects for Edit modal
 
-        let existingCount = 0;
-        if (containerId === 'edit-photo-container') {
-            const grid = document.getElementById('edit-existing-photos-grid');
-            if (grid) existingCount = grid.querySelectorAll('.existing-photo-item').length;
-        }
-        const currentNewRows = container.querySelectorAll('.photo-input-row').length;
-        if (existingCount + currentNewRows >= 10) {
-            alert('Batas maksimal 10 foto per produk telah tercapai.');
-            return;
-        }
-
-        const row = document.createElement('div');
-        row.className = 'photo-input-row flex items-center gap-2 p-2 rounded-lg bg-slate-900 border border-slate-800 animate-fade-in-up';
-        row.innerHTML = `
-            <div class="w-10 h-10 rounded bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0 relative">
-                <img class="photo-preview-img w-full h-full object-cover aspect-square hidden" src="" alt="preview">
-                <svg class="photo-placeholder-icon w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-            </div>
-            <input type="file" name="images[]" accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml" onchange="previewRowPhoto(this)" class="flex-1 px-2.5 py-1 text-slate-300 text-xs bg-slate-955 rounded border border-slate-700 focus:outline-none focus:border-brand-red">
-            <button type="button" onclick="removePhotoInputRow(this)" class="p-1.5 rounded text-slate-400 hover:text-brand-red hover:bg-slate-800 transition" title="Hapus baris foto ini">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+    // ── Helper: build a thumbnail card ──
+    function buildThumb(src, onRemove) {
+        const el = document.createElement('div');
+        el.className = 'relative aspect-square rounded-lg bg-slate-950 border border-slate-800 overflow-hidden group animate-fade-in-up';
+        el.innerHTML = `
+            <img src="${src}" alt="preview" class="w-full h-full object-cover">
+            <button type="button" class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-150" title="Hapus">
+                <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
             </button>
         `;
-        container.appendChild(row);
+        el.querySelector('button').addEventListener('click', function(e) {
+            e.stopPropagation();
+            onRemove();
+            el.remove();
+        });
+        return el;
     }
 
-    function removePhotoInputRow(btn) {
-        const row = btn.closest('.photo-input-row');
-        if (row) row.remove();
+    // ── Helper: sync a FileList onto a hidden <input> from an array ──
+    function syncFileInput(inputId, fileArray) {
+        const dt = new DataTransfer();
+        fileArray.forEach(f => dt.items.add(f));
+        document.getElementById(inputId).files = dt.files;
     }
 
-    function previewRowPhoto(input) {
-        const row = input.closest('.photo-input-row');
-        if (!row) return;
-        const img = row.querySelector('.photo-preview-img');
-        const icon = row.querySelector('.photo-placeholder-icon');
+    // ── ADD MODAL: handle photos ──
+    function handleAddPhotos(input) {
+        if (!input.files) return;
+        const grid = document.getElementById('add-photo-preview-grid');
+        const remaining = 10 - addFiles.length;
+        const filesToAdd = Array.from(input.files).slice(0, remaining);
 
-        if (input.files && input.files[0]) {
+        filesToAdd.forEach(file => {
+            addFiles.push(file);
             const reader = new FileReader();
             reader.onload = function(e) {
-                if (img) {
-                    img.src = e.target.result;
-                    img.classList.remove('hidden');
-                }
-                if (icon) icon.classList.add('hidden');
+                const idx = addFiles.indexOf(file);
+                const thumb = buildThumb(e.target.result, () => {
+                    const i = addFiles.indexOf(file);
+                    if (i > -1) addFiles.splice(i, 1);
+                    syncFileInput('add-images-input', addFiles);
+                    updateAddCounter();
+                    if (addFiles.length === 0) grid.classList.add('hidden');
+                });
+                grid.appendChild(thumb);
+                grid.classList.remove('hidden');
             };
-            reader.readAsDataURL(input.files[0]);
+            reader.readAsDataURL(file);
+        });
+
+        syncFileInput('add-images-input', addFiles);
+        updateAddCounter();
+
+        if (addFiles.length >= 10) {
+            document.getElementById('add-dropzone').classList.add('opacity-40', 'pointer-events-none');
         }
     }
 
+    function updateAddCounter() {
+        const el = document.getElementById('add-photo-counter');
+        if (el) el.textContent = addFiles.length + ' / 10 Foto';
+        const dz = document.getElementById('add-dropzone');
+        if (addFiles.length >= 10) {
+            dz.classList.add('opacity-40', 'pointer-events-none');
+        } else {
+            dz.classList.remove('opacity-40', 'pointer-events-none');
+        }
+    }
+
+    // ── EDIT MODAL: handle new photos ──
+    function handleEditPhotos(input) {
+        if (!input.files) return;
+        const grid = document.getElementById('edit-photo-preview-grid');
+        const existingCount = document.querySelectorAll('#edit-existing-photos-grid .existing-photo-item').length;
+        const remaining = 10 - existingCount - editNewFiles.length;
+        const filesToAdd = Array.from(input.files).slice(0, remaining);
+
+        filesToAdd.forEach(file => {
+            editNewFiles.push(file);
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const thumb = buildThumb(e.target.result, () => {
+                    const i = editNewFiles.indexOf(file);
+                    if (i > -1) editNewFiles.splice(i, 1);
+                    syncFileInput('edit-images-input', editNewFiles);
+                    updateEditCounter();
+                    if (editNewFiles.length === 0) grid.classList.add('hidden');
+                });
+                grid.appendChild(thumb);
+                grid.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        syncFileInput('edit-images-input', editNewFiles);
+        updateEditCounter();
+    }
+
+    function updateEditCounter() {
+        const existingCount = document.querySelectorAll('#edit-existing-photos-grid .existing-photo-item').length;
+        const total = existingCount + editNewFiles.length;
+        const el = document.getElementById('edit-photo-counter');
+        if (el) el.textContent = total + ' / 10 Foto';
+        const dz = document.getElementById('edit-dropzone');
+        if (total >= 10) {
+            dz.classList.add('opacity-40', 'pointer-events-none');
+        } else {
+            dz.classList.remove('opacity-40', 'pointer-events-none');
+        }
+    }
+
+    // ── Drag & drop support ──
+    function initDropzone(dzId, handler) {
+        const dz = document.getElementById(dzId);
+        if (!dz) return;
+        ['dragenter','dragover'].forEach(evt => dz.addEventListener(evt, e => { e.preventDefault(); dz.classList.add('border-brand-red', 'bg-slate-900'); }));
+        ['dragleave','drop'].forEach(evt => dz.addEventListener(evt, e => { e.preventDefault(); dz.classList.remove('border-brand-red', 'bg-slate-900'); }));
+        dz.addEventListener('drop', e => {
+            const fakeInput = { files: e.dataTransfer.files };
+            handler(fakeInput);
+        });
+    }
+
+    // ── Open Edit Modal ──
     function openEditModal(product) {
         document.getElementById('edit-form').action = '/admin/products/' + product.id;
         document.getElementById('edit-title').value = product.title || '';
@@ -562,11 +645,9 @@
         document.getElementById('edit-features').value = product.features || '';
         document.getElementById('edit-product-url').value = product.product_url || '';
         document.getElementById('edit-pin-order').value = product.pin_order || 0;
-        
+
         // Reset category checkboxes
         document.querySelectorAll('.edit-category-checkbox').forEach(cb => cb.checked = false);
-        
-        // Sync category checkboxes
         if (product.categories && Array.isArray(product.categories)) {
             product.categories.forEach(cat => {
                 const cb = document.getElementById('edit-cat-' + cat.id);
@@ -574,52 +655,55 @@
             });
         }
 
-        // Render Existing Photos Grid
+        // Reset photo state
+        editNewFiles = [];
         const existingGrid = document.getElementById('edit-existing-photos-grid');
-        const photoContainer = document.getElementById('edit-photo-container');
+        const newGrid = document.getElementById('edit-photo-preview-grid');
         existingGrid.innerHTML = '';
-        photoContainer.innerHTML = '';
+        newGrid.innerHTML = '';
+        newGrid.classList.add('hidden');
 
+        // Collect existing photos
         let photos = [];
         if (product.image_url) photos.push(product.image_url);
         if (product.gallery) {
             try {
                 let extra = Array.isArray(product.gallery) ? product.gallery : JSON.parse(product.gallery);
                 if (Array.isArray(extra)) {
-                    extra.forEach(img => {
-                        if (img && !photos.includes(img)) photos.push(img);
-                    });
+                    extra.forEach(img => { if (img && !photos.includes(img)) photos.push(img); });
                 }
             } catch(e) {}
         }
 
         if (photos.length > 0) {
             existingGrid.classList.remove('hidden');
-            photos.forEach((imgPath) => {
+            photos.forEach(imgPath => {
                 const fullUrl = imgPath.startsWith('http') ? imgPath : (storageUrl + imgPath);
                 const item = document.createElement('div');
-                item.className = 'existing-photo-item relative w-16 h-16 rounded-lg bg-slate-950 border border-slate-800 overflow-hidden group';
+                item.className = 'existing-photo-item relative aspect-square rounded-lg bg-slate-950 border border-slate-800 overflow-hidden group';
                 item.innerHTML = `
-                    <img src="${fullUrl}" alt="existing" class="w-full h-full object-cover aspect-square">
+                    <img src="${fullUrl}" alt="existing" class="w-full h-full object-cover">
                     <input type="hidden" name="existing_gallery[]" value="${imgPath}">
-                    <button type="button" onclick="this.closest('.existing-photo-item').remove()" class="absolute inset-0 bg-brand-red/90 text-white font-bold text-[9px] opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center transition uppercase" title="Hapus foto ini">
-                        <span>Hapus</span>
+                    <button type="button" class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-150" title="Hapus foto">
+                        <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                     </button>
                 `;
+                item.querySelector('button').addEventListener('click', function() {
+                    item.remove();
+                    updateEditCounter();
+                    if (existingGrid.querySelectorAll('.existing-photo-item').length === 0) existingGrid.classList.add('hidden');
+                });
                 existingGrid.appendChild(item);
             });
         } else {
             existingGrid.classList.add('hidden');
         }
 
-        // Add 1 new file input row by default
-        if (photos.length < 10) {
-            addPhotoInputRow('edit-photo-container');
-        }
-
+        updateEditCounter();
         document.getElementById('edit-product-modal').classList.remove('hidden');
     }
 
+    // ── Open Edit Category Modal ──
     function openEditCategoryModal(category) {
         document.getElementById('edit-category-form').action = '/admin/categories/' + category.id;
         document.getElementById('edit-cat-name').value = category.name;
@@ -629,19 +713,18 @@
         document.getElementById('edit-category-modal').classList.remove('hidden');
     }
 
+    // ── Search filter ──
     function filterAdminItems(query) {
         const q = query.toLowerCase().trim();
         document.querySelectorAll('.admin-item-card').forEach(card => {
-            const text = card.innerText.toLowerCase();
-            card.style.display = text.includes(q) ? '' : 'none';
+            card.style.display = card.innerText.toLowerCase().includes(q) ? '' : 'none';
         });
     }
 
+    // ── Init on DOM ready ──
     document.addEventListener('DOMContentLoaded', function() {
-        const addContainer = document.getElementById('add-photo-container');
-        if (addContainer && addContainer.children.length === 0) {
-            addPhotoInputRow('add-photo-container');
-        }
+        initDropzone('add-dropzone', handleAddPhotos);
+        initDropzone('edit-dropzone', handleEditPhotos);
     });
 </script>
 @endsection
