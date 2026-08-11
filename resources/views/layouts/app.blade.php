@@ -167,16 +167,18 @@
                 <!-- Company Info & Map -->
                 <div class="col-span-1 lg:col-span-2">
                     <div class="flex items-center gap-2 mb-4">
-                        <img src="{{ asset('images/logoark.png') }}" alt="PT Andalan Reka Karya Logo" class="h-8 w-auto object-contain">
+                        <div id="footer-ark-logo-wrap" class="relative select-none cursor-default" style="-webkit-tap-highlight-color: transparent;">
+                            <img id="footer-ark-logo" src="{{ asset('images/logoark.png') }}" alt="PT Andalan Reka Karya Logo" class="h-8 w-auto object-contain transition-transform duration-100" draggable="false">
+                        </div>
                         <span class="font-bold text-lg tracking-wider text-black dark:text-white">PT ANDALAN REKA KARYA</span>
                     </div>
-                    <p class="text-xs text-black dark:text-brand-light-grey max-w-sm leading-relaxed mb-4">
+                    <p data-i18n="footer.desc" class="text-xs text-black dark:text-brand-light-grey max-w-sm leading-relaxed mb-4">
                         Menghadirkan solusi rekayasa lalu lintas dan Intelligent Transportation System (ITS) yang inovatif, andal, dan berkualitas untuk mendukung infrastruktur transportasi Indonesia.
                     </p>
 
                     <!-- Company Map -->
                     <div class="mt-4 rounded-xl overflow-hidden border border-slate-800/50 h-48">
-                        <div id="footer-map" class="w-full h-full bg-slate-200 dark:bg-slate-800"></div>
+                        <div id="footer-map" class="w-full h-full bg-slate-200 dark:bg-black"></div>
                     </div>
                 </div>
 
@@ -184,15 +186,15 @@
                 <div class="space-y-6">
                     <!-- Contact Info -->
                     <div>
-                        <h3 class="text-brand-red font-semibold text-sm tracking-wider uppercase mb-4">Kontak Kami</h3>
+                        <h3 data-i18n="footer.contactTitle" class="text-brand-red font-semibold text-sm tracking-wider uppercase mb-4">Kontak Kami</h3>
                         <ul class="space-y-3 text-xs text-black dark:text-brand-light-grey">
                             <li class="flex items-start gap-2">
                                 <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                                 <span>
-                                    <strong class="text-black dark:text-slate-300">Alamat:</strong><br>
-                                    Jl. Duren No.94b, Griyan, Baturan<br>
-                                    Kec. Colomadu, Kabupaten Karanganyar<br>
-                                    Jawa Tengah 57171, Indonesia
+                                    <strong data-i18n="footer.addressLabel" class="text-black dark:text-slate-300">Alamat:</strong><br>
+                                    <span data-i18n="footer.addressLine1">Jl. Duren No.94b, Griyan, Baturan</span><br>
+                                    <span data-i18n="footer.addressLine2">Kec. Colomadu, Kabupaten Karanganyar</span><br>
+                                    <span data-i18n="footer.addressLine3">Jawa Tengah 57171, Indonesia</span>
                                 </span>
                             </li>
                             <li class="flex items-center gap-2">
@@ -212,17 +214,17 @@
 
                     <!-- Navigation -->
                     <div>
-                        <h3 class="text-brand-red font-semibold text-sm tracking-wider uppercase mb-4">Navigasi</h3>
+                        <h3 data-i18n="footer.navTitle" class="text-brand-red font-semibold text-sm tracking-wider uppercase mb-4">Navigasi</h3>
                         <ul class="space-y-2 text-xs text-black dark:text-brand-light-grey">
-                            <li><a href="{{ route('home') }}" class="text-black dark:text-white hover:text-brand-red transition">Beranda</a></li>
-                            <li><a href="{{ route('about') }}" class="text-black dark:text-white hover:text-brand-red transition">Tentang Kami</a></li>
-                            <li><a href="{{ route('products.index') }}" class="text-black dark:text-white hover:text-brand-red transition">Produk & Solusi</a></li>
-                            <li><a href="{{ route('contact') }}" class="text-black dark:text-white hover:text-brand-red transition">Kontak</a></li>
+                            <li><a href="{{ route('home') }}" data-i18n="nav.home" class="text-black dark:text-white hover:text-brand-red transition">Beranda</a></li>
+                            <li><a href="{{ route('about') }}" data-i18n="nav.about" class="text-black dark:text-white hover:text-brand-red transition">Tentang Kami</a></li>
+                            <li><a href="{{ route('products.index') }}" data-i18n="nav.products" class="text-black dark:text-white hover:text-brand-red transition">Produk & Solusi</a></li>
+                            <li><a href="{{ route('contact') }}" data-i18n="nav.contact" class="text-black dark:text-white hover:text-brand-red transition">Kontak</a></li>
                         </ul>
                     </div>
 
                     <!-- Subsidiary Badge -->
-                    <div class="text-xs px-3 py-2 rounded-lg bg-brand-red/10 border border-brand-red/20 text-brand-red inline-block">
+                    <div data-i18n="footer.subsidiary" class="text-xs px-3 py-2 rounded-lg bg-brand-red/10 border border-brand-red/20 text-brand-red inline-block">
                         Anak Perusahaan Resmi dari <span class="font-semibold text-black dark:text-slate-300">PT Marktel</span>
                     </div>
                 </div>
@@ -230,11 +232,11 @@
 
             <div class="border-t border-slate-800/80 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-black dark:text-brand-light-grey">
                 <div>
-                    &copy; {{ date('Y') }} PT Andalan Reka Karya. Hak Cipta Dilindungi Undang-Undang.
+                    &copy; {{ date('Y') }} <span data-i18n="footer.copyright">PT Andalan Reka Karya. Hak Cipta Dilindungi Undang-Undang.</span>
                 </div>
                 <div class="flex items-center gap-4">
-                    <button type="button" onclick="openPrivacyModal()" class="text-black dark:text-brand-light-grey hover:text-brand-red transition font-medium">Kebijakan Privasi</button>
-                    <button type="button" onclick="openTermsModal()" class="text-black dark:text-brand-light-grey hover:text-brand-red transition font-medium">Syarat & Ketentuan</button>
+                    <button type="button" onclick="openPrivacyModal()" data-i18n="footer.privacyBtn" class="text-black dark:text-brand-light-grey hover:text-brand-red transition font-medium">Kebijakan Privasi</button>
+                    <button type="button" onclick="openTermsModal()" data-i18n="footer.termsBtn" class="text-black dark:text-brand-light-grey hover:text-brand-red transition font-medium">Syarat & Ketentuan</button>
                 </div>
             </div>
         </div>
@@ -260,22 +262,22 @@
             </div>
 
             <!-- Chat Messages -->
-            <div id="chat-messages" class="h-80 overflow-y-auto p-4 space-y-4 bg-slate-50 dark:bg-slate-905">
+            <div id="chat-messages" class="h-80 overflow-y-auto p-4 space-y-4 bg-slate-50 dark:bg-black/90">
                 <!-- Welcome Message -->
                 <div class="flex items-start gap-3">
                     <div class="w-8 h-8 rounded-full bg-brand-red flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
                     </div>
-                    <div class="bg-slate-200/80 dark:bg-slate-800 rounded-lg p-3 max-w-[80%] shadow-sm">
+                    <div class="bg-slate-200/80 dark:bg-black/70 rounded-lg p-3 max-w-[80%] shadow-sm">
                         <p class="text-sm text-slate-800 dark:text-slate-200">Halo! Selamat datang di PT Andalan Reka Karya. Ada yang bisa saya bantu?</p>
                     </div>
                 </div>
             </div>
 
             <!-- Chat Input -->
-            <div class="p-4 border-t border-slate-200 dark:border-slate-800/50 bg-slate-50 dark:bg-slate-900">
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800/50 bg-slate-50 dark:bg-black/95">
                 <form id="chat-form" class="flex gap-2">
-                    <input type="text" id="chat-input" placeholder="Ketik pesan Anda..." class="flex-1 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800/50 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:outline-none focus:border-brand-red transition">
+                    <input type="text" id="chat-input" placeholder="Ketik pesan Anda..." class="flex-1 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-800/50 bg-white dark:bg-black/80 text-slate-800 dark:text-white text-sm focus:outline-none focus:border-brand-red transition">
                     <button type="submit" class="px-4 py-2 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white text-sm font-semibold transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                     </button>
@@ -286,7 +288,7 @@
 
     <!-- Toast Notification Widget (Readable in both Light and Dark mode) -->
     @if(session('success') || session('error'))
-        <div id="toast" class="fixed bottom-5 right-5 z-[999999] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl border-l-4 {{ session('success') ? 'border-l-green-500' : 'border-l-brand-red' }} shadow-2xl max-w-sm p-4 animate-fade-in-up duration-300">
+        <div id="toast" class="fixed bottom-5 right-5 z-[999999] bg-white dark:bg-black/95 border border-slate-200 dark:border-slate-800 rounded-xl border-l-4 {{ session('success') ? 'border-l-green-500' : 'border-l-brand-red' }} shadow-2xl max-w-sm p-4 animate-fade-in-up duration-300">
             <div class="flex items-start gap-3">
                 <div class="shrink-0 mt-0.5">
                     @if(session('success'))
@@ -314,50 +316,50 @@
 
     <!-- Privacy Policy Modal -->
     <div id="privacy-modal" class="fixed inset-0 hidden bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm" style="z-index: 9999999 !important;">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800" style="z-index: 10000000 !important;">
+        <div class="bg-white dark:bg-brand-black rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800" style="z-index: 10000000 !important;">
             <div class="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white uppercase">Kebijakan Privasi</h3>
+                <h3 data-i18n="footer.privacyTitle" class="text-lg font-bold text-slate-900 dark:text-white uppercase">Kebijakan Privasi</h3>
                 <button onclick="closePrivacyModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             <div class="space-y-4 text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
-                <p><strong>PT Andalan Reka Karya</strong> berkomitmen melindungi privasi data pribadi Anda saat menggunakan website kami.</p>
-                <h4 class="font-bold text-slate-900 dark:text-white text-sm">1. Pengumpulan Data</h4>
-                <p>Kami mengumpulkan informasi yang Anda berikan secara sukarela seperti nama, email, perusahaan, dan pesan melalui formulir Kontak atau fitur Customer Service.</p>
-                <h4 class="font-bold text-slate-900 dark:text-white text-sm">2. Penggunaan Data</h4>
-                <p>Informasi yang terkumpul digunakan khusus untuk memberikan respon teknis, layanan konsultasi proyek ITS, serta tindak lanjut komunikasi kerja sama bisnis.</p>
-                <h4 class="font-bold text-slate-900 dark:text-white text-sm">3. Keamanan Data</h4>
-                <p>Sistem kami dilengkapi dengan enkripsi SSL 256-bit dan perlindungan server untuk mencegah akses pihak ketiga yang tidak berwenang.</p>
-                <h4 class="font-bold text-slate-900 dark:text-white text-sm">4. Kontak Privasi</h4>
-                <p>Pertanyaan terkait perlindungan data pribadi dapat dikirimkan melalui email resmi kami di <a href="mailto:andalanrekakarya@gmail.com" class="text-brand-red font-semibold">andalanrekakarya@gmail.com</a>.</p>
+                <p data-i18n="footer.privacyP1"><strong>PT Andalan Reka Karya</strong> berkomitmen melindungi privasi data pribadi Anda saat menggunakan website kami.</p>
+                <h4 data-i18n="footer.privacyH1" class="font-bold text-slate-900 dark:text-white text-sm">1. Pengumpulan Data</h4>
+                <p data-i18n="footer.privacyP2">Kami mengumpulkan informasi yang Anda berikan secara sukarela seperti nama, email, perusahaan, dan pesan melalui formulir Kontak atau fitur Customer Service.</p>
+                <h4 data-i18n="footer.privacyH2" class="font-bold text-slate-900 dark:text-white text-sm">2. Penggunaan Data</h4>
+                <p data-i18n="footer.privacyP3">Informasi yang terkumpul digunakan khusus untuk memberikan respon teknis, layanan konsultasi proyek ITS, serta tindak lanjut komunikasi kerja sama bisnis.</p>
+                <h4 data-i18n="footer.privacyH3" class="font-bold text-slate-900 dark:text-white text-sm">3. Keamanan Data</h4>
+                <p data-i18n="footer.privacyP4">Sistem kami dilengkapi dengan enkripsi SSL 256-bit dan perlindungan server untuk mencegah akses pihak ketiga yang tidak berwenang.</p>
+                <h4 data-i18n="footer.privacyH4" class="font-bold text-slate-900 dark:text-white text-sm">4. Kontak Privasi</h4>
+                <p data-i18n="footer.privacyP5">Pertanyaan terkait perlindungan data pribadi dapat dikirimkan melalui email resmi kami di <a href="mailto:andalanrekakarya@gmail.com" class="text-brand-red font-semibold">andalanrekakarya@gmail.com</a>.</p>
             </div>
             <div class="pt-6 border-t border-slate-200 dark:border-slate-800 mt-6 flex justify-end">
-                <button onclick="closePrivacyModal()" class="px-6 py-2 rounded-lg bg-brand-red text-white text-xs font-bold uppercase">Tutup</button>
+                <button onclick="closePrivacyModal()" data-i18n="footer.closeBtn" class="px-6 py-2 rounded-lg bg-brand-red text-white text-xs font-bold uppercase">Tutup</button>
             </div>
         </div>
     </div>
 
     <!-- Terms of Service Modal -->
     <div id="terms-modal" class="fixed inset-0 hidden bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm" style="z-index: 9999999 !important;">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800" style="z-index: 10000000 !important;">
+        <div class="bg-white dark:bg-brand-black rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800" style="z-index: 10000000 !important;">
             <div class="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white uppercase">Syarat & Ketentuan</h3>
+                <h3 data-i18n="footer.termsTitle" class="text-lg font-bold text-slate-900 dark:text-white uppercase">Syarat & Ketentuan</h3>
                 <button onclick="closeTermsModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             <div class="space-y-4 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                <p>Dengan mengakses website <strong>PT Andalan Reka Karya</strong>, Anda menyetujui Syarat & Ketentuan berikut:</p>
-                <h4 class="font-bold text-slate-900 dark:text-white text-sm">1. Hak Kekayaan Intelektual</h4>
-                <p>Seluruh konten, merek dagang, gambar produk ITS, serta materi teknis pada website ini adalah milik sah PT Andalan Reka Karya dan dilindungi undang-undang hak cipta.</p>
-                <h4 class="font-bold text-slate-900 dark:text-white text-sm">2. Penggunaan Informasi Produk</h4>
-                <p>Spesifikasi sistem (APILL, ATCS, VMS, IoT) yang ditampilkan pada website adalah untuk tujuan informasi umum dan konsultasi awal proyek.</p>
-                <h4 class="font-bold text-slate-900 dark:text-white text-sm">3. Batasan Tanggung Jawab</h4>
-                <p>PT Andalan Reka Karya berhak melakukan pembaruan materi dan informasi solusi kapan saja tanpa pemberitahuan sebelumnya demi peningkatan mutu pelayanan.</p>
+                <p data-i18n="footer.termsP1">Dengan mengakses website <strong>PT Andalan Reka Karya</strong>, Anda menyetujui Syarat & Ketentuan berikut:</p>
+                <h4 data-i18n="footer.termsH1" class="font-bold text-slate-900 dark:text-white text-sm">1. Hak Kekayaan Intelektual</h4>
+                <p data-i18n="footer.termsP2">Seluruh konten, merek dagang, gambar produk ITS, serta materi teknis pada website ini adalah milik sah PT Andalan Reka Karya dan dilindungi undang-undang hak cipta.</p>
+                <h4 data-i18n="footer.termsH2" class="font-bold text-slate-900 dark:text-white text-sm">3. Penggunaan Informasi Produk</h4>
+                <p data-i18n="footer.termsP3">Spesifikasi sistem (APILL, ATCS, VMS, IoT) yang ditampilkan pada website adalah untuk tujuan informasi umum dan konsultasi awal proyek.</p>
+                <h4 data-i18n="footer.termsH3" class="font-bold text-slate-900 dark:text-white text-sm">3. Batasan Tanggung Jawab</h4>
+                <p data-i18n="footer.termsP4">PT Andalan Reka Karya berhak melakukan pembaruan materi dan informasi solusi kapan saja tanpa pemberitahuan sebelumnya demi peningkatan mutu pelayanan.</p>
             </div>
             <div class="pt-6 border-t border-slate-200 dark:border-slate-800 mt-6 flex justify-end">
-                <button onclick="closeTermsModal()" class="px-6 py-2 rounded-lg bg-brand-red text-white text-xs font-bold uppercase">Tutup</button>
+                <button onclick="closeTermsModal()" data-i18n="footer.closeBtn" class="px-6 py-2 rounded-lg bg-brand-red text-white text-xs font-bold uppercase">Tutup</button>
             </div>
         </div>
     </div>
@@ -472,6 +474,98 @@
 
         themeToggleBtn.addEventListener('click', toggleTheme);
         if (themeToggleBtnMob) themeToggleBtnMob.addEventListener('click', toggleTheme);
+    </script>
+
+    <!-- Easter Egg: Tap ARK Logo in footer 8x fast on mobile → Admin Login -->
+    <script>
+        (function () {
+            var logoWrap = document.getElementById('footer-ark-logo-wrap');
+            var logo = document.getElementById('footer-ark-logo');
+            if (!logoWrap || !logo) return;
+
+            var TAP_TARGET = 8;
+            var TAP_WINDOW = 3000; // ms
+            var tapCount = 0;
+            var tapTimer = null;
+
+            function resetTaps() {
+                tapCount = 0;
+                clearTimeout(tapTimer);
+            }
+
+            function spawnRipple(x, y) {
+                var ripple = document.createElement('span');
+                ripple.style.cssText = [
+                    'position:fixed',
+                    'left:' + x + 'px',
+                    'top:' + y + 'px',
+                    'width:36px',
+                    'height:36px',
+                    'margin-left:-18px',
+                    'margin-top:-18px',
+                    'border-radius:50%',
+                    'background:rgba(220,38,38,0.45)',
+                    'transform:scale(0)',
+                    'animation:ark-ripple 0.45s ease-out forwards',
+                    'pointer-events:none',
+                    'z-index:999999'
+                ].join(';');
+                document.body.appendChild(ripple);
+                setTimeout(function () { ripple.remove(); }, 500);
+            }
+
+            function onTap(e) {
+                // Only fire on touch events OR on non-desktop (mobile check)
+                var isTouch = e.type === 'touchstart';
+                var isMobile = window.matchMedia('(max-width: 1023px)').matches;
+                if (!isTouch && !isMobile) return;
+
+                e.preventDefault();
+                tapCount++;
+
+                // Get coordinates for ripple
+                var cx, cy;
+                if (isTouch && e.touches && e.touches[0]) {
+                    cx = e.touches[0].clientX;
+                    cy = e.touches[0].clientY;
+                } else {
+                    var rect = logo.getBoundingClientRect();
+                    cx = rect.left + rect.width / 2;
+                    cy = rect.top + rect.height / 2;
+                }
+                spawnRipple(cx, cy);
+
+                // Shake logo slightly
+                logo.style.transform = 'scale(0.88) rotate(-4deg)';
+                setTimeout(function () { logo.style.transform = ''; }, 120);
+
+                // Reset window timer
+                clearTimeout(tapTimer);
+                tapTimer = setTimeout(resetTaps, TAP_WINDOW);
+
+                if (tapCount >= TAP_TARGET) {
+                    // Redirect to admin login
+                    clearTimeout(tapTimer);
+                    setTimeout(function () {
+                        window.location.href = '{{ route('admin.login') }}';
+                    }, 300);
+                }
+            }
+
+            logoWrap.addEventListener('touchstart', onTap, { passive: false });
+            // Fallback for mobile browser emulation (DevTools / desktop test)
+            logoWrap.addEventListener('click', function (e) {
+                if (window.matchMedia('(max-width: 1023px)').matches) onTap(e);
+            });
+
+            // Inject ripple keyframe once
+            if (!document.getElementById('ark-ripple-style')) {
+                var style = document.createElement('style');
+                style.id = 'ark-ripple-style';
+                style.textContent = '@keyframes ark-ripple { to { transform: scale(2.5); opacity: 0; } }';
+                document.head.appendChild(style);
+            }
+        })();
     </script>
 </body>
 </html>

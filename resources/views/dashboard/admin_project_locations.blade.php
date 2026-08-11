@@ -3,10 +3,10 @@
 @section('title', 'Panel Admin - Peta Project')
 
 @section('content')
-<section class="py-20 relative bg-grid-pattern dark:bg-grid-pattern bg-grid-pattern-light">
+<section class="py-6 sm:py-12 relative bg-grid-pattern dark:bg-grid-pattern bg-grid-pattern-light">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
             
             <!-- Left Sidebar Navigation -->
             <div class="col-span-1 lg:col-span-3">
@@ -14,11 +14,11 @@
             </div>
 
             <!-- Right Main Panel: Project Locations CRUD -->
-            <div class="col-span-1 lg:col-span-9 space-y-8 animate-fade-in-up">
+            <div class="col-span-1 lg:col-span-9 space-y-6 sm:space-y-8 animate-fade-in-up">
                 
                 <div class="flex justify-between items-center gap-4 flex-wrap">
                     <div>
-                        <h2 class="text-3xl font-extrabold text-slate-100 dark:text-slate-100 text-slate-900 uppercase">PETA PROJECT</h2>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-100 dark:text-slate-100 uppercase">PETA PROJECT</h2>
                         <p class="text-xs text-brand-light-grey">Kelola lokasi project yang dikerjakan PT ARK — ditampilkan di peta pada halaman utama website.</p>
                     </div>
                 </div>

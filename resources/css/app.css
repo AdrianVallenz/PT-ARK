@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:is(.dark, .dark *));
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -45,6 +45,10 @@
         color: #ffffff !important;
     }
 
+    html.dark section {
+        background-color: #0b0b0b !important;
+    }
+
     
     html:not(.dark) .glass-card-light,
     html:not(.dark) .glass-navbar-light {
@@ -83,11 +87,11 @@
 
 /* Glassmorphism Utilities */
 @utility glass-card {
-    background: rgba(75, 75, 75, 0.45);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
 }
 
 @utility glass-card-light {

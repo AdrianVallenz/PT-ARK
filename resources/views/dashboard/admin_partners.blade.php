@@ -3,10 +3,10 @@
 @section('title', 'Panel Admin - Logo Partner')
 
 @section('content')
-<section class="py-20 relative bg-grid-pattern dark:bg-grid-pattern bg-grid-pattern-light">
+<section class="py-6 sm:py-12 relative bg-grid-pattern dark:bg-grid-pattern bg-grid-pattern-light">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
             
             <!-- Left Sidebar Navigation -->
             <div class="col-span-1 lg:col-span-3">
@@ -14,12 +14,12 @@
             </div>
 
             <!-- Right Main Panel -->
-            <div class="col-span-1 lg:col-span-9 space-y-8 animate-fade-in-up">
+            <div class="col-span-1 lg:col-span-9 space-y-6 sm:space-y-8 animate-fade-in-up">
 
                 <!-- Header -->
                 <div>
-                    <h2 class="text-3xl font-extrabold text-slate-100 dark:text-slate-100 uppercase">Logo Partner & Klien</h2>
-                    <p class="text-xs text-brand-light-grey mt-1">Upload logo partner, klien, atau sponsor yang akan tampil di marquee beranda.</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-100 dark:text-slate-100 uppercase">Logo Partner & Klien</h2>
+                    <p class="text-xs text-brand-light-grey mt-1">Upload logo partner instansi pemerintah dan mitra swasta untuk ditampilkan di beranda.</p>
                 </div>
 
                 <!-- Flash Message -->
@@ -52,19 +52,39 @@
                     <form method="POST" action="{{ route('admin.partner.store') }}" enctype="multipart/form-data" class="space-y-4" id="upload-partner-form">
                         @csrf
 
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Kategori Partner -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Kategori Mitra *</label>
+                                <select name="category" required class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-red transition">
+                                    <option value="instansi_pemerintah" {{ old('category') == 'instansi_pemerintah' ? 'selected' : '' }}>🏛️ Instansi Pemerintah & BUMN</option>
+                                    <option value="mitra_swasta" {{ old('category', 'mitra_swasta') == 'mitra_swasta' ? 'selected' : '' }}>💼 Mitra Swasta & Teknologi</option>
+                                </select>
+                            </div>
+
                             <!-- Nama Partner -->
                             <div>
-                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Nama Partner (Opsional)</label>
-                                <input type="text" name="name" placeholder="Contoh: PT Marktel, Kemenhub, dll" 
+                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Nama Partner / Instansi</label>
+                                <input type="text" name="name" placeholder="Contoh: Dishub Surakarta / PTV Group" 
                                     class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-red transition placeholder-slate-600"
                                     value="{{ old('name') }}">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Teks Subtitle / Label -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Label / Subtitle (Opsional)</label>
+                                <input type="text" name="subtitle" placeholder="Contoh: Dinas Perhubungan Kota Surakarta" 
+                                    class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-red transition placeholder-slate-600"
+                                    value="{{ old('subtitle') }}">
+                                <p class="text-[10px] text-slate-500 mt-1">Teks yang tampil di bawah logo (khusus instansi pemerintah).</p>
                             </div>
 
                             <!-- URL Partner -->
                             <div>
                                 <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">URL Website Partner (Opsional)</label>
-                                <input type="url" name="url" placeholder="Contoh: https://marktel.co.id" 
+                                <input type="url" name="url" placeholder="Contoh: https://dishub.surakarta.go.id" 
                                     class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-red transition placeholder-slate-600"
                                     value="{{ old('url') }}">
                             </div>
@@ -77,30 +97,44 @@
                             </div>
                         </div>
 
-                        <!-- Drop Zone -->
-                        <div 
-                            id="drop-zone"
-                            class="relative border-2 border-dashed border-slate-700 hover:border-brand-red rounded-xl p-10 text-center cursor-pointer transition-colors group"
-                            onclick="document.getElementById('logo-input').click()"
-                        >
-                            <!-- Preview -->
-                            <img id="logo-preview" src="" alt="Preview" class="hidden mx-auto max-h-32 mb-4 object-contain rounded-lg border border-slate-700">
-                            
-                            <!-- Placeholder icon -->
-                            <div id="drop-placeholder">
-                                <svg class="w-12 h-12 text-slate-600 group-hover:text-brand-red mx-auto mb-3 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                </svg>
-                                <p class="text-slate-400 text-xs font-semibold">Klik atau drag & drop file logo</p>
-                                <p class="text-slate-600 text-[10px] mt-1">PNG, JPG, WEBP, SVG — maks. 5 MB</p>
-                                <p class="text-brand-red text-[9px] mt-2 italic">Logo akan dikompresi & disesuaikan ukurannya secara otomatis agar tidak terpotong saat ditampilkan di beranda.</p>
-                            </div>
+                        <!-- Drop Zone Logo Utama -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Logo Utama * (misal Logo Dishub / PTV Group)</label>
+                            <div 
+                                id="drop-zone"
+                                class="relative border-2 border-dashed border-slate-700 hover:border-brand-red rounded-xl p-8 text-center cursor-pointer transition-colors group bg-slate-900/30"
+                                onclick="document.getElementById('logo-input').click()"
+                            >
+                                <!-- Preview -->
+                                <img id="logo-preview" src="" alt="Preview" class="hidden mx-auto max-h-24 mb-3 object-contain rounded-lg border border-slate-700">
+                                
+                                <!-- Placeholder icon -->
+                                <div id="drop-placeholder">
+                                    <svg class="w-10 h-10 text-slate-600 group-hover:text-brand-red mx-auto mb-2 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <p class="text-slate-400 text-xs font-semibold">Klik atau drag & drop file logo utama</p>
+                                    <p class="text-slate-600 text-[10px] mt-1">PNG, JPG, WEBP, SVG — maks. 5 MB</p>
+                                </div>
 
-                            <input type="file" name="logo" id="logo-input" accept="image/*" class="hidden" required>
+                                <input type="file" name="logo" id="logo-input" accept="image/*" class="hidden" required>
+                            </div>
+                        </div>
+
+                        <!-- Drop Zone Logo Sekunder (Opsional - Logo Kota) -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Logo Pendamping / Logo Kota (Opsional - misal Logo Pemkot Surakarta)</label>
+                            <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 flex items-center gap-4">
+                                <div class="flex-1">
+                                    <input type="file" name="secondary_logo" accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml" 
+                                        class="w-full text-slate-300 text-xs bg-slate-950 rounded-lg border border-slate-700 p-2 focus:outline-none focus:border-brand-red">
+                                    <p class="text-[10px] text-slate-500 mt-1">Isi jika instansi memerlukan 2 logo berdampingan (misal Logo Dishub + Logo Kota Surakarta).</p>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Status & Aktif -->
-                        <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-3 pt-2">
                             <label class="relative inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="is_active" id="is_active" value="1" class="sr-only peer" checked>
                                 <div class="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full relative peer peer-checked:after:translate-x-[20px] after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-red"></div>
@@ -110,7 +144,7 @@
 
                         <button type="submit" id="submit-btn" class="px-6 py-2.5 rounded-lg bg-brand-red hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider transition flex items-center gap-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-                            Upload Logo
+                            Upload Logo Partner
                         </button>
                     </form>
                 </div>
@@ -120,7 +154,7 @@
                     <h3 class="text-sm font-bold text-slate-100 uppercase tracking-wider mb-5 flex items-center gap-2 justify-between">
                         <span class="flex items-center gap-2">
                             <svg class="w-4 h-4 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                            Logo Tersimpan
+                            Daftar Logo Partner Tersimpan
                         </span>
                         <span class="text-[10px] font-normal text-brand-light-grey bg-slate-800/60 px-2 py-1 rounded-full">{{ $logos->count() }} logo</span>
                     </h3>
@@ -131,31 +165,52 @@
                             <p class="text-slate-500 text-xs">Belum ada logo partner yang diupload.</p>
                         </div>
                     @else
-                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                             @foreach($logos as $logo)
                                 <div class="group relative rounded-xl border border-slate-800/60 bg-slate-900/50 p-4 flex flex-col items-center gap-3 hover:border-brand-red/50 transition">
-                                    <!-- Status badge -->
-                                    <span class="absolute top-2 right-2 text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider
-                                        {{ $logo->is_active ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-slate-700/60 text-slate-500 border border-slate-700' }}">
-                                        {{ $logo->is_active ? 'Aktif' : 'Hidden' }}
-                                    </span>
-
-                                    <!-- Logo image -->
-                                    <div class="w-full h-20 flex items-center justify-center rounded-lg bg-white/5 border border-slate-800/50 overflow-hidden">
-                                        <img src="{{ Storage::disk('public')->url($logo->logo_path) }}" 
-                                             alt="{{ $logo->name ?? 'Logo Partner' }}"
-                                             class="max-h-16 max-w-full object-contain">
+                                    <!-- Kategori & Status badge -->
+                                    <div class="w-full flex items-center justify-between gap-2">
+                                        <span class="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider
+                                            {{ $logo->category === 'instansi_pemerintah' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30' : 'bg-purple-500/20 text-purple-300 border border-purple-500/30' }}">
+                                            {{ $logo->category === 'instansi_pemerintah' ? '🏛️ Instansi' : '💼 Swasta' }}
+                                        </span>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider
+                                            {{ $logo->is_active ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-slate-700/60 text-slate-500 border border-slate-700' }}">
+                                            {{ $logo->is_active ? 'Aktif' : 'Hidden' }}
+                                        </span>
                                     </div>
 
-                                    <!-- Name & order -->
-                                    <div class="text-center w-full">
-                                        <p class="text-xs font-semibold text-slate-300 truncate">{{ $logo->name ?: '—' }}</p>
-                                        @if($logo->url)
-                                            <a href="{{ $logo->url }}" target="_blank" class="text-[9px] text-brand-red hover:underline block truncate">{{ $logo->url }}</a>
+                                    <!-- Logo Image Container -->
+                                    <div class="w-full h-24 flex items-center justify-center gap-3 rounded-lg bg-white/5 border border-slate-800/50 p-2 overflow-hidden">
+                                        @if($logo->secondary_logo_path)
+                                            <!-- Logo Utama -->
+                                            <img src="{{ Storage::disk('public')->url($logo->logo_path) }}" 
+                                                 alt="{{ $logo->name ?? 'Logo Partner' }}"
+                                                 class="max-h-16 max-w-[45%] object-contain">
+                                            <span class="text-slate-600 text-xs font-light shrink-0">+</span>
+                                            <!-- Logo Sekunder -->
+                                            <img src="{{ Storage::disk('public')->url($logo->secondary_logo_path) }}" 
+                                                 alt="Logo Sekunder"
+                                                 class="max-h-16 max-w-[45%] object-contain">
                                         @else
-                                            <p class="text-[9px] text-slate-600 italic block">No Link</p>
+                                            <!-- Logo Utama Single -->
+                                            <img src="{{ Storage::disk('public')->url($logo->logo_path) }}" 
+                                                 alt="{{ $logo->name ?? 'Logo Partner' }}"
+                                                 class="max-h-18 max-w-full object-contain">
                                         @endif
-                                        <p class="text-[10px] text-slate-600 mt-0.5">Urutan: {{ $logo->order }}</p>
+                                    </div>
+
+                                    <!-- Name & Details -->
+                                    <div class="text-center w-full">
+                                        <p class="text-xs font-semibold text-slate-200 truncate">{{ $logo->name ?: '—' }}</p>
+                                        @if($logo->displayText && $logo->displayText !== $logo->name)
+                                            <p class="text-[10px] text-slate-400 font-medium mt-0.5 truncate">{{ $logo->displayText }}</p>
+                                        @endif
+
+                                        @if($logo->url)
+                                            <a href="{{ $logo->url }}" target="_blank" class="text-[9px] text-brand-red hover:underline block truncate mt-1">{{ $logo->url }}</a>
+                                        @endif
+                                        <p class="text-[10px] text-slate-600 mt-1">Urutan: {{ $logo->order }}</p>
                                     </div>
 
                                     <!-- Action buttons (Edit & Delete) -->
@@ -183,40 +238,6 @@
                     @endif
                 </div>
 
-                <!-- Preview Marquee (Live) -->
-                @if($logos->isNotEmpty())
-                <div class="glass-card dark:glass-card glass-card-light rounded-xl border border-slate-800/80 p-6 bg-black/35 shadow-lg">
-                    <h3 class="text-sm font-bold text-slate-100 uppercase tracking-wider mb-5 flex items-center gap-2">
-                        <svg class="w-4 h-4 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                        Preview Marquee (Live)
-                    </h3>
-
-                    <div class="overflow-hidden relative rounded-xl bg-slate-950/80 py-6 border border-slate-800/50">
-                        <!-- Fade edges -->
-                        <div class="absolute left-0 top-0 h-full w-16 bg-gradient-to-r from-slate-950 to-transparent z-10 pointer-events-none"></div>
-                        <div class="absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-slate-950 to-transparent z-10 pointer-events-none"></div>
-
-                        <div class="flex gap-10 marquee-track" style="animation: marquee-scroll 20s linear infinite;">
-                            @foreach($logos->where('is_active', true) as $logo)
-                                <div class="shrink-0 h-12 w-32 flex items-center justify-center">
-                                    <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
-                                         alt="{{ $logo->name ?? 'Partner' }}"
-                                         class="max-h-10 max-w-[120px] object-contain opacity-95 hover:opacity-100 transition-all duration-300">
-                                </div>
-                            @endforeach
-                            {{-- Duplikat untuk efek infinite --}}
-                            @foreach($logos->where('is_active', true) as $logo)
-                                <div class="shrink-0 h-12 w-32 flex items-center justify-center">
-                                    <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
-                                         alt="{{ $logo->name ?? 'Partner' }}"
-                                         class="max-h-10 max-w-[120px] object-contain opacity-95 hover:opacity-100 transition-all duration-300">
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-                @endif
-
             </div>
         </div>
     </div>
@@ -236,9 +257,24 @@
             @csrf
             @method('PUT')
 
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Kategori Mitra</label>
+                    <select id="edit-partner-category" name="category" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                        <option value="instansi_pemerintah">🏛️ Instansi Pemerintah</option>
+                        <option value="mitra_swasta">💼 Mitra Swasta</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Nama Partner</label>
+                    <input type="text" id="edit-partner-name" name="name" placeholder="Contoh: Dishub Surakarta" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                </div>
+            </div>
+
             <div>
-                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Nama Partner / Instansi</label>
-                <input type="text" id="edit-partner-name" name="name" placeholder="Contoh: Dishub Surakarta" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
+                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Label / Subtitle (Teks di bawah logo)</label>
+                <input type="text" id="edit-partner-subtitle" name="subtitle" placeholder="Contoh: Dinas Perhubungan Kota Surakarta" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
             </div>
 
             <div>
@@ -256,21 +292,34 @@
                     <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Status Visibilitas</label>
                     <label class="flex items-center gap-2 mt-2 cursor-pointer text-slate-300 font-semibold">
                         <input type="checkbox" id="edit-partner-active" name="is_active" value="1" class="rounded bg-slate-950 border-slate-700 text-brand-red focus:ring-brand-red">
-                        <span>Tampilkan di Marquee</span>
+                        <span>Tampilkan di Beranda</span>
                     </label>
                 </div>
             </div>
 
-            <!-- Current Logo & Replace Upload Zone -->
+            <!-- Ganti Logo Utama -->
             <div>
-                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Ganti File Logo (Kosongkan jika tidak diganti)</label>
+                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Ganti Logo Utama (Kosongkan jika tidak diganti)</label>
                 <div class="flex items-center gap-4 p-3 bg-slate-900/80 rounded-xl border border-slate-800">
-                    <div class="w-16 h-16 shrink-0 rounded-lg bg-white/10 border border-slate-700 overflow-hidden flex items-center justify-center p-1">
+                    <div class="w-14 h-14 shrink-0 rounded-lg bg-white/10 border border-slate-700 overflow-hidden flex items-center justify-center p-1">
                         <img id="edit-partner-current-img" src="" alt="Current logo" class="max-h-full max-w-full object-contain">
                     </div>
                     <div class="flex-1">
                         <input type="file" name="logo" accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml" class="w-full text-slate-300 text-xs bg-slate-950 rounded border border-slate-700 p-1.5 focus:outline-none focus:border-brand-red">
-                        <span class="text-[9px] text-slate-500 mt-1 block">PNG, JPG, WEBP, SVG • Maks 5MB</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ganti Logo Sekunder -->
+            <div>
+                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Ganti Logo Sekunder/Kota (Kosongkan jika tidak diganti)</label>
+                <div class="flex items-center gap-4 p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+                    <div class="w-14 h-14 shrink-0 rounded-lg bg-white/10 border border-slate-700 overflow-hidden flex items-center justify-center p-1">
+                        <img id="edit-partner-secondary-img" src="" alt="Secondary logo" class="max-h-full max-w-full object-contain hidden">
+                        <span id="edit-partner-no-secondary" class="text-[9px] text-slate-600 italic">Kosong</span>
+                    </div>
+                    <div class="flex-1">
+                        <input type="file" name="secondary_logo" accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml" class="w-full text-slate-300 text-xs bg-slate-950 rounded border border-slate-700 p-1.5 focus:outline-none focus:border-brand-red">
                     </div>
                 </div>
             </div>
@@ -283,23 +332,14 @@
     </div>
 </div>
 
-<style>
-@keyframes marquee-scroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-.marquee-track {
-    width: max-content;
-    will-change: transform;
-}
-</style>
-
 <script>
 const storageUrl = "{{ Storage::disk('public')->url('') }}";
 
 function openEditPartnerModal(logo) {
     document.getElementById('edit-partner-form').action = '/admin/partners/' + logo.id;
+    document.getElementById('edit-partner-category').value = logo.category || 'mitra_swasta';
     document.getElementById('edit-partner-name').value = logo.name || '';
+    document.getElementById('edit-partner-subtitle').value = logo.subtitle || logo.caption || '';
     document.getElementById('edit-partner-url').value = logo.url || '';
     document.getElementById('edit-partner-order').value = logo.order || 0;
     document.getElementById('edit-partner-active').checked = !!logo.is_active;
@@ -308,6 +348,18 @@ function openEditPartnerModal(logo) {
     if (logo.logo_path) {
         imgEl.src = logo.logo_path.startsWith('http') ? logo.logo_path : (storageUrl + logo.logo_path);
     }
+
+    const secImgEl = document.getElementById('edit-partner-secondary-img');
+    const noSecEl = document.getElementById('edit-partner-no-secondary');
+    if (logo.secondary_logo_path) {
+        secImgEl.src = logo.secondary_logo_path.startsWith('http') ? logo.secondary_logo_path : (storageUrl + logo.secondary_logo_path);
+        secImgEl.classList.remove('hidden');
+        noSecEl.classList.add('hidden');
+    } else {
+        secImgEl.classList.add('hidden');
+        noSecEl.classList.remove('hidden');
+    }
+
     document.getElementById('edit-partner-modal').classList.remove('hidden');
 }
 

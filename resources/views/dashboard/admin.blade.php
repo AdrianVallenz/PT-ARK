@@ -3,11 +3,11 @@
 @section('title', 'Panel Admin - Ringkasan')
 
 @section('content')
-<section class="py-20 relative bg-grid-pattern dark:bg-grid-pattern bg-grid-pattern-light">
+<section class="py-6 sm:py-12 relative bg-grid-pattern dark:bg-grid-pattern bg-grid-pattern-light">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Dashboard Outer Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
             
             <!-- Left Sidebar Navigation -->
             <div class="col-span-1 lg:col-span-3">
@@ -15,13 +15,13 @@
             </div>
 
             <!-- Right Main Panel: Analytics Overview -->
-            <div class="col-span-1 lg:col-span-9 space-y-8">
+            <div class="col-span-1 lg:col-span-9 space-y-6 sm:space-y-8">
                 
                 <!-- Welcome header -->
                 <div class="flex justify-between items-center gap-4 flex-wrap">
                     <div>
-                        <h2 class="text-3xl font-extrabold text-slate-100 dark:text-slate-100 text-slate-900 uppercase">RINGKASAN SISTEM</h2>
-                        <p class="text-xs text-brand-light-grey">Statistik operasional terenkripsi platform PT Andalan Reka Karya</p>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-100 dark:text-slate-100 uppercase">RINGKASAN SISTEM</h2>
+                        <p class="text-xs text-brand-light-grey">Statistik operasional platform PT Andalan Reka Karya</p>
                     </div>
                     <span class="text-[10px] px-3 py-1 rounded bg-green-500/10 border border-green-500/20 text-green-400 font-mono flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
@@ -30,28 +30,28 @@
                 </div>
 
                 <!-- Stats Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-6">
-                    <div class="p-6 rounded-xl border border-slate-800/80 bg-brand-black/40 glass-card">
-                        <span class="text-xs text-brand-light-grey uppercase font-semibold">Total Solusi ITS</span>
-                        <h3 class="text-3xl font-black text-white dark:text-white text-brand-black mt-2">{{ $stats['products_count'] }}</h3>
-                        <p class="text-[9px] text-brand-red mt-1">Produk terdaftar di web</p>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+                    <div class="p-4 sm:p-6 rounded-xl border border-slate-800/80 bg-brand-black/40 glass-card">
+                        <span class="text-[10px] sm:text-xs text-brand-light-grey uppercase font-semibold block">Total Solusi ITS</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-white dark:text-white mt-1 sm:mt-2">{{ $stats['products_count'] }}</h3>
+                        <p class="text-[9px] text-brand-red mt-1">Produk terdaftar</p>
                     </div>
                     
-                    <div class="p-6 rounded-xl border border-slate-800/80 bg-brand-black/40 glass-card">
-                        <span class="text-xs text-brand-light-grey uppercase font-semibold">Pesan Belum Dibaca</span>
-                        <h3 class="text-3xl font-black text-brand-red mt-2 animate-pulse">{{ $stats['unread_messages'] }}</h3>
-                        <p class="text-[9px] text-brand-red mt-1">Butuh respon segera</p>
+                    <div class="p-4 sm:p-6 rounded-xl border border-slate-800/80 bg-brand-black/40 glass-card">
+                        <span class="text-[10px] sm:text-xs text-brand-light-grey uppercase font-semibold block">Pesan Unread</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-brand-red mt-1 sm:mt-2 animate-pulse">{{ $stats['unread_messages'] }}</h3>
+                        <p class="text-[9px] text-brand-red mt-1">Butuh respon</p>
                     </div>
 
-                    <div class="p-6 rounded-xl border border-slate-800/80 bg-brand-black/40 glass-card">
-                        <span class="text-xs text-brand-light-grey uppercase font-semibold">Total Pesan Masuk</span>
-                        <h3 class="text-3xl font-black text-white dark:text-white text-brand-black mt-2">{{ $stats['messages_count'] }}</h3>
-                        <p class="text-[9px] text-brand-light-grey mt-1">Keseluruhan kontak klien</p>
+                    <div class="p-4 sm:p-6 rounded-xl border border-slate-800/80 bg-brand-black/40 glass-card">
+                        <span class="text-[10px] sm:text-xs text-brand-light-grey uppercase font-semibold block">Total Pesan</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-white dark:text-white mt-1 sm:mt-2">{{ $stats['messages_count'] }}</h3>
+                        <p class="text-[9px] text-brand-light-grey mt-1">Kontak klien</p>
                     </div>
 
-                    <div class="p-6 rounded-xl border border-slate-800/80 bg-brand-black/40 glass-card">
-                        <span class="text-xs text-brand-light-grey uppercase font-semibold">Total Anggota</span>
-                        <h3 class="text-3xl font-black text-white dark:text-white text-brand-black mt-2">{{ $stats['total_users'] }}</h3>
+                    <div class="p-4 sm:p-6 rounded-xl border border-slate-800/80 bg-brand-black/40 glass-card">
+                        <span class="text-[10px] sm:text-xs text-brand-light-grey uppercase font-semibold block">Total Anggota</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-white dark:text-white mt-1 sm:mt-2">{{ $stats['total_users'] }}</h3>
                         <p class="text-[9px] text-brand-light-grey mt-1">User terdaftar</p>
                     </div>
                 </div>

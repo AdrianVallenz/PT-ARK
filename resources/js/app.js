@@ -19,42 +19,115 @@ const translations = {
             contact: 'Hubungi Kami',
             ecatalog: 'E-Katalog LKPP'
         },
+        home: {
+            catalogBadge: 'Katalog Pilihan',
+            catalogTitle: 'Solusi Utama Kami',
+            catalogDesc: 'Kami merancang, memproduksi, dan memelihara ekosistem transportasi pintar terpadu untuk jalan raya bebas hambatan maupun persimpangan kota.',
+            viewAllProducts: 'Lihat Semua Produk & Layanan',
+            govBadge: 'Kemitraan Strategis',
+            govTitle: 'Instansi Pemerintah & BUMN',
+            govDesc: 'Dinas Perhubungan, kementerian, dan instansi pemerintah daerah yang mempercayakan solusi sistem transportasi cerdas (ITS) kepada PT ARK.',
+            privateBadge: 'Kolaborasi Industri',
+            privateTitle: 'Mitra Swasta & Teknologi',
+            privateDesc: 'Perusahaan industri, manufaktur, operator, dan pengembang teknologi terkemuka yang bersinergi dalam ekosistem PT ARK.',
+            ctaBadge: 'Konsultasi Sistem ITS',
+            ctaTitle: 'Siap Mentransformasi Transportasi Kota Anda?',
+            ctaDesc: 'Diskusikan kebutuhan Intelligent Transportation System (ITS), ATCS, maupun VMS bersama tim teknis terkemuka PT Andalan Reka Karya.',
+            ctaBtn1: 'Hubungi Tim Ahli',
+            ctaBtn2: 'Lihat Katalog Produk'
+        },
         stats: {
             cities: 'Kota Kerjasama',
             companies: 'Mitra Kerjasama',
             systems: 'Perangkat ATCS/ITS Terpasang'
         },
         about: {
+            badge: 'Profil Perusahaan',
             title: 'TENTANG PT ANDALAN REKA KARYA',
             subtitle: 'Anak Perusahaan dari PT Marktel',
+            directorPhoto: 'Foto Direktur',
+            directorPhotoPath: 'images/director.jpg',
+            directorWelcome: 'Sambutan Direktur',
+            directorTitle: 'Direktur Utama',
+            leadershipBadge: 'Pesan Kepemimpinan',
+            directorMessage1: '"Selamat datang di PT Andalan Reka Karya. Sebagai anak perusahaan dari PT Marktel, kami berkomitmen untuk menghadirkan solusi Intelligent Transportation System (ITS) terdepan di Indonesia. Dengan dukungan teknologi dan pengalaman puluhan tahun dari PT Marktel, kami siap membantu transformasi transportasi nasional menuju sistem yang lebih cerdas, aman, dan efisien."',
+            directorMessage2: '"Kami percaya bahwa teknologi transportasi pintar bukan hanya tentang perangkat keras dan perangkat lunak, tetapi tentang menciptakan ekosistem mobilitas yang meningkatkan kualitas hidup masyarakat Indonesia. Bersama stakeholder dan mitra kami, kami terus berinovasi untuk masa depan transportasi yang lebih baik."',
             history: 'Sejarah & Kemitraan',
+            historyP1: 'Bermula dari kegiatan riset di Laboratorium Elektronika Institut Teknologi Bandung yang dilakukan oleh sekelompok pengajar dari Institut tersebut, yang layak ditindaklanjuti dengan mewujudkan hasil riset tersebut menjadi produk-produk teknologi yang dapat dipertanggungjawabkan. Maka pada tanggal <strong class="text-brand-red dark:text-slate-200">15 Mei 1973</strong> didirikan perusahaan perseroan di Bandung, dengan nama <strong class="text-black dark:text-slate-200">PT. Telnic Industries</strong>, yang bergerak di bidang bisnis Elektronika Profesional (Customized Product) yang membuat hardware dan software produk-produk Signalling, Perangkat Telekomunikasi, Sistem Informasi, baik dalam bentuk produk satuan dan atau produk jaringan yang terintegrasi.',
+            historyP2: 'Sejalan dengan upaya pemenuhan kebutuhan pasar yang ada, <strong class="text-black dark:text-slate-200">PT. Telnic Industries</strong> memberi kesempatan kepada tenaga terdidik untuk mengembangkan keahliannya masing-masing dalam kegiatan riset dan pengembangan (R&D), yang kemudian melahirkan tenaga-tenaga ahli yang handal dan banyak berperan menentukan keberadaan <strong class="text-black dark:text-slate-200">PT. Telnic Industries</strong> selama itu.',
+            historyP3: 'Perkembangan teknologi dan tumbuhnya permintaan pasar akan produk teknologi, menjadi pertimbangan dan menjadi tuntutan akan penguasaan teknologi sedemikian rupa sehingga kemudian tidak dapat dipenuhi oleh <strong class="text-black dark:text-slate-200">PT. Telnic Industries</strong> dengan sumber dayanya yang terbatas. Namun dengan berbekal pengalaman dan penguasaan teknologi yang cukup memadai maka para senior engineer bersemangat untuk maju terus dan bahkan mampu bersaing dengan produk-produk import.',
+            historyP4: 'Untuk mengatasi keterbatasan sumber daya perusahaan tersebut, maka para Senior Engineer mengambil inisiatif untuk bergabung dan mendirikan perusahaan perseroan yang berkedudukan di Bandung, dengan nama <strong class="text-brand-red">PT. Manunggaling Rizki Karyatama Telnics (MARKTEL)</strong> dengan mendapat dukungan permodalan dan management dari <strong>PT. Batavia International Ventura</strong>, Jakarta dan BRI-Syariah.',
             vision: 'Visi',
+            visionDesc: 'Menjadi perusahaan produsen barang dan jasa di bidang “Elektronika Profesional” dengan kemampuan R&D sebagai “Core Competencies”.',
             mission: 'Misi',
-            director: 'Sambutan Direktur',
-            directorName: 'Direktur Utama',
-            timeline: 'Sejarah Perusahaan'
+            mission1: 'Memberikan sumbangsihnya di dalam kegiatan penyediaan barang dan jasa yang berbasis teknologi dalam kaitannya dengan kegiatan “Pelayanan Masyarakat”.',
+            mission2: 'Memberikan kesempatan kepada SDM yang cakap dibidangnya untuk mengembangkan kemampuan rancang bangun sesuai dengan tuntutan teknologi dan perkembangan pasar.',
+            mission3: 'Menjadi perusahaan yang dapat memberikan kesejahteraan hidup yang layak bagi SDM dan Keluarganya.',
+            mission4: 'Menjadi perusahaan yang profesional dibidangnya dengan menghasilkan produk dan jasa yang “reliable” dan memberikan manfaat jangka panjang bagi semua pihak yang terkait.',
+            journeyBadge: 'Our Journey',
+            timeline: 'Sejarah Perusahaan',
+            timeline2023Title: 'Pendirian PT Andalan Reka Karya',
+            timeline2023Desc: 'PT ARK didirikan sebagai anak perusahaan PT MARKTEL yang berdiri pada 9 November 2023',
+            timeline2024Title1: 'Sertifikasi ISO',
+            timeline2024Desc1: 'Perusahaan telah tersertifikasi ISO 9001:2015, standar internasional Sistem Manajemen Mutu yang menjadi bukti komitmen kami terhadap kualitas, kepuasan pelanggan, dan perbaikan berkelanjutan.',
+            timeline2024Title2: 'Memperoleh 20 paket pekerjaan di 8 client',
+            timeline2024Desc2: '1 Balai Pengelola Transportasi Darat (BPTD)<br>5 Dinas Perhubungan Kabupaten/Kota<br>1 Kementerian Perhubungan<br>PT KIW',
+            timeline2025Title: 'Memperoleh 11 klien dan 30 paket pekerjaan',
+            timeline2025Desc: '4 Balai Pengelola Transportasi Darat (BPTD)<br>6 Dinas Perhubungan Kabupaten/Kota<br>1 Dinas Perhubungan Provinsi'
         },
-        monitoring: {
-            title: 'LIVE MONITORING PROJECT',
-            active: 'Project Aktif',
-            completed: 'Project Selesai',
-            inProgress: 'Sedang Berjalan',
-            pending: 'Menunggu'
+        productsPage: {
+            badge: 'Inovasi Sistem Pintar',
+            title: 'PRODUK & LAYANAN KAMI',
+            subtitle: 'Solusi Rekayasa Transportasi Berstandar Nasional yang inovatif, andal, dan berkualitas.'
         },
-        traffic: {
-            title: 'PETA LALU LINTAS REAL-TIME',
-            subtitle: 'Monitor kondisi jalan dan kemacetan secara langsung',
-            congested: 'Macet',
-            moderate: 'Sedang',
-            smooth: 'Lancar'
+        footer: {
+            desc: 'Menghadirkan solusi rekayasa lalu lintas dan Intelligent Transportation System (ITS) yang inovatif, andal, dan berkualitas untuk mendukung infrastruktur transportasi Indonesia.',
+            contactTitle: 'Kontak Kami',
+            addressLabel: 'Alamat:',
+            addressLine1: 'Jl. Duren No.94b, Griyan, Baturan',
+            addressLine2: 'Kec. Colomadu, Kabupaten Karanganyar',
+            addressLine3: 'Jawa Tengah 57171, Indonesia',
+            navTitle: 'Navigasi',
+            subsidiary: 'Anak Perusahaan Resmi dari <span class="font-semibold text-black dark:text-slate-300">PT Marktel</span>',
+            copyright: 'PT Andalan Reka Karya. Hak Cipta Dilindungi Undang-Undang.',
+            privacyBtn: 'Kebijakan Privasi',
+            termsBtn: 'Syarat & Ketentuan',
+            privacyTitle: 'Kebijakan Privasi',
+            privacyP1: '<strong>PT Andalan Reka Karya</strong> berkomitmen melindungi privasi data pribadi Anda saat menggunakan website kami.',
+            privacyH1: '1. Pengumpulan Data',
+            privacyP2: 'Kami mengumpulkan informasi yang Anda berikan secara sukarela seperti nama, email, perusahaan, dan pesan melalui formulir Kontak atau fitur Customer Service.',
+            privacyH2: '2. Penggunaan Data',
+            privacyP3: 'Informasi yang terkumpul digunakan khusus untuk memberikan respon teknis, layanan konsultasi proyek ITS, serta tindak lanjut komunikasi kerja sama bisnis.',
+            privacyH3: '3. Keamanan Data',
+            privacyP4: 'Sistem kami dilengkapi dengan enkripsi SSL 256-bit dan perlindungan server untuk mencegah akses pihak ketiga yang tidak berwenang.',
+            privacyH4: '4. Kontak Privasi',
+            privacyP5: 'Pertanyaan terkait perlindungan data pribadi dapat dikirimkan melalui email resmi kami di <a href="mailto:andalanrekakarya@gmail.com" class="text-brand-red font-semibold">andalanrekakarya@gmail.com</a>.',
+            termsTitle: 'Syarat & Ketentuan',
+            termsP1: 'Dengan mengakses website <strong>PT Andalan Reka Karya</strong>, Anda menyetujui Syarat & Ketentuan berikut:',
+            termsH1: '1. Hak Kekayaan Intelektual',
+            termsP2: 'Seluruh konten, merek dagang, gambar produk ITS, serta materi teknis pada website ini adalah milik sah PT Andalan Reka Karya dan dilindungi undang-undang hak cipta.',
+            termsH2: '2. Penggunaan Informasi Produk',
+            termsP3: 'Spesifikasi sistem (APILL, ATCS, VMS, IoT) yang ditampilkan pada website adalah untuk tujuan informasi umum dan konsultasi awal proyek.',
+            termsH3: '3. Batasan Tanggung Jawab',
+            termsP4: 'PT Andalan Reka Karya berhak melakukan pembaruan materi dan informasi solusi kapan saja tanpa pemberitahuan sebelumnya demi peningkatan mutu pelayanan.',
+            closeBtn: 'Tutup'
         },
-        ourTeam: {
-            title: 'OUR TEAM',
-            subtitle: 'Tim profesional berpengalaman di bidang ITS'
-        },
-        whyChooseUs: {
-            title: 'OUR TEAM',
-            subtitle: 'Tim profesional berpengalaman di bidang ITS'
+        contact: {
+            tagline: 'Hubungi Kami',
+            title: 'HUBUNGI PT ANDALAN REKA KARYA',
+            subtitle: 'Diskusikan Kebutuhan Rekayasa Lalu Lintas & Jalan Tol Anda',
+            infoTitle: 'Informasi Kontak',
+            hqAddress: 'Alamat Kantor Pusat',
+            openMap: 'Buka Lokasi di Google Maps &rarr;',
+            emailLabel: 'Surat Elektronik (Email)',
+            phoneLabel: 'Telepon / Fax',
+            formTitle: 'Kirim Pesan',
+            formSubtitle: 'Pesan Anda akan langsung masuk ke Dashboard Admin kami.',
+            nameLabel: 'Nama Lengkap *',
+            emailInputLabel: 'Alamat Email *',
+            companyLabel: 'Nama Perusahaan / Instansi (Opsional)',
+            messageLabel: 'Isi Pesan Anda *',
+            sendBtn: 'Kirim Pesan'
         }
     },
     en: {
@@ -76,42 +149,115 @@ const translations = {
             contact: 'Contact Us',
             ecatalog: 'E-Catalog LKPP'
         },
+        home: {
+            catalogBadge: 'Featured Catalog',
+            catalogTitle: 'Our Main Solution Choices',
+            catalogDesc: 'We design, manufacture, and maintain an integrated intelligent transportation ecosystem for highways and urban intersections.',
+            viewAllProducts: 'View All Products & Services',
+            govBadge: 'Strategic Partnerships',
+            govTitle: 'Government Agencies & SOEs',
+            govDesc: 'Transportation Departments, ministries, and local government agencies that trust PT ARK with intelligent transportation system (ITS) solutions.',
+            privateBadge: 'Industry Collaboration',
+            privateTitle: 'Private & Technology Partners',
+            privateDesc: 'Leading industrial, manufacturing, operating, and technology development companies synergizing within the PT ARK ecosystem.',
+            ctaBadge: 'ITS System Consultation',
+            ctaTitle: 'Ready to Transform Your City\'s Transportation?',
+            ctaDesc: 'Discuss your Intelligent Transportation System (ITS), ATCS, or VMS needs with the leading technical team at PT Andalan Reka Karya.',
+            ctaBtn1: 'Contact Our Experts',
+            ctaBtn2: 'View Product Catalog'
+        },
         stats: {
             cities: 'Partner Cities',
             companies: 'Partner Companies',
             systems: 'ITS Systems Installed'
         },
         about: {
+            badge: 'Company Profile',
             title: 'ABOUT PT ANDALAN REKA KARYA',
             subtitle: 'A Subsidiary of PT Marktel',
+            directorPhoto: 'Director\'s Photo',
+            directorPhotoPath: 'images/director.jpg',
+            directorWelcome: 'Director\'s Welcome',
+            directorTitle: 'Chief Executive Officer',
+            leadershipBadge: 'Leadership Message',
+            directorMessage1: '"Welcome to PT Andalan Reka Karya. As a subsidiary of PT Marktel, we are committed to providing leading Intelligent Transportation System (ITS) solutions in Indonesia. Supported by technology and decades of experience from PT Marktel, we are ready to assist the transformation of national transportation towards a smarter, safer, and more efficient system."',
+            directorMessage2: '"We believe that smart transportation technology is not just about hardware and software, but about creating a mobility ecosystem that enhances the quality of life for the Indonesian people. Together with our stakeholders and partners, we continue to innovate for a better future in transportation."',
             history: 'History & Partnership',
+            historyP1: 'Starting from research activities at the Electronics Laboratory of Institut Teknologi Bandung conducted by a group of lecturers from the institute, which was worthy of follow-up by translating those research results into accountable technology products. Thus, on <strong class="text-brand-red dark:text-slate-200">May 15, 1973</strong>, a corporation was established in Bandung named <strong class="text-black dark:text-slate-200">PT Telnic Industries</strong>, operating in the Professional Electronics business (Customized Products) producing hardware and software for Signalling products, Telecommunication Devices, and Information Systems, both as individual units and integrated network products.',
+            historyP2: 'In line with efforts to meet existing market demands, <strong class="text-black dark:text-slate-200">PT Telnic Industries</strong> provided opportunities for educated personnel to develop their respective expertise in research and development (R&D) activities, which subsequently produced reliable experts who played major roles in shaping <strong class="text-black dark:text-slate-200">PT Telnic Industries</strong>\' presence during that era.',
+            historyP3: 'Technological developments and growing market demand for technology products created demands for technological mastery to an extent that could no longer be met by <strong class="text-black dark:text-slate-200">PT Telnic Industries</strong> with its limited resources. However, armed with sufficient experience and technological mastery, the senior engineers were eager to move forward and even compete with imported products.',
+            historyP4: 'To overcome the company\'s resource limitations, the Senior Engineers took the initiative to join together and establish a corporation based in Bandung named <strong class="text-brand-red">PT Manunggaling Rizki Karyatama Telnics (MARKTEL)</strong>, supported by capital investment and management from <strong>PT Batavia International Ventura</strong>, Jakarta, and BRI-Syariah.',
             vision: 'Vision',
+            visionDesc: 'To become a goods and services manufacturing company in the field of "Professional Electronics" with R&D capability as "Core Competencies".',
             mission: 'Mission',
-            director: 'Director\'s Welcome',
-            directorName: 'Chief Executive Officer',
-            timeline: 'Company History'
+            mission1: 'Contributing to the provision of technology-based goods and services in connection with "Public Service" activities.',
+            mission2: 'Providing opportunities for skilled human resources in their fields to develop engineering design capabilities in accordance with technological demands and market developments.',
+            mission3: 'Becoming a company that provides a decent standard of living and welfare for its human resources and their families.',
+            mission4: 'Becoming a professional company in its field by producing "reliable" products and services that deliver long-term benefits for all stakeholders.',
+            journeyBadge: 'Our Journey',
+            timeline: 'Company History',
+            timeline2023Title: 'Establishment of PT Andalan Reka Karya',
+            timeline2023Desc: 'PT ARK was established as a subsidiary of PT MARKTEL on November 9, 2023',
+            timeline2024Title1: 'ISO Certification',
+            timeline2024Desc1: 'The company has been ISO 9001:2015 certified, an international Quality Management System standard serving as proof of our commitment to quality, customer satisfaction, and continuous improvement.',
+            timeline2024Title2: 'Acquired 20 work packages across 8 clients',
+            timeline2024Desc2: '1 Land Transportation Management Agency (BPTD)<br>5 Regency/City Transportation Departments<br>1 Ministry of Transportation<br>PT KIW',
+            timeline2025Title: 'Acquired 11 clients and 30 work packages',
+            timeline2025Desc: '4 Land Transportation Management Agencies (BPTD)<br>6 Regency/City Transportation Departments<br>1 Provincial Transportation Department'
         },
-        monitoring: {
-            title: 'LIVE PROJECT MONITORING',
-            active: 'Active Projects',
-            completed: 'Completed Projects',
-            inProgress: 'In Progress',
-            pending: 'Pending'
+        productsPage: {
+            badge: 'Smart System Innovation',
+            title: 'OUR PRODUCTS & SERVICES',
+            subtitle: 'Innovative, reliable, and high-quality National Standard Transportation Engineering Solutions.'
         },
-        traffic: {
-            title: 'REAL-TIME TRAFFIC MAP',
-            subtitle: 'Monitor road conditions and congestion live',
-            congested: 'Congested',
-            moderate: 'Moderate',
-            smooth: 'Smooth'
+        footer: {
+            desc: 'Providing innovative, reliable, and high-quality traffic engineering and Intelligent Transportation System (ITS) solutions to support Indonesia\'s transportation infrastructure.',
+            contactTitle: 'Contact Us',
+            addressLabel: 'Address:',
+            addressLine1: 'Jl. Duren No.94b, Griyan, Baturan',
+            addressLine2: 'Colomadu District, Karanganyar Regency',
+            addressLine3: 'Central Java 57171, Indonesia',
+            navTitle: 'Navigation',
+            subsidiary: 'Official Subsidiary of <span class="font-semibold text-black dark:text-slate-300">PT Marktel</span>',
+            copyright: 'PT Andalan Reka Karya. All Rights Reserved.',
+            privacyBtn: 'Privacy Policy',
+            termsBtn: 'Terms of Service',
+            privacyTitle: 'Privacy Policy',
+            privacyP1: '<strong>PT Andalan Reka Karya</strong> is committed to protecting your personal data privacy when using our website.',
+            privacyH1: '1. Data Collection',
+            privacyP2: 'We collect information you voluntarily provide such as name, email, company, and messages through the Contact form or Customer Service features.',
+            privacyH2: '2. Data Usage',
+            privacyP3: 'Collected information is used exclusively to provide technical responses, ITS project consultation services, and business cooperation follow-ups.',
+            privacyH3: '3. Data Security',
+            privacyP4: 'Our systems feature 256-bit SSL encryption and server protection to prevent unauthorized third-party access.',
+            privacyH4: '4. Privacy Contact',
+            privacyP5: 'Questions regarding personal data protection can be sent to our official email at <a href="mailto:andalanrekakarya@gmail.com" class="text-brand-red font-semibold">andalanrekakarya@gmail.com</a>.',
+            termsTitle: 'Terms of Service',
+            termsP1: 'By accessing the <strong>PT Andalan Reka Karya</strong> website, you agree to the following Terms & Conditions:',
+            termsH1: '1. Intellectual Property Rights',
+            termsP2: 'All content, trademarks, ITS product images, and technical materials on this website are the lawful property of PT Andalan Reka Karya and protected by copyright laws.',
+            termsH2: '2. Product Information Usage',
+            termsP3: 'System specifications (APILL, ATCS, VMS, IoT) displayed on the website are for general information and initial project consultation purposes.',
+            termsH3: '3. Limitation of Liability',
+            termsP4: 'PT Andalan Reka Karya reserves the right to update solution materials and information at any time without prior notice to improve service quality.',
+            closeBtn: 'Close'
         },
-        ourTeam: {
-            title: 'OUR TEAM',
-            subtitle: 'Experienced professional team in ITS field'
-        },
-        whyChooseUs: {
-            title: 'OUR TEAM',
-            subtitle: 'Experienced professional team in ITS field'
+        contact: {
+            tagline: 'Contact Us',
+            title: 'CONTACT PT ANDALAN REKA KARYA',
+            subtitle: 'Discuss Your Traffic Engineering & Highway Solutions Needs',
+            infoTitle: 'Contact Information',
+            hqAddress: 'Headquarters Address',
+            openMap: 'Open Location in Google Maps &rarr;',
+            emailLabel: 'Email Address',
+            phoneLabel: 'Phone / Fax',
+            formTitle: 'Send a Message',
+            formSubtitle: 'Your message will be sent directly to our Admin Dashboard.',
+            nameLabel: 'Full Name *',
+            emailInputLabel: 'Email Address *',
+            companyLabel: 'Company / Organization Name (Optional)',
+            messageLabel: 'Your Message *',
+            sendBtn: 'Send Message'
         }
     }
 };
@@ -136,7 +282,9 @@ function updateLanguage() {
         const keys = key.split('.');
         let value = t;
         keys.forEach(k => value = value?.[k]);
-        if (value) el.textContent = value;
+        if (value !== undefined && value !== null) {
+            el.innerHTML = value;
+        }
     });
 
     // Update HTML lang attribute
@@ -287,15 +435,10 @@ function initFooterMap() {
     // Store footer map instance globally for theme toggling
     window.footerMapInstance = map;
 
-    // Add high-detail tile layer based on theme (Voyager for vivid detailed street view in light mode)
-    const isDark = document.documentElement.classList.contains('dark');
-    const tileLayerUrl = isDark
-        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-
-    L.tileLayer(tileLayerUrl, {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
+    // Load Google Maps layer directly
+    L.tileLayer('https://{s}.google.com/vt/lyrs=m,traffic&x={x}&y={y}&z={z}', {
+        attribution: '&copy; <a href="https://maps.google.com" target="_blank" rel="noopener">Google Maps</a>',
+        subdomains: ['mt0','mt1','mt2','mt3'],
         maxZoom: 20
     }).addTo(map);
 
@@ -346,14 +489,10 @@ function updateMapTheme() {
                 fMap.removeLayer(layer);
             }
         });
-        const isDark = document.documentElement.classList.contains('dark');
-        const tileLayerUrl = isDark
-            ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-            : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
 
-        L.tileLayer(tileLayerUrl, {
-            attribution: '&copy; OpenStreetMap & CARTO',
-            subdomains: 'abcd',
+        L.tileLayer('https://{s}.google.com/vt/lyrs=m,traffic&x={x}&y={y}&z={z}', {
+            attribution: '&copy; Google Maps',
+            subdomains: ['mt0','mt1','mt2','mt3'],
             maxZoom: 20
         }).addTo(fMap);
     }

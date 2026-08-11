@@ -5,14 +5,10 @@ namespace App\Http\Controllers;
 use App\Mail\InboxReplyMail;
 use App\Models\CompanySetting;
 use App\Models\ContactSubmission;
-use App\Models\CooperationCity;
-use App\Models\CooperationCompany;
-use App\Models\CooperationSystem;
 use App\Models\PartnerLogo;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\ProjectLocation;
-use App\Models\SystemCategory;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -396,22 +392,35 @@ class AdminController extends Controller
     public function partnerStore(Request $request)
     {
         $request->validate([
-            'name'      => ['nullable', 'string', 'max:100'],
-            'logo'      => ['required', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:5120'], // Max 5MB
-            'order'     => ['nullable', 'integer', 'min:0'],
-            'is_active' => ['nullable'],
-            'url'       => ['nullable', 'url', 'max:255'],
+            'name'           => ['nullable', 'string', 'max:100'],
+            'category'       => ['nullable', 'string', 'in:instansi_pemerintah,mitra_swasta'],
+            'logo'           => ['required', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:5120'], // Max 5MB
+            'secondary_logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:5120'],
+            'subtitle'       => ['nullable', 'string', 'max:255'],
+            'order'          => ['nullable', 'integer', 'min:0'],
+            'is_active'      => ['nullable'],
+            'url'            => ['nullable', 'url', 'max:255'],
         ]);
 
-        // Compress image using helper
+        // Compress main logo using helper
         $path = $this->compressAndSaveLogo($request->file('logo'));
 
+        // Compress secondary logo if uploaded
+        $secondaryPath = null;
+        if ($request->hasFile('secondary_logo')) {
+            $secondaryPath = $this->compressAndSaveLogo($request->file('secondary_logo'));
+        }
+
         PartnerLogo::create([
-            'name'      => $request->name,
-            'logo_path' => $path,
-            'order'     => $request->order ?? 0,
-            'is_active' => $request->has('is_active'),
-            'url'       => $request->url,
+            'name'                => $request->name,
+            'category'            => $request->category ?? 'mitra_swasta',
+            'logo_path'           => $path,
+            'secondary_logo_path' => $secondaryPath,
+            'subtitle'            => $request->subtitle,
+            'caption'             => $request->subtitle,
+            'order'               => $request->order ?? 0,
+            'is_active'           => $request->has('is_active'),
+            'url'                 => $request->url,
         ]);
 
         return back()->with('success', 'Logo partner berhasil ditambahkan.');
@@ -425,11 +434,14 @@ class AdminController extends Controller
         $logo = PartnerLogo::findOrFail($id);
 
         $request->validate([
-            'name'      => ['nullable', 'string', 'max:100'],
-            'logo'      => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:5120'], // Max 5MB
-            'order'     => ['nullable', 'integer', 'min:0'],
-            'is_active' => ['nullable'],
-            'url'       => ['nullable', 'url', 'max:255'],
+            'name'           => ['nullable', 'string', 'max:100'],
+            'category'       => ['nullable', 'string', 'in:instansi_pemerintah,mitra_swasta'],
+            'logo'           => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:5120'],
+            'secondary_logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:5120'],
+            'subtitle'       => ['nullable', 'string', 'max:255'],
+            'order'          => ['nullable', 'integer', 'min:0'],
+            'is_active'      => ['nullable'],
+            'url'            => ['nullable', 'url', 'max:255'],
         ]);
 
         if ($request->hasFile('logo')) {
@@ -439,10 +451,20 @@ class AdminController extends Controller
             $logo->logo_path = $this->compressAndSaveLogo($request->file('logo'));
         }
 
-        $logo->name = $request->name;
-        $logo->order = $request->order ?? 0;
-        $logo->is_active = $request->has('is_active');
-        $logo->url = $request->url;
+        if ($request->hasFile('secondary_logo')) {
+            if ($logo->secondary_logo_path && Storage::disk('public')->exists($logo->secondary_logo_path)) {
+                Storage::disk('public')->delete($logo->secondary_logo_path);
+            }
+            $logo->secondary_logo_path = $this->compressAndSaveLogo($request->file('secondary_logo'));
+        }
+
+        $logo->name       = $request->name;
+        $logo->category   = $request->category ?? 'mitra_swasta';
+        $logo->subtitle   = $request->subtitle;
+        $logo->caption    = $request->subtitle;
+        $logo->order      = $request->order ?? 0;
+        $logo->is_active  = $request->has('is_active');
+        $logo->url        = $request->url;
         $logo->save();
 
         return back()->with('success', 'Logo partner berhasil diperbarui.');
@@ -459,103 +481,13 @@ class AdminController extends Controller
             Storage::disk('public')->delete($logo->logo_path);
         }
 
+        if ($logo->secondary_logo_path && Storage::disk('public')->exists($logo->secondary_logo_path)) {
+            Storage::disk('public')->delete($logo->secondary_logo_path);
+        }
+
         $logo->delete();
 
         return back()->with('success', 'Logo partner berhasil dihapus.');
-    }
-
-    /**
-     * List all team members in admin dashboard.
-     */
-    public function teamMembers()
-    {
-        $members = \App\Models\TeamMember::orderBy('order')->orderBy('id')->get();
-        return view('dashboard.admin_team', compact('members'));
-    }
-
-    /**
-     * Store new team member.
-     */
-    public function teamMemberStore(Request $request)
-    {
-        $request->validate([
-            'name'        => ['required', 'string', 'max:100'],
-            'position'    => ['required', 'string', 'max:150'],
-            'photo'       => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:5120'], // Max 5MB
-            'description' => ['nullable', 'string', 'max:1000'],
-            'order'       => ['nullable', 'integer', 'min:0'],
-            'is_active'   => ['nullable'],
-        ]);
-
-        $path = null;
-        if ($request->hasFile('photo')) {
-            $path = $this->compressAndSavePhoto($request->file('photo'));
-        }
-
-        \App\Models\TeamMember::create([
-            'name'        => $request->name,
-            'position'    => $request->position,
-            'photo_path'  => $path,
-            'description' => $request->description,
-            'order'       => $request->order ?? 0,
-            'is_active'   => $request->has('is_active'),
-        ]);
-
-        return back()->with('success', 'Anggota tim berhasil ditambahkan.');
-    }
-
-    /**
-     * Delete team member.
-     */
-    public function teamMemberDestroy($id)
-    {
-        $member = \App\Models\TeamMember::findOrFail($id);
-
-        if ($member->photo_path && Storage::disk('public')->exists($member->photo_path)) {
-            Storage::disk('public')->delete($member->photo_path);
-        }
-
-        $member->delete();
-
-        return back()->with('success', 'Anggota tim berhasil dihapus.');
-    }
-
-    /**
-     * Update existing team member.
-     */
-    public function teamMemberUpdate(Request $request, $id)
-    {
-        $member = \App\Models\TeamMember::findOrFail($id);
-
-        $request->validate([
-            'name'        => ['required', 'string', 'max:100'],
-            'position'    => ['required', 'string', 'max:150'],
-            'photo'       => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:5120'],
-            'description' => ['nullable', 'string', 'max:1000'],
-            'order'       => ['nullable', 'integer', 'min:0'],
-            'is_active'   => ['nullable'],
-        ]);
-
-        $path = $member->photo_path;
-
-        if ($request->hasFile('photo')) {
-            // Delete old photo
-            if ($path && Storage::disk('public')->exists($path)) {
-                Storage::disk('public')->delete($path);
-            }
-            $path = $this->compressAndSavePhoto($request->file('photo'));
-        }
-
-        $member->update([
-            'name'        => $request->name,
-            'position'    => $request->position,
-            'photo_path'  => $path,
-            'description' => $request->description,
-            'order'       => $request->order ?? 0,
-            'is_active'   => $request->has('is_active'),
-        ]);
-
-        return back()->with('success', 'Data anggota tim berhasil diperbarui.');
     }
 
     /**
@@ -672,7 +604,6 @@ class AdminController extends Controller
                 }
             }
 
-            // Create image resource
             $imageSrc = null;
             if ($mime === 'image/jpeg' || $mime === 'image/jpg') {
                 $imageSrc = imagecreatefromjpeg($tempPath);
@@ -689,16 +620,12 @@ class AdminController extends Controller
             }
 
             $imageDst = imagecreatetruecolor($newWidth, $newHeight);
-
-            // Retain transparency
             imagealphablending($imageDst, false);
             imagesavealpha($imageDst, true);
             $transparent = imagecolorallocatealpha($imageDst, 255, 255, 255, 127);
             imagefilledrectangle($imageDst, 0, 0, $newWidth, $newHeight, $transparent);
-
             imagecopyresampled($imageDst, $imageSrc, 0, 0, 0, 0, $newWidth, $newHeight, $origWidth, $origHeight);
 
-            // Force output as PNG for transparency support
             $filename = 'partners/' . Str::random(40) . '.png';
             $savePath = Storage::disk('public')->path($filename);
 
@@ -706,8 +633,7 @@ class AdminController extends Controller
                 mkdir(dirname($savePath), 0755, true);
             }
 
-            imagepng($imageDst, $savePath, 7); // Compression quality 7
-
+            imagepng($imageDst, $savePath, 7);
             imagedestroy($imageSrc);
             imagedestroy($imageDst);
 
@@ -715,430 +641,6 @@ class AdminController extends Controller
         } catch (\Exception $e) {
             return $file->store('partners', 'public');
         }
-    }
-
-    /**
-     * Compress and save team photo to avoid cropping issues and reduce size
-     */
-    private function compressAndSavePhoto($file, $maxWidth = 300, $maxHeight = 300)
-    {
-        $tempPath = $file->getRealPath();
-        $mime = $file->getMimeType();
-        
-        // Skip SVG
-        if (str_contains($mime, 'svg') || str_contains($mime, 'xml')) {
-            return $file->store('team', 'public');
-        }
-
-        try {
-            list($origWidth, $origHeight) = getimagesize($tempPath);
-            $ratio = $origWidth / $origHeight;
-            
-            $newWidth = $origWidth;
-            $newHeight = $origHeight;
-            
-            if ($origWidth > $maxWidth || $origHeight > $maxHeight) {
-                if ($origWidth / $maxWidth > $origHeight / $maxHeight) {
-                    $newWidth = $maxWidth;
-                    $newHeight = round($newWidth / $ratio);
-                } else {
-                    $newHeight = $maxHeight;
-                    $newWidth = round($newHeight * $ratio);
-                }
-            }
-
-            // Create image resource
-            $imageSrc = null;
-            if ($mime === 'image/jpeg' || $mime === 'image/jpg') {
-                $imageSrc = imagecreatefromjpeg($tempPath);
-            } elseif ($mime === 'image/png') {
-                $imageSrc = imagecreatefrompng($tempPath);
-            } elseif ($mime === 'image/webp') {
-                $imageSrc = imagecreatefromwebp($tempPath);
-            } elseif ($mime === 'image/gif') {
-                $imageSrc = imagecreatefromgif($tempPath);
-            }
-
-            if (!$imageSrc) {
-                return $file->store('team', 'public');
-            }
-
-            $imageDst = imagecreatetruecolor($newWidth, $newHeight);
-
-            // Retain transparency
-            imagealphablending($imageDst, false);
-            imagesavealpha($imageDst, true);
-            $transparent = imagecolorallocatealpha($imageDst, 255, 255, 255, 127);
-            imagefilledrectangle($imageDst, 0, 0, $newWidth, $newHeight, $transparent);
-
-            imagecopyresampled($imageDst, $imageSrc, 0, 0, 0, 0, $newWidth, $newHeight, $origWidth, $origHeight);
-
-            // Force output as PNG for transparency support
-            $filename = 'team/' . Str::random(40) . '.png';
-            $savePath = Storage::disk('public')->path($filename);
-
-            if (!file_exists(dirname($savePath))) {
-                mkdir(dirname($savePath), 0755, true);
-            }
-
-            imagepng($imageDst, $savePath, 7); // Compression quality 7
-
-            imagedestroy($imageSrc);
-            imagedestroy($imageDst);
-
-            return $filename;
-        } catch (\Exception $e) {
-            return $file->store('team', 'public');
-        }
-    }
-
-    /**
-     * List cooperation cities.
-     */
-    public function cooperationCities()
-    {
-        $cities = CooperationCity::latest()->paginate(15);
-        // Load all companies to select from in the cities form/modal
-        $companies = CooperationCompany::orderBy('name')->get();
-        return view('dashboard.admin_cooperation_cities', compact('cities', 'companies'));
-    }
-
-    /**
-     * Store new cooperation city.
-     */
-    public function cooperationCityStore(Request $request)
-    {
-        if ($request->has('partner_institutions')) {
-            $filtered = array_values(array_filter($request->input('partner_institutions', []), function($val) {
-                return $val !== null && $val !== '';
-            }));
-            $request->merge(['partner_institutions' => $filtered]);
-        }
-
-        $request->validate([
-            'city'                 => ['required', 'string', 'max:100'],
-            'province'             => ['required', 'string', 'max:100'],
-            'partner_institutions' => ['nullable', 'array'],
-            'partner_institutions.*'=>['exists:cooperation_companies,id'],
-            'installed_year'       => ['required', 'integer', 'min:2000', 'max:2100'],
-        ]);
-
-        // Geocode city coordinates via Nominatim
-        $lat = null;
-        $lng = null;
-        try {
-            $queryStr = urlencode("{$request->city}, {$request->province}, Indonesia");
-            $url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q={$queryStr}";
-            $ctx = stream_context_create(['http' => [
-                'header'  => "User-Agent: ARKWeb/1.0 (andalanrekakarya@gmail.com)\r\nAccept-Language: id,en\r\n",
-                'timeout' => 5,
-            ]]);
-            $resp = @file_get_contents($url, false, $ctx);
-            if ($resp) {
-                $data = json_decode($resp, true);
-                if (!empty($data[0])) {
-                    $lat = (float) $data[0]['lat'];
-                    $lng = (float) $data[0]['lon'];
-                }
-            }
-        } catch (\Throwable $e) {}
-
-        if (!$lat || !$lng) {
-            $registry = [
-                'Semarang' => ['lat' => -6.9667, 'lng' => 110.4167],
-                'Surakarta' => ['lat' => -7.5666, 'lng' => 110.8166],
-                'Solo' => ['lat' => -7.5666, 'lng' => 110.8166],
-                'Bandung' => ['lat' => -6.9175, 'lng' => 107.6191],
-                'Surabaya' => ['lat' => -7.2575, 'lng' => 112.7521],
-                'Denpasar' => ['lat' => -8.6705, 'lng' => 115.2126],
-                'Jakarta' => ['lat' => -6.2088, 'lng' => 106.8456],
-                'Yogyakarta' => ['lat' => -7.7956, 'lng' => 110.3695],
-                'Medan' => ['lat' => 3.5952, 'lng' => 98.6722],
-                'Makassar' => ['lat' => -5.1477, 'lng' => 119.4327],
-                'Balikpapan' => ['lat' => -1.2379, 'lng' => 116.8529],
-            ];
-            if (isset($registry[$request->city])) {
-                $lat = $registry[$request->city]['lat'];
-                $lng = $registry[$request->city]['lng'];
-            }
-        }
-
-        CooperationCity::create([
-            'city'                 => $request->city,
-            'province'             => $request->province,
-            'partner_institution'  => $request->partner_institutions ?? [],
-            'installed_year'       => $request->installed_year,
-            'status'               => 'Aktif',
-            'lat'                  => $lat,
-            'lng'                  => $lng,
-        ]);
-
-        $geoMsg = ($lat && $lng) ? " (Koordinat terdeteksi: {$lat}, {$lng})" : " (Koordinat belum terdeteksi)";
-
-        return back()->with('success', 'Kota kerjasama berhasil ditambahkan.' . $geoMsg);
-    }
-
-    /**
-     * Update cooperation city.
-     */
-    public function cooperationCityUpdate(Request $request, $id)
-    {
-        $city = CooperationCity::findOrFail($id);
-
-        if ($request->has('partner_institutions')) {
-            $filtered = array_values(array_filter($request->input('partner_institutions', []), function($val) {
-                return $val !== null && $val !== '';
-            }));
-            $request->merge(['partner_institutions' => $filtered]);
-        }
-
-        $request->validate([
-            'city'                 => ['required', 'string', 'max:100'],
-            'province'             => ['required', 'string', 'max:100'],
-            'partner_institutions' => ['nullable', 'array'],
-            'partner_institutions.*'=>['exists:cooperation_companies,id'],
-            'installed_year'       => ['required', 'integer', 'min:2000', 'max:2100'],
-        ]);
-
-        // Geocode city coordinates via Nominatim
-        $lat = null;
-        $lng = null;
-        try {
-            $queryStr = urlencode("{$request->city}, {$request->province}, Indonesia");
-            $url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q={$queryStr}";
-            $ctx = stream_context_create(['http' => [
-                'header'  => "User-Agent: ARKWeb/1.0 (andalanrekakarya@gmail.com)\r\nAccept-Language: id,en\r\n",
-                'timeout' => 5,
-            ]]);
-            $resp = @file_get_contents($url, false, $ctx);
-            if ($resp) {
-                $data = json_decode($resp, true);
-                if (!empty($data[0])) {
-                    $lat = (float) $data[0]['lat'];
-                    $lng = (float) $data[0]['lon'];
-                }
-            }
-        } catch (\Throwable $e) {}
-
-        if (!$lat || !$lng) {
-            $registry = [
-                'Semarang' => ['lat' => -6.9667, 'lng' => 110.4167],
-                'Surakarta' => ['lat' => -7.5666, 'lng' => 110.8166],
-                'Solo' => ['lat' => -7.5666, 'lng' => 110.8166],
-                'Bandung' => ['lat' => -6.9175, 'lng' => 107.6191],
-                'Surabaya' => ['lat' => -7.2575, 'lng' => 112.7521],
-                'Denpasar' => ['lat' => -8.6705, 'lng' => 115.2126],
-                'Jakarta' => ['lat' => -6.2088, 'lng' => 106.8456],
-                'Yogyakarta' => ['lat' => -7.7956, 'lng' => 110.3695],
-            ];
-            if (isset($registry[$request->city])) {
-                $lat = $registry[$request->city]['lat'];
-                $lng = $registry[$request->city]['lng'];
-            } else {
-                $lat = $city->lat;
-                $lng = $city->lng;
-            }
-        }
-
-        $city->update([
-            'city'                 => $request->city,
-            'province'             => $request->province,
-            'partner_institution'  => $request->partner_institutions ?? [],
-            'installed_year'       => $request->installed_year,
-            'lat'                  => $lat,
-            'lng'                  => $lng,
-        ]);
-
-        return back()->with('success', 'Kota kerjasama berhasil diperbarui.');
-    }
-
-    /**
-     * Delete cooperation city.
-     */
-    public function cooperationCityDestroy($id)
-    {
-        CooperationCity::findOrFail($id)->delete();
-        return back()->with('success', 'Kota kerjasama berhasil dihapus.');
-    }
-
-    /**
-     * List cooperation companies.
-     */
-    public function cooperationCompanies()
-    {
-        $companies = CooperationCompany::latest()->paginate(15);
-        return view('dashboard.admin_cooperation_companies', compact('companies'));
-    }
-
-    /**
-     * Store new cooperation company.
-     */
-    public function cooperationCompanyStore(Request $request)
-    {
-        $request->validate([
-            'name'              => ['required', 'string', 'max:150'],
-            'category'          => ['required', 'string', 'max:100'],
-            'projects'          => ['required', 'string'],
-            'cooperation_since' => ['nullable', 'integer', 'min:1900', 'max:2100'],
-            'cooperation_until' => ['nullable', 'integer', 'min:1900', 'max:2100', 'gte:cooperation_since'],
-        ]);
-
-        CooperationCompany::create([
-            'name'              => $request->name,
-            'category'          => $request->category,
-            'projects'          => $request->projects,
-            'status'            => 'Mitra Kerja',
-            'cooperation_since' => $request->cooperation_since,
-            'cooperation_until' => $request->cooperation_until,
-        ]);
-
-        return back()->with('success', 'Mitra kerjasama berhasil ditambahkan.');
-    }
-
-    /**
-     * Update cooperation company.
-     */
-    public function cooperationCompanyUpdate(Request $request, $id)
-    {
-        $company = CooperationCompany::findOrFail($id);
-        $request->validate([
-            'name'              => ['required', 'string', 'max:150'],
-            'category'          => ['required', 'string', 'max:100'],
-            'projects'          => ['required', 'string'],
-            'cooperation_since' => ['nullable', 'integer', 'min:1900', 'max:2100'],
-            'cooperation_until' => ['nullable', 'integer', 'min:1900', 'max:2100', 'gte:cooperation_since'],
-        ]);
-
-        $company->update([
-            'name'              => $request->name,
-            'category'          => $request->category,
-            'projects'          => $request->projects,
-            'cooperation_since' => $request->cooperation_since,
-            'cooperation_until' => $request->cooperation_until,
-        ]);
-
-        return back()->with('success', 'Mitra kerjasama berhasil diperbarui.');
-    }
-
-    /**
-     * Delete cooperation company.
-     */
-    public function cooperationCompanyDestroy($id)
-    {
-        CooperationCompany::findOrFail($id)->delete();
-        return back()->with('success', 'Mitra kerjasama berhasil dihapus.');
-    }
-
-    /**
-     * List cooperation systems & categories.
-     */
-    public function cooperationSystems()
-    {
-        $systems = CooperationSystem::latest()->paginate(15);
-        $systemCategories = SystemCategory::orderBy('sort_order')->orderBy('name')->get();
-        return view('dashboard.admin_cooperation_systems', compact('systems', 'systemCategories'));
-    }
-
-    /**
-     * Store new cooperation system.
-     */
-    public function cooperationSystemStore(Request $request)
-    {
-        $request->validate([
-            'name'           => ['required', 'string', 'max:150'],
-            'category'       => ['required', 'string', 'max:100'],
-            'location'       => ['required', 'string', 'max:200'],
-            'installed_date' => ['required', 'string', 'max:50'],
-        ]);
-
-        CooperationSystem::create([
-            'name'           => $request->name,
-            'category'       => $request->category,
-            'location'       => $request->location,
-            'installed_date' => $request->installed_date,
-        ]);
-
-        return back()->with('success', 'Perangkat terpasang berhasil ditambahkan.');
-    }
-
-    /**
-     * Update cooperation system.
-     */
-    public function cooperationSystemUpdate(Request $request, $id)
-    {
-        $system = CooperationSystem::findOrFail($id);
-        $request->validate([
-            'name'           => ['required', 'string', 'max:150'],
-            'category'       => ['required', 'string', 'max:100'],
-            'location'       => ['required', 'string', 'max:200'],
-            'installed_date' => ['required', 'string', 'max:50'],
-        ]);
-
-        $system->update([
-            'name'           => $request->name,
-            'category'       => $request->category,
-            'location'       => $request->location,
-            'installed_date' => $request->installed_date,
-        ]);
-
-        return back()->with('success', 'Perangkat terpasang berhasil diperbarui.');
-    }
-
-    /**
-     * Delete cooperation system.
-     */
-    public function cooperationSystemDestroy($id)
-    {
-        CooperationSystem::findOrFail($id)->delete();
-        return back()->with('success', 'Perangkat terpasang berhasil dihapus.');
-    }
-
-    /**
-     * System Category CRUD: Store
-     */
-    public function systemCategoryStore(Request $request)
-    {
-        $request->validate([
-            'name'  => ['required', 'string', 'max:100', 'unique:system_categories,name'],
-            'color' => ['nullable', 'string', 'max:7'],
-        ]);
-
-        SystemCategory::create([
-            'name'  => $request->name,
-            'color' => $request->color ?? '#ef4444',
-        ]);
-
-        return back()->with('success', 'Kategori sistem berhasil ditambahkan.');
-    }
-
-    /**
-     * System Category CRUD: Update
-     */
-    public function systemCategoryUpdate(Request $request, $id)
-    {
-        $cat = SystemCategory::findOrFail($id);
-        $request->validate([
-            'name'  => ['required', 'string', 'max:100', 'unique:system_categories,name,' . $id],
-            'color' => ['nullable', 'string', 'max:7'],
-        ]);
-
-        $cat->update([
-            'name'  => $request->name,
-            'color' => $request->color ?? '#ef4444',
-        ]);
-
-        return back()->with('success', 'Kategori sistem berhasil diperbarui.');
-    }
-
-    /**
-     * System Category CRUD: Destroy
-     */
-    public function systemCategoryDestroy($id)
-    {
-        $cat = SystemCategory::findOrFail($id);
-        $cat->delete();
-
-        return back()->with('success', 'Kategori sistem berhasil dihapus.');
     }
 
     /**

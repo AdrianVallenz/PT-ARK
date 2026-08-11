@@ -48,8 +48,10 @@ class PublicController extends Controller
         } else {
             $products = Product::latest()->take(3)->get();
         }
-        $partnerLogos = PartnerLogo::active()->get();
-        $teamMembers = \App\Models\TeamMember::where('is_active', true)->orderBy('order')->orderBy('id')->get();
+        $partnerLogos    = PartnerLogo::active()->get();
+        $governmentLogos = PartnerLogo::active()->government()->get();
+        $privateLogos    = PartnerLogo::active()->private()->get();
+        $teamMembers     = \App\Models\TeamMember::where('is_active', true)->orderBy('order')->orderBy('id')->get();
 
         $heroVideo   = CompanySetting::getVal('hero_video_url', '/videos/headerberanda.mp4');
         $tagline     = CompanySetting::getVal('tagline', 'SMART MOBILITY SOLUTIONS');
@@ -124,7 +126,7 @@ class PublicController extends Controller
         }
 
         return view('home', compact(
-            'products', 'partnerLogos', 'teamMembers', 
+            'products', 'partnerLogos', 'governmentLogos', 'privateLogos', 'teamMembers', 
             'heroVideo', 'tagline', 'description', 
             'cityCount', 'companyCount', 'systemCount', 'cityMapData'
         ));

@@ -72,34 +72,6 @@ Route::middleware('auth')->group(function () {
         Route::put('/partners/{id}', [AdminController::class, 'partnerUpdate'])->name('admin.partner.update');
         Route::delete('/partners/{id}', [AdminController::class, 'partnerDestroy'])->name('admin.partner.destroy');
 
-        // Team Members CRUD
-        Route::get('/team', [AdminController::class, 'teamMembers'])->name('admin.team');
-        Route::post('/team', [AdminController::class, 'teamMemberStore'])->name('admin.team.store');
-        Route::put('/team/{id}', [AdminController::class, 'teamMemberUpdate'])->name('admin.team.update');
-        Route::delete('/team/{id}', [AdminController::class, 'teamMemberDestroy'])->name('admin.team.destroy');
-
-        // Cooperation Cities CRUD
-        Route::get('/cooperation-cities', [AdminController::class, 'cooperationCities'])->name('admin.cooperation-cities');
-        Route::post('/cooperation-cities', [AdminController::class, 'cooperationCityStore'])->name('admin.cooperation-cities.store');
-        Route::put('/cooperation-cities/{id}', [AdminController::class, 'cooperationCityUpdate'])->name('admin.cooperation-cities.update');
-        Route::delete('/cooperation-cities/{id}', [AdminController::class, 'cooperationCityDestroy'])->name('admin.cooperation-cities.destroy');
-
-        // Cooperation Companies CRUD
-        Route::get('/cooperation-companies', [AdminController::class, 'cooperationCompanies'])->name('admin.cooperation-companies');
-        Route::post('/cooperation-companies', [AdminController::class, 'cooperationCompanyStore'])->name('admin.cooperation-companies.store');
-        Route::put('/cooperation-companies/{id}', [AdminController::class, 'cooperationCompanyUpdate'])->name('admin.cooperation-companies.update');
-        Route::delete('/cooperation-companies/{id}', [AdminController::class, 'cooperationCompanyDestroy'])->name('admin.cooperation-companies.destroy');
-
-        // Cooperation Systems CRUD
-        Route::get('/cooperation-systems', [AdminController::class, 'cooperationSystems'])->name('admin.cooperation-systems');
-        Route::post('/cooperation-systems', [AdminController::class, 'cooperationSystemStore'])->name('admin.cooperation-systems.store');
-        Route::put('/cooperation-systems/{id}', [AdminController::class, 'cooperationSystemUpdate'])->name('admin.cooperation-systems.update');
-        Route::delete('/cooperation-systems/{id}', [AdminController::class, 'cooperationSystemDestroy'])->name('admin.cooperation-systems.destroy');
-
-        // System Categories CRUD
-        Route::post('/system-categories', [AdminController::class, 'systemCategoryStore'])->name('admin.system-category.store');
-        Route::put('/system-categories/{id}', [AdminController::class, 'systemCategoryUpdate'])->name('admin.system-category.update');
-        Route::delete('/system-categories/{id}', [AdminController::class, 'systemCategoryDestroy'])->name('admin.system-category.destroy');
 
         // Product Categories CRUD
         Route::post('/categories', [AdminController::class, 'categoryStore'])->name('admin.category.store');
@@ -107,11 +79,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/categories/update-order', [AdminController::class, 'categoryUpdateOrder'])->name('admin.category.update-order');
         Route::delete('/categories/{id}', [AdminController::class, 'categoryDestroy'])->name('admin.category.destroy');
 
-        // Chat Management
-        Route::get('/chats', [ChatController::class, 'index'])->name('admin.chats.index');
-        Route::get('/chats/{chat}', [ChatController::class, 'show'])->name('admin.chats.show');
-        Route::post('/chats/{chat}/message', [ChatController::class, 'adminMessage'])->name('admin.chats.message');
-        Route::delete('/chats/{chat}', [ChatController::class, 'destroy'])->name('admin.chats.destroy');
 
 
     });

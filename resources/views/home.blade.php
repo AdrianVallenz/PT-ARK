@@ -11,11 +11,11 @@
         </video>
 
         <!-- Dark Background Video Cover -->
-        <div class="absolute inset-0 bg-brand-black/45 dark:bg-brand-black/60 bg-slate-50/10 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-brand-black/45 dark:bg-brand-black/70 pointer-events-none"></div>
 
         <!-- Overlay Gradient to blend with content -->
         <div
-            class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-brand-black dark:from-brand-black from-slate-50 to-transparent">
+            class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white dark:from-brand-black to-transparent">
         </div>
 
         <!-- Hero Content -->
@@ -31,7 +31,7 @@
                     {{ $description }}
                 </p>
 
-                <div class="mt-10 flex flex-wrap gap-4">
+                <div class="mt-10 flex flex-wrap items-center gap-4">
                     <a href="{{ route('products.index') }}"
                         class="px-8 py-4 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white font-bold tracking-wide uppercase transition duration-300 shadow-lg glow-red-hover flex items-center gap-2 group">
                         <span data-i18n="hero.explore">Jelajahi Solusi</span>
@@ -46,401 +46,83 @@
                         data-i18n="hero.contact">
                         Hubungi Kami
                     </a>
-                    <a href="https://katalog.inaproc.id/andalan-reka-karya" target="_blank" rel="noopener noreferrer"
-                        class="px-8 py-4 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold tracking-wide uppercase transition duration-300 shadow-lg flex items-center gap-2 group">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
-                        </svg>
-                        <span data-i18n="hero.ecatalog">E-Katalog LKPP</span>
-                    </a>
+                </div>
+
+                <!-- ISO Logos below Jelajahi Solusi & Hubungi Kami buttons -->
+                <div class="mt-6 inline-flex items-center gap-3 border border-slate-700/60 hover:border-brand-red hover:bg-slate-800/35 bg-slate-800/20 backdrop-blur-md px-4 py-2.5 rounded-lg transition shadow-lg">
+                    <img src="{{ asset('images/iso-9001.png') }}" 
+                         alt="ISO 9001" 
+                         onerror="this.onerror=null; this.src='{{ asset('images/iso1.png') }}';" 
+                         class="h-9 sm:h-10 w-auto object-contain drop-shadow hover:scale-105 transition-transform" 
+                         title="Sertifikasi ISO 9001">
+                    <div class="w-px h-7 bg-slate-700/60"></div>
+                    <img src="{{ asset('images/iso-37001.png') }}" 
+                         alt="ISO 37001" 
+                         onerror="this.onerror=null; this.src='{{ asset('images/iso2.png') }}';" 
+                         class="h-9 sm:h-10 w-auto object-contain drop-shadow hover:scale-105 transition-transform" 
+                         title="Sertifikasi ISO 37001">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Statistics Section (Dynamic Counts from DB) -->
-    <section class="py-16 relative bg-slate-100/50 dark:bg-brand-black/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Cities Card -->
-                <a href="{{ route('stats.cities') }}"
-                    class="group glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/50 p-8 text-center hover:scale-105 hover:border-brand-red/60 transition-all duration-300 cursor-pointer block card-gradient-border reveal reveal-delay-1">
-                    <div
-                        class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-red/10 border border-brand-red/30 text-brand-red mb-4 group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
-                            </path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                    </div>
-                    <div class="text-5xl font-black text-brand-red mb-2 stat-number stat-number-glow"
-                        data-counter="{{ $cityCount }}" data-suffix="">{{ $cityCount }}</div>
-                    <div class="text-sm font-semibold text-slate-800 dark:text-slate-300 uppercase tracking-wider"
-                        data-i18n="stats.cities">Kota Kerjasama</div>
-                    <div
-                        class="mt-3 text-[10px] text-brand-red font-semibold opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
-                        Lihat Semua <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </div>
-                </a>
+    
+   
 
-                <!-- Companies Card -->
-                <a href="{{ route('stats.companies') }}"
-                    class="group glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/50 p-8 text-center hover:scale-105 hover:border-brand-red/60 transition-all duration-300 cursor-pointer block card-gradient-border reveal reveal-delay-2">
-                    <div
-                        class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-red/10 border border-brand-red/30 text-brand-red mb-4 group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
-                            </path>
-                        </svg>
-                    </div>
-                    <div class="text-5xl font-black text-brand-red mb-2 stat-number stat-number-glow"
-                        data-counter="{{ $companyCount }}" data-suffix="">{{ $companyCount }}</div>
-                    <div class="text-sm font-semibold text-slate-800 dark:text-slate-300 uppercase tracking-wider"
-                        data-i18n="stats.companies">Mitra Kerjasama</div>
-                    <div
-                        class="mt-3 text-[10px] text-brand-red font-semibold opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
-                        Lihat Semua <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </div>
-                </a>
+    <!-- ============================================
+         SECTION: LAYANAN & PRODUK UNGGULAN (3D Interactive Showcase)
+         ============================================= -->
+    <section class="py-24 relative bg-slate-50 dark:bg-[#0a0a0b] overflow-hidden transition-colors duration-300">
+        
+        <!-- 3D Interactive Background Particle Canvas -->
+        <canvas id="ark-products-3d-bg" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-20 dark:opacity-50"></canvas>
 
-                <!-- Systems Card -->
-                <a href="{{ route('stats.systems') }}"
-                    class="group glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/50 p-8 text-center hover:scale-105 hover:border-brand-red/60 transition-all duration-300 cursor-pointer block card-gradient-border reveal reveal-delay-3">
-                    <div
-                        class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-red/10 border border-brand-red/30 text-brand-red mb-4 group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
-                            </path>
-                        </svg>
-                    </div>
-                    <div class="text-5xl font-black text-brand-red mb-2 stat-number stat-number-glow"
-                        data-counter="{{ $systemCount }}" data-suffix="">{{ $systemCount }}</div>
-                    <div class="text-sm font-semibold text-slate-800 dark:text-slate-300 uppercase tracking-wider"
-                        data-i18n="stats.systems">Perangkat ATCS/ITS Terpasang</div>
-                    <div
-                        class="mt-3 text-[10px] text-brand-red font-semibold opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
-                        Lihat Semua <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Project Map Section (Per-City Location Pins Aggregated from Installed ITS Systems) -->
-    <section class="py-24 relative bg-slate-100/50 dark:bg-brand-black/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
-                <span class="text-brand-red font-bold text-sm tracking-wider uppercase">Jangkauan Nasional</span>
-                <h2
-                    class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3 text-slate-800 dark:text-slate-100 uppercase section-title-line">
-                    PERANGKAT TERPASANG</h2>
-                <p class="text-sm text-brand-light-grey mt-4 leading-relaxed">
-                    Sebaran lokasi titik perangkat ATCS / ITS terpasang oleh PT Andalan Reka Karya
-                </p>
-            </div>
-
-            <div
-                class="glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/50 overflow-hidden reveal reveal-delay-1 shadow-2xl">
-                <!-- Map Container -->
-                <div id="project-map" style="height: 480px;" class="w-full bg-slate-900 relative z-0"></div>
-
-                <!-- Legend -->
-                <div class="p-6 border-t border-slate-200 dark:border-slate-800/50 bg-white/50 dark:bg-slate-900/50">
-                    <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div class="flex flex-wrap items-center gap-6 text-xs text-slate-700 dark:text-slate-300">
-                            <div class="flex items-center gap-2">
-                                <span
-                                    class="w-4 h-4 rounded-full bg-brand-red flex items-center justify-center text-white text-[9px] font-bold shadow">📍</span>
-                                <span class="font-semibold">Titik Lokasi Per Kota</span>
-                            </div>
-                            <div class="flex items-center gap-2 text-slate-500 text-[11px]">
-                                <span>(Klik titik kota untuk melihat total sistem & detail rincian)</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4 text-xs font-mono">
-                            <span class="text-slate-600 dark:text-slate-400">Total Kota: <strong
-                                    class="text-brand-red">{{ count($cityMapData) }}</strong></span>
-                            <span class="text-slate-600 dark:text-slate-400">Total Sistem Terpasang: <strong
-                                    class="text-brand-red">{{ $systemCount }}</strong></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Map Script (Leaflet — Per City Location Pin Markers) -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            var mapEl = document.getElementById('project-map');
-            if (!mapEl) return;
-
-            var map = L.map('project-map', {
-                center: [-2.5489, 118.0149],
-                zoom: 5,
-                zoomControl: true,
-                scrollWheelZoom: true
-            });
-
-            // Use the same voyager tile style regardless of dark/light mode for consistent look
-            var stableTiles = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-
-            var tileLayer = L.tileLayer(stableTiles, {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-                subdomains: 'abcd',
-                maxZoom: 19
-            }).addTo(map);
-
-            var cities = @json($cityMapData);
-            if (!Array.isArray(cities) || cities.length === 0) return;
-
-            var bounds = [];
-
-            function createPinIcon(count) {
-                var displayCount = count > 99 ? '99+' : count;
-                var pinSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 36" width="30" height="42">' +
-                    '<defs>' +
-                    '<linearGradient id="pinGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
-                    '<stop offset="0%" stop-color="#ef4444" />' +
-                    '<stop offset="100%" stop-color="#b91c1c" />' +
-                    '</linearGradient>' +
-                    '<filter id="pinShadow" x="-20%" y="-20%" width="140%" height="140%">' +
-                    '<feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.4"/>' +
-                    '</filter>' +
-                    '</defs>' +
-                    '<path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 24 12 24s12-15 12-24c0-6.63-5.37-12-12-12z" fill="url(#pinGrad)" filter="url(#pinShadow)"/>' +
-                    '<circle cx="12" cy="12" r="7.5" fill="#ffffff"/>' +
-                    '<text x="12" y="15" font-size="9" font-weight="bold" fill="#b91c1c" text-anchor="middle" font-family="sans-serif">' + displayCount + '</text>' +
-                    '</svg>';
-
-                return L.divIcon({
-                    className: 'custom-location-pin',
-                    html: '<div style="cursor:pointer;" class="hover:scale-110 transition-transform duration-200">' + pinSvg + '</div>',
-                    iconSize: [30, 42],
-                    iconAnchor: [15, 42],
-                    popupAnchor: [0, -40]
-                });
-            }
-
-            cities.forEach(function (c) {
-                if (!c.lat || !c.lng) return;
-                var lat = parseFloat(c.lat);
-                var lng = parseFloat(c.lng);
-                if (isNaN(lat) || isNaN(lng)) return;
-
-                var marker = L.marker([lat, lng], { icon: createPinIcon(c.system_count) }).addTo(map);
-
-                var sampleListHtml = '';
-                if (Array.isArray(c.systems) && c.systems.length > 0) {
-                    sampleListHtml = '<ul style="margin:4px 0 0 0;padding-left:14px;max-height:80px;overflow-y:auto;font-size:11px;color:#475569;">';
-                    c.systems.slice(0, 3).forEach(function (s) {
-                        sampleListHtml += '<li style="margin-bottom:2px;">' + s + '</li>';
-                    });
-                    if (c.systems.length > 3) {
-                        sampleListHtml += '<li style="color:#94a3b8;font-style:italic;">+ ' + (c.systems.length - 3) + ' perangkat lainnya</li>';
-                    }
-                    sampleListHtml += '</ul>';
-                }
-
-                var popupHtml = '<div style="font-family:sans-serif;padding:2px;min-width:200px;">' +
-                    '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-bottom:8px;">' +
-                    '<div>' +
-                    '<strong style="font-size:13px;font-weight:800;color:#c8102e;display:block;">Kota ' + (c.city || '') + '</strong>' +
-                    '<span style="font-size:10px;color:#64748b;">' + (c.province || '') + '</span>' +
-                    '</div>' +
-                    '<span style="background:#fee2e2;color:#c8102e;border:1px solid #fca5a5;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:bold;">' +
-                    c.system_count + ' Perangkat' +
-                    '</span>' +
-                    '</div>' +
-                    '<div style="font-size:11px;color:#334155;margin-bottom:8px;">' +
-                    '<strong>Perangkat ATCS/ITS Terpasang:</strong>' +
-                    sampleListHtml +
-                    '</div>' +
-                    '<a href="/sistem-terpasang?search=' + encodeURIComponent(c.city) + '" style="display:block;text-align:center;background:#c8102e;color:#ffffff;text-decoration:none;padding:6px 12px;border-radius:6px;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:0.5px;">' +
-                    'Lihat Rincian Perangkat (' + c.system_count + ' Unit) →' +
-                    '</a>' +
-                    '</div>';
-
-                marker.bindPopup(popupHtml, { maxWidth: 300 });
-                bounds.push([lat, lng]);
-            });
-
-            if (bounds.length > 0) {
-                map.fitBounds(bounds, { padding: [50, 50], maxZoom: 7 });
-            }
-        });
-    </script>
-
-
-
-    <!-- Section 2: Smart Mobility Showcase (Replicating User Design Example) -->
-    <section class="py-24 relative bg-grid-pattern-light dark:bg-grid-pattern">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-                <!-- Left: Interactive Traffic Light Visualization (matches the user image) -->
-                <div class="col-span-1 lg:col-span-6 flex justify-center reveal-left">
-                    <div
-                        class="relative w-80 h-[520px] rounded-3xl glass-card-light dark:glass-card border border-slate-200 dark:border-slate-800/80 p-8 shadow-2xl flex flex-col justify-between items-center bg-slate-100/80 dark:bg-black/40">
-
-                        <!-- Traffic Light Structure -->
-                        <div
-                            class="w-28 bg-brand-black border border-slate-700/50 rounded-full py-8 flex flex-col gap-6 items-center shadow-inner relative z-10">
-                            <!-- Red Light (active pulsing) -->
-                            <div
-                                class="w-16 h-16 rounded-full bg-red-600 shadow-[0_0_20px_#dc2626] traffic-red border-4 border-slate-800 flex items-center justify-center">
-                                <span class="text-[10px] text-white/50 font-bold font-mono">RED</span>
-                            </div>
-
-                            <!-- Yellow Light -->
-                            <div
-                                class="w-16 h-16 rounded-full bg-yellow-600/20 border-4 border-slate-850 flex items-center justify-center">
-                                <span class="text-[10px] text-yellow-600/30 font-bold font-mono">YEL</span>
-                            </div>
-
-                            <!-- Green Light -->
-                            <div
-                                class="w-16 h-16 rounded-full bg-green-600/20 border-4 border-slate-850 flex items-center justify-center">
-                                <span class="text-[10px] text-green-600/30 font-bold font-mono">GRN</span>
-                            </div>
-                        </div>
-
-                        <!-- Post / Pole support -->
-                        <div
-                            class="absolute bottom-0 w-8 h-20 bg-gradient-to-r from-slate-850 via-slate-700 to-slate-850 border border-slate-800/85 z-0">
-                        </div>
-
-                        <!-- Glowing Decorative lines -->
-                        <div class="absolute top-10 right-4 flex flex-col gap-1 items-end">
-                            <span class="w-12 h-1 bg-brand-red glow-red"></span>
-                            <span class="w-6 h-1 bg-slate-700"></span>
-                        </div>
-
-                        <div class="z-10 text-center w-full">
-                            <span class="text-xs uppercase tracking-widest text-brand-red font-bold">APILL Pintar</span>
-                            <h4 class="text-lg font-bold mt-1 text-slate-900 dark:text-slate-100">Alat Pemberi Isyarat</h4>
-                            <p class="text-xs text-brand-light-grey mt-1">Dikendalikan AI & Sensor Kendaraan</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Content Showcase -->
-                <div class="col-span-1 lg:col-span-6 reveal-right">
-                    <div
-                        class="glass-card-light dark:glass-card rounded-2xl border border-slate-200 dark:border-slate-800/50 p-8 sm:p-12 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 w-24 h-24 bg-brand-red/10 rounded-full blur-2xl"></div>
-
-                        <span class="text-brand-red font-bold text-sm tracking-wider uppercase">Teknologi Masa Depan</span>
-                        <h2
-                            class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3 text-slate-800 dark:text-slate-100 uppercase">
-                            SMART MOBILITY SOLUTIONS
-                        </h2>
-
-                        <p class="mt-6 text-brand-light-grey leading-relaxed text-sm sm:text-base">
-                            Sebagai anak perusahaan dari <strong>PT Marktel</strong>, PT Andalan Reka Karya mewarisi
-                            keandalan dalam manufaktur dan integrasi teknologi lalu lintas. Kami mengembangkan infrastruktur
-                            Intelligent Transportation System (ITS) yang terintegrasi penuh untuk jalan perkotaan dan jalan
-                            tol di Indonesia.
-                        </p>
-
-                        <!-- Core highlights list -->
-                        <div class="mt-8 space-y-4">
-                            <div class="flex items-start gap-4">
-                                <div
-                                    class="p-2 rounded-lg bg-brand-red/10 border border-brand-red/30 text-brand-red shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
-                                        </path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-slate-800 dark:text-slate-200">Sertifikasi SNI & Kemenhub</h4>
-                                    <p class="text-xs text-brand-light-grey mt-0.5">Seluruh hardware diproduksi dengan
-                                        kepatuhan standar keselamatan nasional yang ketat.</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-4">
-                                <div
-                                    class="p-2 rounded-lg bg-brand-red/10 border border-brand-red/30 text-brand-red shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-slate-800 dark:text-slate-200">Teknologi Deteksi IoT</h4>
-                                    <p class="text-xs text-brand-light-grey mt-0.5">Integrasi sensor radar, kamera bertenaga
-                                        AI, dan sistem loop induktif untuk data real-time.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Section 3: Layanan & Produk Unggulan -->
-    <section class="py-24 relative bg-slate-50 dark:bg-brand-black/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
             <!-- Header -->
             <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <span class="text-brand-red font-bold text-sm tracking-wider uppercase">Katalog Pilihan</span>
-                <h2
-                    class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3 text-black dark:text-slate-100 uppercase section-title-line">
-                    Solusi Utama Kami</h2>
-                <p class="text-sm text-slate-600 dark:text-brand-light-grey mt-4 leading-relaxed">
-                    Kami merancang, memproduksi, dan memelihara ekosistem transportasi pintar terpadu untuk jalan raya bebas
-                    hambatan maupun persimpangan kota.
+                <div class="inline-flex items-center gap-2 bg-brand-red/10 dark:bg-brand-red/15 border border-brand-red/30 px-4 py-1.5 rounded-full mb-4 shadow-sm">
+                    <span class="w-2 h-2 bg-brand-red rounded-full animate-ping"></span>
+                    <span class="text-brand-red font-extrabold text-xs tracking-widest uppercase" data-i18n="home.catalogBadge">Katalog Pilihan</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1 text-slate-900 dark:text-white uppercase section-title-line" data-i18n="home.catalogTitle">
+                    Solusi Utama Kami
+                </h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-4 leading-relaxed max-w-xl mx-auto" data-i18n="home.catalogDesc">
+                    Kami merancang, memproduksi, dan memelihara ekosistem transportasi pintar terpadu untuk jalan raya bebas hambatan maupun persimpangan kota.
                 </p>
             </div>
 
-            <!-- Products Grid (Dynamic / Fallback) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Products Grid (With 3D Parallax & Depth Elevation) -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 ark-3d-cards-container">
                 @forelse($products as $index => $product)
                     @php
                         $delayIndex = ($index % 3) + 1;
                     @endphp
                     <div
-                        class="group relative rounded-2xl glass-card-light dark:glass-card border border-slate-200 dark:border-slate-800/60 p-6 flex flex-col justify-between overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 hover:scale-[1.025] hover:-translate-y-1.5 glow-red-hover card-gradient-border reveal reveal-delay-{{ $delayIndex }}">
-                        <div
-                            class="absolute top-0 right-0 w-24 h-24 bg-brand-red/5 rounded-full blur-2xl group-hover:bg-brand-red/10 transition-colors duration-500">
+                        class="ark-3d-card group relative rounded-xl sm:rounded-2xl bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 p-3.5 sm:p-6 flex flex-col justify-between overflow-hidden shadow-md dark:shadow-zinc-950 hover:shadow-xl dark:hover:shadow-brand-red/10 transition-all duration-500 card-gradient-border reveal reveal-delay-{{ $delayIndex }}">
+                        
+                        <!-- Spotlight Overlay -->
+                        <div class="ark-card-spotlight pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(500px_at_var(--mouse-x,50%)_var(--mouse-y,50%),rgba(224,26,34,0.15),transparent_70%)]"></div>
+
+                        <!-- Scanner Line Animation -->
+                        <div class="absolute inset-0 overflow-hidden pointer-events-none rounded-xl sm:rounded-2xl">
+                            <div class="ark-scanner-line absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-red/70 to-transparent"></div>
                         </div>
 
-                        <div>
-                            <!-- Image Container with Hover Scale & Dark Overlay -->
+                        <div class="relative z-10 ark-card-inner">
+                            <!-- Image Container with Hover Scale & 3D Spatial Elevation -->
                             <div
-                                class="w-full aspect-square rounded-xl bg-slate-100 dark:bg-slate-900/60 border border-slate-250 dark:border-slate-800/80 mb-6 overflow-hidden flex items-center justify-center relative shadow-inner">
+                                class="w-full aspect-square rounded-lg sm:rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 mb-3 sm:mb-6 overflow-hidden flex items-center justify-center relative shadow-inner ark-depth-layer">
                                 @if($product->image_url)
                                     <img src="{{ Storage::disk(App\Models\CompanySetting::getVal('storage_disk', 'public'))->url($product->image_url) }}"
                                         alt="{{ $product->title }}"
                                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/20 to-transparent"></div>
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/30 to-transparent"></div>
                                 @else
-                                    <!-- Modern premium placeholder with red circle -->
-                                    <div
-                                        class="absolute inset-0 bg-gradient-to-br from-brand-red/5 to-slate-900/10 flex flex-col items-center justify-center">
-                                        <div
-                                            class="w-16 h-16 rounded-full bg-brand-red/10 border border-brand-red/20 flex items-center justify-center text-brand-red mb-2 group-hover:scale-110 group-hover:bg-brand-red group-hover:text-white transition-all duration-500 shadow-sm">
-                                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-brand-red/5 to-slate-900/10 flex flex-col items-center justify-center">
+                                        <div class="w-10 h-10 sm:w-16 sm:h-16 rounded-full bg-brand-red/10 border border-brand-red/20 flex items-center justify-center text-brand-red mb-1 sm:mb-2 group-hover:scale-110 group-hover:bg-brand-red group-hover:text-white transition-all duration-500 shadow-sm">
+                                            <svg class="w-5 h-5 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                                     d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
                                                 </path>
@@ -449,308 +131,479 @@
                                     </div>
                                 @endif
 
-                                <!-- Floating badge overlay -->
-                                <div
-                                    class="absolute top-3 left-3 bg-brand-red text-white text-[9px] uppercase tracking-widest font-black px-2.5 py-1 rounded-md shadow-md glow-red">
-                                    ITS Solution
+                                <!-- Floating 3D Badge Overlay -->
+                                <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-brand-red text-white text-[8px] sm:text-[9px] uppercase tracking-widest font-black px-2 sm:px-3 py-0.5 sm:py-1 rounded sm:rounded-md shadow-md glow-red border border-white/20">
+                                    ITS Solution 3D
                                 </div>
                             </div>
 
-                            <h3
-                                class="text-xl font-extrabold text-black dark:text-slate-100 group-hover:text-brand-red transition-colors duration-300 leading-snug">
-                                {{ $product->title }}</h3>
-                            <p class="text-xs text-slate-600 dark:text-brand-light-grey mt-3 line-clamp-3 leading-relaxed">
+                            <h3 class="text-xs sm:text-lg md:text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-red transition-colors duration-300 leading-snug line-clamp-2 ark-depth-layer">
+                                {{ $product->title }}
+                            </h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 mt-1.5 sm:mt-3 line-clamp-2 sm:line-clamp-3 leading-relaxed ark-depth-layer">
                                 {{ strip_tags($product->description) }}
                             </p>
                         </div>
 
-                        <div class="mt-6 pt-4 border-t border-slate-150 dark:border-slate-800/50 flex justify-end items-center">
+                        <div class="relative z-10 mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-slate-100 dark:border-zinc-800 flex justify-end items-center ark-depth-layer">
                             <a href="{{ route('products.show', $product->slug) }}"
-                                class="text-xs font-bold text-slate-800 dark:text-white hover:text-brand-red dark:hover:text-brand-red flex items-center gap-1 group/btn transition-colors duration-300">
+                                class="text-[10px] sm:text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-brand-red dark:hover:text-brand-red flex items-center gap-1 group/btn transition-colors duration-300">
                                 <span>Detail Selengkapnya</span>
-                                <svg class="w-4 h-4 group-hover/btn:translate-x-1.5 transition-transform duration-300 text-brand-red"
+                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover/btn:translate-x-1 transition-transform duration-300 text-brand-red"
                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
-                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                                 </svg>
                             </a>
                         </div>
                     </div>
                 @empty
-                    <!-- Fallback Mock products if seeder has not run yet -->
-                    <div
-                        class="rounded-2xl glass-card-light dark:glass-card border border-slate-200 dark:border-slate-800/60 p-6 flex flex-col justify-between hover:scale-[1.025] hover:-translate-y-1.5 transition-all duration-500 shadow-md hover:shadow-2xl card-gradient-border reveal reveal-delay-1 glow-red-hover">
-                        <div>
-                            <div
-                                class="w-full aspect-square rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900/60 dark:to-slate-900 mb-6 flex flex-col items-center justify-center border border-slate-250 dark:border-slate-800/80 relative overflow-hidden shadow-inner">
-                                <span
-                                    class="text-[9px] text-brand-red font-black uppercase tracking-widest bg-brand-red/10 border border-brand-red/20 px-3 py-1 rounded shadow-sm">ATCS
-                                    INTEGRASI</span>
+                    <!-- Fallback Mock 3D Products -->
+                    <div class="ark-3d-card group relative rounded-xl sm:rounded-2xl bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 p-3.5 sm:p-6 flex flex-col justify-between shadow-md dark:shadow-zinc-950 hover:shadow-xl dark:hover:shadow-brand-red/10 transition-all duration-500 reveal reveal-delay-1 overflow-hidden">
+                        <div class="ark-card-spotlight pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(500px_at_var(--mouse-x,50%)_var(--mouse-y,50%),rgba(224,26,34,0.15),transparent_70%)]"></div>
+                        <div class="ark-scanner-line absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-red/70 to-transparent"></div>
+
+                        <div class="relative z-10 ark-card-inner">
+                            <div class="w-full aspect-square rounded-lg sm:rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-zinc-900 dark:to-zinc-950 mb-3 sm:mb-6 flex flex-col items-center justify-center border border-slate-200 dark:border-zinc-800 relative overflow-hidden shadow-inner ark-depth-layer">
+                                <span class="text-[8px] sm:text-[9px] text-brand-red font-black uppercase tracking-widest bg-brand-red/10 border border-brand-red/30 px-2 sm:px-3 py-1 rounded shadow-sm">ATCS INTEGRASI</span>
                             </div>
-                            <h3
-                                class="text-xl font-extrabold text-black dark:text-slate-100 group-hover:text-brand-red transition-colors duration-300">
-                                Area Traffic Control System (ATCS)</h3>
-                            <p class="text-xs text-slate-600 dark:text-brand-light-grey mt-3 leading-relaxed">
-                                Sistem kendali lalu lintas terpusat berbasis server cloud untuk persimpangan jalan perkotaan
-                                secara real-time.
+                            <h3 class="text-xs sm:text-lg md:text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-red transition-colors duration-300 line-clamp-2 ark-depth-layer">
+                                Area Traffic Control System (ATCS)
+                            </h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 mt-1.5 sm:mt-3 line-clamp-2 sm:line-clamp-3 leading-relaxed ark-depth-layer">
+                                Sistem kendali lalu lintas terpusat berbasis server cloud untuk persimpangan jalan perkotaan secara real-time.
                             </p>
                         </div>
-                        <div
-                            class="mt-6 pt-4 border-t border-slate-150 dark:border-slate-800/50 flex justify-between items-center">
-                            <span
-                                class="text-[9px] text-brand-red uppercase font-black tracking-widest bg-brand-red/5 px-2 py-0.5 rounded border border-brand-red/10">Smart
-                                IoT</span>
-                            <a href="{{ route('products.index') }}"
-                                class="text-xs font-bold text-slate-800 dark:text-white hover:text-brand-red dark:hover:text-brand-red flex items-center gap-1 group/btn transition-colors duration-300">
+                        <div class="relative z-10 mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center ark-depth-layer">
+                            <span class="text-[8px] sm:text-[9px] text-brand-red uppercase font-black tracking-widest bg-brand-red/10 dark:bg-brand-red/15 px-2 py-0.5 rounded border border-brand-red/20">Smart IoT</span>
+                            <a href="{{ route('products.index') }}" class="text-[10px] sm:text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-brand-red flex items-center gap-1 group/btn transition-colors duration-300">
                                 <span>Detail Selengkapnya</span>
-                                <svg class="w-4 h-4 group-hover/btn:translate-x-1.5 transition-transform duration-300 text-brand-red"
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
-                                    </path>
-                                </svg>
+                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover/btn:translate-x-1 transition-transform text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                             </a>
                         </div>
                     </div>
 
-                    <div
-                        class="rounded-2xl glass-card-light dark:glass-card border border-slate-200 dark:border-slate-800/60 p-6 flex flex-col justify-between hover:scale-[1.025] hover:-translate-y-1.5 transition-all duration-500 shadow-md hover:shadow-2xl card-gradient-border reveal reveal-delay-2 glow-red-hover">
-                        <div>
-                            <div
-                                class="w-full aspect-square rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900/60 dark:to-slate-900 mb-6 flex flex-col items-center justify-center border border-slate-250 dark:border-slate-800/80 relative overflow-hidden shadow-inner">
-                                <span
-                                    class="text-[9px] text-brand-red font-black uppercase tracking-widest bg-brand-red/10 border border-brand-red/20 px-3 py-1 rounded shadow-sm">APILL
-                                    LED</span>
+                    <div class="ark-3d-card group relative rounded-xl sm:rounded-2xl bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 p-3.5 sm:p-6 flex flex-col justify-between shadow-md dark:shadow-zinc-950 hover:shadow-xl dark:hover:shadow-brand-red/10 transition-all duration-500 reveal reveal-delay-2 overflow-hidden">
+                        <div class="ark-card-spotlight pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(500px_at_var(--mouse-x,50%)_var(--mouse-y,50%),rgba(224,26,34,0.15),transparent_70%)]"></div>
+                        <div class="ark-scanner-line absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-red/70 to-transparent"></div>
+
+                        <div class="relative z-10 ark-card-inner">
+                            <div class="w-full aspect-square rounded-lg sm:rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-zinc-900 dark:to-zinc-950 mb-3 sm:mb-6 flex flex-col items-center justify-center border border-slate-200 dark:border-zinc-800 relative overflow-hidden shadow-inner ark-depth-layer">
+                                <span class="text-[8px] sm:text-[9px] text-brand-red font-black uppercase tracking-widest bg-brand-red/10 border border-brand-red/30 px-2 sm:px-3 py-1 rounded shadow-sm">APILL LED</span>
                             </div>
-                            <h3
-                                class="text-xl font-extrabold text-black dark:text-slate-100 group-hover:text-brand-red transition-colors duration-300">
-                                Traffic Light Cerdas (APILL)</h3>
-                            <p class="text-xs text-slate-600 dark:text-brand-light-grey mt-3 leading-relaxed">
-                                Alat Pemberi Isyarat Lalu Lintas dengan sistem deteksi kendaraan radar dan catu daya Solar Cell
-                                hemat energi.
+                            <h3 class="text-xs sm:text-lg md:text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-red transition-colors duration-300 line-clamp-2 ark-depth-layer">
+                                Traffic Light Cerdas (APILL)
+                            </h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 mt-1.5 sm:mt-3 line-clamp-2 sm:line-clamp-3 leading-relaxed ark-depth-layer">
+                                Alat Pemberi Isyarat Lalu Lintas dengan sistem deteksi kendaraan radar dan catu daya Solar Cell hemat energi.
                             </p>
                         </div>
-                        <div
-                            class="mt-6 pt-4 border-t border-slate-150 dark:border-slate-800/50 flex justify-between items-center">
-                            <span
-                                class="text-[9px] text-brand-red uppercase font-black tracking-widest bg-brand-red/5 px-2 py-0.5 rounded border border-brand-red/10">Solar
-                                Cell</span>
-                            <a href="{{ route('products.index') }}"
-                                class="text-xs font-bold text-slate-800 dark:text-white hover:text-brand-red dark:hover:text-brand-red flex items-center gap-1 group/btn transition-colors duration-300">
+                        <div class="relative z-10 mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center ark-depth-layer">
+                            <span class="text-[8px] sm:text-[9px] text-brand-red uppercase font-black tracking-widest bg-brand-red/10 dark:bg-brand-red/15 px-2 py-0.5 rounded border border-brand-red/20">Solar Cell</span>
+                            <a href="{{ route('products.index') }}" class="text-[10px] sm:text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-brand-red flex items-center gap-1 group/btn transition-colors duration-300">
                                 <span>Detail Selengkapnya</span>
-                                <svg class="w-4 h-4 group-hover/btn:translate-x-1.5 transition-transform duration-300 text-brand-red"
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
-                                    </path>
-                                </svg>
+                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover/btn:translate-x-1 transition-transform text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                             </a>
                         </div>
                     </div>
 
-                    <div
-                        class="rounded-2xl glass-card-light dark:glass-card border border-slate-200 dark:border-slate-800/60 p-6 flex flex-col justify-between hover:scale-[1.025] hover:-translate-y-1.5 transition-all duration-500 shadow-md hover:shadow-2xl card-gradient-border reveal reveal-delay-3 glow-red-hover">
-                        <div>
-                            <div
-                                class="w-full aspect-square rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900/60 dark:to-slate-900 mb-6 flex flex-col items-center justify-center border border-slate-250 dark:border-slate-800/80 relative overflow-hidden shadow-inner">
-                                <span
-                                    class="text-[9px] text-brand-red font-black uppercase tracking-widest bg-brand-red/10 border border-brand-red/20 px-3 py-1 rounded shadow-sm">VMS
-                                    DIGITAL</span>
+                    <div class="ark-3d-card group relative rounded-xl sm:rounded-2xl bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 p-3.5 sm:p-6 flex flex-col justify-between shadow-md dark:shadow-zinc-950 hover:shadow-xl dark:hover:shadow-brand-red/10 transition-all duration-500 reveal reveal-delay-3 overflow-hidden">
+                        <div class="ark-card-spotlight pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(500px_at_var(--mouse-x,50%)_var(--mouse-y,50%),rgba(224,26,34,0.15),transparent_70%)]"></div>
+                        <div class="ark-scanner-line absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-red/70 to-transparent"></div>
+
+                        <div class="relative z-10 ark-card-inner">
+                            <div class="w-full aspect-square rounded-lg sm:rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-zinc-900 dark:to-zinc-950 mb-3 sm:mb-6 flex flex-col items-center justify-center border border-slate-200 dark:border-zinc-800 relative overflow-hidden shadow-inner ark-depth-layer">
+                                <span class="text-[8px] sm:text-[9px] text-brand-red font-black uppercase tracking-widest bg-brand-red/10 border border-brand-red/30 px-2 sm:px-3 py-1 rounded shadow-sm">VMS DIGITAL</span>
                             </div>
-                            <h3
-                                class="text-xl font-extrabold text-black dark:text-slate-100 group-hover:text-brand-red transition-colors duration-300">
-                                Variable Message Sign (VMS)</h3>
-                            <p class="text-xs text-slate-600 dark:text-brand-light-grey mt-3 leading-relaxed">
-                                Papan informasi jalan tol digital dinamis dengan visibilitas tinggi dan manajemen konten
-                                berbasis awan (cloud CMS).
+                            <h3 class="text-xs sm:text-lg md:text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-red transition-colors duration-300 line-clamp-2 ark-depth-layer">
+                                Variable Message Sign (VMS)
+                            </h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400 mt-1.5 sm:mt-3 line-clamp-2 sm:line-clamp-3 leading-relaxed ark-depth-layer">
+                                Papan informasi jalan tol digital dinamis dengan visibilitas tinggi dan manajemen konten berbasis awan (cloud CMS).
                             </p>
                         </div>
-                        <div
-                            class="mt-6 pt-4 border-t border-slate-150 dark:border-slate-800/50 flex justify-between items-center">
-                            <span
-                                class="text-[9px] text-brand-red uppercase font-black tracking-widest bg-brand-red/5 px-2 py-0.5 rounded border border-brand-red/10">VMS
-                                Cloud</span>
-                            <a href="{{ route('products.index') }}"
-                                class="text-xs font-bold text-slate-800 dark:text-white hover:text-brand-red dark:hover:text-brand-red flex items-center gap-1 group/btn transition-colors duration-300">
+                        <div class="relative z-10 mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center ark-depth-layer">
+                            <span class="text-[8px] sm:text-[9px] text-brand-red uppercase font-black tracking-widest bg-brand-red/10 dark:bg-brand-red/15 px-2 py-0.5 rounded border border-brand-red/20">VMS Cloud</span>
+                            <a href="{{ route('products.index') }}" class="text-[10px] sm:text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-brand-red flex items-center gap-1 group/btn transition-colors duration-300">
                                 <span>Detail Selengkapnya</span>
-                                <svg class="w-4 h-4 group-hover/btn:translate-x-1.5 transition-transform duration-300 text-brand-red"
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
-                                    </path>
-                                </svg>
+                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover/btn:translate-x-1 transition-transform text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                             </a>
                         </div>
                     </div>
                 @endforelse
             </div>
-
-            <div class="text-center mt-12">
-                <a href="{{ route('products.index') }}"
-                    class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-white hover:text-brand-red dark:hover:text-brand-red text-xs font-semibold tracking-wider uppercase transition">
-                    <span>Lihat Semua Produk & Layanan</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3">
-                        </path>
-                    </svg>
-                </a>
-            </div>
         </div>
     </section>
 
-    <!-- Partner Logos Marquee Section -->
-    @if($partnerLogos->isNotEmpty())
-        <section
-            class="py-16 relative overflow-hidden bg-slate-50/80 dark:bg-brand-black/50 border-y border-slate-200 dark:border-slate-800/50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 text-center reveal">
-                <span class="text-brand-red font-bold text-sm tracking-wider uppercase">Kepercayaan Klien</span>
-                <h2
-                    class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2 text-black dark:text-slate-100 uppercase section-title-line">
-                    Dipercaya Oleh
-                </h2>
-                <p class="text-xs text-slate-500 dark:text-brand-light-grey mt-2">
-                    Lembaga pemerintah, BUMN, dan mitra swasta yang telah mempercayakan proyek ITS kepada kami.
-                </p>
-            </div>
 
-            <!-- Marquee Container -->
-            <div class="relative overflow-hidden">
-                <!-- Fade edges -->
-                <div
-                    class="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-slate-50 dark:from-brand-black to-transparent z-10 pointer-events-none">
-                </div>
-                <div
-                    class="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-slate-50 dark:from-brand-black to-transparent z-10 pointer-events-none">
-                </div>
+    <!-- ============================================
+         SECTION: PARTNER LOGOS (3D Interactive Marquee & Cards)
+         ============================================= -->
+    @if(($governmentLogos ?? collect())->isNotEmpty() || ($privateLogos ?? collect())->isNotEmpty() || $partnerLogos->isNotEmpty())
+        <section class="py-16 relative overflow-hidden bg-slate-50 dark:bg-[#0a0a0b] border-y border-slate-200 dark:border-zinc-800/80 space-y-16">
+            
+            <!-- SECTION 1: INSTANSI PEMERINTAH & BUMN -->
+            @php
+                $govList = ($governmentLogos ?? collect())->isNotEmpty() 
+                    ? $governmentLogos 
+                    : $partnerLogos->filter(fn($l) => $l->category === 'instansi_pemerintah');
+            @endphp
 
-                <!-- Marquee Track (Smooth relaxed scroll speed) -->
-                <div class="partner-marquee-wrap flex gap-8 items-center py-4"
-                    style="width: max-content; animation: partner-marquee 14s linear infinite;">
-                    {{-- Set pertama --}}
-                    @foreach($partnerLogos as $logo)
-                        <div class="shrink-0 h-24 px-7 py-3 flex items-center justify-center bg-white/70 dark:bg-slate-900/70 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md backdrop-blur-md transition-all duration-300 hover:border-brand-red/70 hover:bg-white dark:hover:bg-slate-900">
-                            @if($logo->url)
-                                <a href="{{ $logo->url }}" target="_blank" rel="noopener noreferrer" title="{{ $logo->name }}" class="flex items-center justify-center h-full w-full">
-                                    <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
-                                        alt="{{ $logo->name ?? 'Partner ARK' }}"
-                                        class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-105">
-                                </a>
-                            @else
-                                <img src="{{ Storage::disk('public')->url($logo->logo_path) }}" alt="{{ $logo->name ?? 'Partner ARK' }}"
-                                    title="{{ $logo->name }}"
-                                    class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-105">
-                            @endif
+            @if($govList->isNotEmpty())
+                <div class="space-y-8">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+                        <span class="text-brand-red font-bold text-xs sm:text-sm tracking-wider uppercase bg-brand-red/10 dark:bg-brand-red/15 px-3 py-1 rounded-full border border-brand-red/20" data-i18n="home.govBadge">Kemitraan Strategis</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3 text-slate-900 dark:text-white uppercase section-title-line" data-i18n="home.govTitle">
+                            Instansi Pemerintah & BUMN
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-2 max-w-2xl mx-auto" data-i18n="home.govDesc">
+                            Dinas Perhubungan, kementerian, dan instansi pemerintah daerah yang mempercayakan solusi sistem transportasi cerdas (ITS) kepada PT ARK.
+                        </p>
+                    </div>
+
+                    <!-- Marquee Container Instansi Pemerintah -->
+                    <div class="relative overflow-hidden">
+                        <!-- Fade edges -->
+                        <div class="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-slate-50 dark:from-[#0a0a0b] to-transparent z-10 pointer-events-none"></div>
+                        <div class="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-slate-50 dark:from-[#0a0a0b] to-transparent z-10 pointer-events-none"></div>
+
+                        @php
+                            $govItems = $govList;
+                            if ($govItems->count() > 0 && $govItems->count() < 6) {
+                                $repeats = (int) ceil(6 / $govItems->count());
+                                $govItems = collect();
+                                for($r = 0; $r < $repeats; $r++) {
+                                    $govItems = $govItems->concat($govList);
+                                }
+                            }
+                        @endphp
+
+                        <!-- Marquee Track -->
+                        <div class="partner-marquee-wrap flex gap-6 items-stretch py-6 ark-3d-cards-container"
+                            style="width: max-content; animation: partner-marquee 24s linear infinite;">
+                            
+                            {{-- Set pertama --}}
+                            @foreach($govItems as $logo)
+                                <div class="ark-3d-card shrink-0 group flex flex-col items-center justify-between p-4 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-lg dark:shadow-zinc-950 backdrop-blur-md transition-all duration-300 hover:border-brand-red/70 hover:shadow-2xl dark:hover:shadow-brand-red/10 hover:scale-105 min-w-[240px] sm:min-w-[260px] max-w-[300px]">
+                                    @if($logo->url)
+                                        <a href="{{ $logo->url }}" target="_blank" rel="noopener noreferrer" title="{{ $logo->displayText }}" class="w-full flex flex-col items-center justify-between h-full">
+                                    @else
+                                        <div class="w-full flex flex-col items-center justify-between h-full">
+                                    @endif
+
+                                        <div class="h-24 w-full flex items-center justify-center gap-3 py-2 px-3 bg-slate-50 dark:bg-zinc-950/80 rounded-xl border border-slate-100 dark:border-zinc-800 ark-depth-layer">
+                                            @if($logo->secondary_logo_path)
+                                                <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
+                                                    alt="{{ $logo->name ?? 'Instansi Government Partner' }}"
+                                                    class="max-h-16 max-w-[105px] sm:max-w-[115px] w-auto h-auto object-contain opacity-95 dark:opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
+                                                
+                                                <div class="h-10 w-[1px] bg-slate-300 dark:bg-slate-700/80 shrink-0"></div>
+
+                                                <img src="{{ Storage::disk('public')->url($logo->secondary_logo_path) }}"
+                                                    alt="Logo Kota / Pendamping"
+                                                    class="max-h-16 max-w-[105px] sm:max-w-[115px] w-auto h-auto object-contain opacity-95 dark:opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
+                                            @else
+                                                <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
+                                                    alt="{{ $logo->name ?? 'Instansi Government Partner' }}"
+                                                    class="max-h-18 max-w-[190px] w-auto h-auto object-contain opacity-95 dark:opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
+                                            @endif
+                                        </div>
+
+                                        <div class="mt-3 text-center w-full pt-1 border-t border-slate-100 dark:border-zinc-800/60 ark-depth-layer">
+                                            <p class="text-xs font-semibold text-slate-700 dark:text-zinc-200 group-hover:text-brand-red transition-colors leading-snug truncate max-w-[250px]">
+                                                {{ $logo->displayText ?: ($logo->name ?: 'Instansi Pemerintah') }}
+                                            </p>
+                                        </div>
+
+                                    @if($logo->url)
+                                        </a>
+                                    @else
+                                        </div>
+                                    @endif
+                                </div>
+                            @endforeach
+
+                            {{-- Duplikat set kedua untuk efek seamless infinite loop --}}
+                            @foreach($govItems as $logo)
+                                <div class="ark-3d-card shrink-0 group flex flex-col items-center justify-between p-4 bg-white/90 dark:bg-black/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg backdrop-blur-md transition-all duration-300 hover:border-brand-red/70 hover:shadow-2xl hover:scale-105 min-w-[240px] sm:min-w-[260px] max-w-[300px]" aria-hidden="true">
+                                    @if($logo->url)
+                                        <a href="{{ $logo->url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" title="{{ $logo->displayText }}" class="w-full flex flex-col items-center justify-between h-full">
+                                    @else
+                                        <div class="w-full flex flex-col items-center justify-between h-full">
+                                    @endif
+
+                                        <div class="h-24 w-full flex items-center justify-center gap-3 py-2 px-3 bg-slate-50 dark:bg-zinc-950/80 rounded-xl border border-slate-100 dark:border-zinc-800 ark-depth-layer">
+                                            @if($logo->secondary_logo_path)
+                                                <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
+                                                    alt="{{ $logo->name ?? 'Instansi Government Partner' }}"
+                                                    class="max-h-16 max-w-[105px] sm:max-w-[115px] w-auto h-auto object-contain opacity-95 dark:opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
+                                                
+                                                <div class="h-10 w-[1px] bg-slate-300 dark:bg-slate-700/80 shrink-0"></div>
+
+                                                <img src="{{ Storage::disk('public')->url($logo->secondary_logo_path) }}"
+                                                    alt="Logo Kota / Pendamping"
+                                                    class="max-h-16 max-w-[105px] sm:max-w-[115px] w-auto h-auto object-contain opacity-95 dark:opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
+                                            @else
+                                                <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
+                                                    alt="{{ $logo->name ?? 'Instansi Government Partner' }}"
+                                                    class="max-h-18 max-w-[190px] w-auto h-auto object-contain opacity-95 dark:opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
+                                            @endif
+                                        </div>
+
+                                        <div class="mt-3 text-center w-full pt-1 border-t border-slate-100 dark:border-zinc-800/60 ark-depth-layer">
+                                            <p class="text-xs font-semibold text-slate-700 dark:text-zinc-200 group-hover:text-brand-red transition-colors leading-snug truncate max-w-[250px]">
+                                                {{ $logo->displayText ?: ($logo->name ?: 'Instansi Pemerintah') }}
+                                            </p>
+                                        </div>
+
+                                    @if($logo->url)
+                                        </a>
+                                    @else
+                                        </div>
+                                    @endif
+                                </div>
+                            @endforeach
+
                         </div>
-                    @endforeach
-                    {{-- Duplikat set kedua untuk efek seamless infinite loop --}}
-                    @foreach($partnerLogos as $logo)
-                        <div class="shrink-0 h-24 px-7 py-3 flex items-center justify-center bg-white/70 dark:bg-slate-900/70 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md backdrop-blur-md transition-all duration-300 hover:border-brand-red/70 hover:bg-white dark:hover:bg-slate-900" aria-hidden="true">
-                            @if($logo->url)
-                                <a href="{{ $logo->url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" class="flex items-center justify-center h-full w-full">
-                                    <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
-                                        alt="{{ $logo->name ?? 'Partner ARK' }}"
-                                        class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-105">
-                                </a>
-                            @else
-                                <img src="{{ Storage::disk('public')->url($logo->logo_path) }}" alt="{{ $logo->name ?? 'Partner ARK' }}"
-                                    class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-105">
-                            @endif
-                        </div>
-                    @endforeach
+                    </div>
                 </div>
-            </div>
+            @endif
+
+            <!-- SECTION 2: MITRA SWASTA & TEKNOLOGI -->
+            @php
+                $privList = ($privateLogos ?? collect())->isNotEmpty() 
+                    ? $privateLogos 
+                    : $partnerLogos->filter(fn($l) => $l->category !== 'instansi_pemerintah');
+            @endphp
+
+            @if($privList->isNotEmpty())
+                <div class="space-y-8 pt-6 border-t border-slate-200/60 dark:border-zinc-800/40">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+                        <span class="text-brand-red font-bold text-xs sm:text-sm tracking-wider uppercase bg-brand-red/10 dark:bg-brand-red/15 px-3 py-1 rounded-full border border-brand-red/20" data-i18n="home.privateBadge">Kolaborasi Industri</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3 text-slate-900 dark:text-white uppercase section-title-line" data-i18n="home.privateTitle">
+                            Mitra Swasta & Teknologi
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-2 max-w-2xl mx-auto" data-i18n="home.privateDesc">
+                            Perusahaan industri, manufaktur, operator, dan pengembang teknologi terkemuka yang bersinergi dalam ekosistem PT ARK.
+                        </p>
+                    </div>
+
+                    <!-- Marquee Container Swasta -->
+                    <div class="relative overflow-hidden">
+                        <div class="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-slate-50 dark:from-[#0a0a0b] to-transparent z-10 pointer-events-none"></div>
+                        <div class="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-slate-50 dark:from-[#0a0a0b] to-transparent z-10 pointer-events-none"></div>
+
+                        <!-- Marquee Track -->
+                        <div class="partner-marquee-wrap flex gap-8 items-center py-6 ark-3d-cards-container"
+                            style="width: max-content; animation: partner-marquee 16s linear infinite;">
+                            @foreach($privList as $logo)
+                                <div class="ark-3d-card shrink-0 h-24 px-8 py-3 flex items-center justify-center bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-md dark:shadow-zinc-950 backdrop-blur-md transition-all duration-300 hover:border-brand-red/70 hover:shadow-2xl dark:hover:shadow-brand-red/10 hover:scale-105">
+                                    @if($logo->url)
+                                        <a href="{{ $logo->url }}" target="_blank" rel="noopener noreferrer" title="{{ $logo->name }}" class="flex items-center justify-center h-full w-full ark-depth-layer">
+                                            <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
+                                                alt="{{ $logo->name ?? 'Partner Swasta ARK' }}"
+                                                class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-110">
+                                        </a>
+                                    @else
+                                        <img src="{{ Storage::disk('public')->url($logo->logo_path) }}" alt="{{ $logo->name ?? 'Partner Swasta ARK' }}"
+                                            title="{{ $logo->name }}"
+                                            class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-110 ark-depth-layer">
+                                    @endif
+                                </div>
+                            @endforeach
+                            @foreach($privList as $logo)
+                                <div class="ark-3d-card shrink-0 h-24 px-8 py-3 flex items-center justify-center bg-white/90 dark:bg-black/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md backdrop-blur-md transition-all duration-300 hover:border-brand-red/70 hover:shadow-2xl hover:scale-105" aria-hidden="true">
+                                    @if($logo->url)
+                                        <a href="{{ $logo->url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" class="flex items-center justify-center h-full w-full ark-depth-layer">
+                                            <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
+                                                alt="{{ $logo->name ?? 'Partner Swasta ARK' }}"
+                                                class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-110">
+                                        </a>
+                                    @else
+                                        <img src="{{ Storage::disk('public')->url($logo->logo_path) }}" alt="{{ $logo->name ?? 'Partner Swasta ARK' }}"
+                                            class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-110 ark-depth-layer">
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            @endif
+
         </section>
 
         <style>
             @keyframes partner-marquee {
-                0% {
-                    transform: translateX(0);
-                }
-
-                100% {
-                    transform: translateX(-50%);
-                }
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
             }
-
-            .partner-marquee-wrap {
-                will-change: transform;
-            }
-
-            .partner-marquee-wrap:hover {
-                animation-play-state: paused;
-            }
+            .partner-marquee-wrap { will-change: transform; }
+            .partner-marquee-wrap:hover { animation-play-state: paused; }
         </style>
     @endif
 
-    @if($teamMembers->count() > 0)
-        <!-- Our Team Section -->
-        <section class="py-24 relative bg-grid-pattern-light dark:bg-grid-pattern overflow-x-hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                    <span class="text-brand-red font-bold text-sm tracking-wider uppercase">Our Team</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3 text-slate-900 dark:text-slate-100 uppercase section-title-line"
-                        data-i18n="ourTeam.title">OUR TEAM</h2>
-                    <p class="text-sm text-brand-light-grey mt-4 leading-relaxed" data-i18n="ourTeam.subtitle">
-                        Tim profesional berpengalaman di bidang ITS dengan dedikasi tinggi untuk solusi transportasi cerdas.
-                    </p>
-                </div>
+    <!-- ============================================
+         SECTION: CTA BANNER PENUTUP
+         ============================================= -->
+    <section class="py-20 sm:py-24 relative overflow-hidden bg-slate-50 dark:bg-[#0a0a0b]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-brand-red via-brand-red-dark to-[#800b10] shadow-2xl p-8 sm:p-14 text-center sm:text-left reveal">
+                <!-- Background decorative elements -->
+                <div class="absolute -right-16 -bottom-16 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute top-0 left-1/3 w-64 h-64 bg-black/20 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none"></div>
 
-                <!-- Horizontal Scrollable Team Cards -->
-                <div class="relative">
-                    <!-- Scroll hint fade -->
-                    <div
-                        class="absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-white/80 dark:from-brand-black/80 to-transparent z-10 pointer-events-none">
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="max-w-2xl text-white">
+                        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white text-xs font-bold uppercase tracking-wider mb-4">
+                            <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+                            <span data-i18n="home.ctaBadge">Konsultasi Sistem ITS</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight uppercase leading-tight" data-i18n="home.ctaTitle">
+                            Siap Mentransformasi Transportasi Kota Anda?
+                        </h2>
+                        <p class="mt-4 text-sm sm:text-base text-white/85 leading-relaxed font-light" data-i18n="home.ctaDesc">
+                            Diskusikan kebutuhan Intelligent Transportation System (ITS), ATCS, maupun VMS bersama tim teknis terkemuka PT Andalan Reka Karya.
+                        </p>
                     </div>
-                    <div
-                        class="absolute left-0 top-0 h-full w-8 bg-gradient-to-r from-white/80 dark:from-brand-black/80 to-transparent z-10 pointer-events-none">
+
+                    <div class="shrink-0 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                        <a href="{{ route('contact') }}" class="px-8 py-4 rounded-xl bg-white text-brand-red hover:bg-slate-100 font-extrabold text-sm tracking-wider uppercase transition-all duration-300 shadow-xl hover:scale-105 flex items-center justify-center gap-2 group">
+                            <span data-i18n="home.ctaBtn1">Hubungi Tim Ahli</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                        <a href="{{ route('products.index') }}" class="px-8 py-4 rounded-xl border-2 border-white/40 hover:border-white text-white font-bold text-sm tracking-wider uppercase transition-all duration-300 backdrop-blur-sm hover:bg-white/10 flex items-center justify-center" data-i18n="home.ctaBtn2">
+                            Lihat Katalog Produk
+                        </a>
                     </div>
-
-                    <div class="overflow-x-auto pb-2"
-                        style="scrollbar-width: thin; scrollbar-color: #c0392b transparent;">
-                        <div class="flex gap-6 py-4 snap-x snap-mandatory scroll-smooth team-scroll-track"
-                            style="width: max-content; min-width: 100%;">
-                        @foreach($teamMembers as $index => $member)
-                            @php
-                                $delayIndex = ($index % 4) + 1;
-                            @endphp
-                            <div
-                                class="snap-start shrink-0 w-64 glass-card-light dark:glass-card rounded-xl border border-slate-200 dark:border-slate-800/50 p-6 text-center hover:scale-105 hover:border-brand-red/50 transition-all duration-300 group card-gradient-border reveal-zoom reveal-delay-{{ $delayIndex }}">
-                                <div
-                                    class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 border-2 border-brand-red/30 group-hover:border-brand-red transition-all duration-300">
-                                    @if($member->photo_path)
-                                        <img src="{{ Storage::disk('public')->url($member->photo_path) }}" alt="{{ $member->name }}"
-                                            class="w-full h-full object-cover">
-                                    @else
-                                        <div
-                                            class="w-full h-full bg-gradient-to-br from-brand-red to-brand-dark-grey flex items-center justify-center">
-                                            <span
-                                                class="text-2xl font-black text-white">{{ strtoupper(substr($member->name, 0, 2)) }}</span>
-                                        </div>
-                                    @endif
-                                </div>
-                                <h3
-                                    class="text-base font-bold text-black dark:text-slate-100 group-hover:text-brand-red transition-colors">
-                                    {{ $member->name }}</h3>
-                                <p class="text-xs text-brand-red uppercase tracking-wider mt-1 font-semibold">
-                                    {{ $member->position }}</p>
-                                @if($member->description)
-                                    <p class="text-xs text-slate-600 dark:text-brand-light-grey mt-3 leading-relaxed">
-                                        {{ $member->description }}</p>
-                                @endif
-                            </div>
-                        @endforeach
-                        </div>{{-- end inner flex track --}}
-                    </div>{{-- end outer overflow-x-auto --}}
-                </div>
-
-                <!-- Scroll indicator dots -->
-                <div class="flex items-center justify-center gap-2 mt-6">
-                    <svg class="w-4 h-4 text-slate-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                    <span class="text-xs text-slate-500 dark:text-brand-light-grey">Geser untuk melihat semua anggota tim</span>
-                    <svg class="w-4 h-4 text-slate-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
                 </div>
             </div>
-        </section>
-    @endif
+        </div>
+    </section>
+
+    <!-- Global CSS 3D & Particle Canvas Animation Script -->
+    <style>
+        .ark-3d-cards-container {
+            perspective: 1200px;
+        }
+        .ark-3d-card {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .ark-card-inner {
+            transform-style: preserve-3d;
+        }
+        .ark-depth-layer {
+            transition: transform 0.25s ease-out;
+        }
+        .ark-3d-card:hover .ark-depth-layer {
+            transform: translateZ(25px);
+        }
+        .ark-scanner-line {
+            top: -1px;
+            animation: arkScan 4s linear infinite;
+        }
+        @keyframes arkScan {
+            0% { top: -1px; opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Products Section Particle Background Canvas
+            (function initProductBgCanvas() {
+                const canvas = document.getElementById('ark-products-3d-bg');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                let width, height;
+
+                function resize() {
+                    width = canvas.width = canvas.parentElement.clientWidth;
+                    height = canvas.height = canvas.parentElement.clientHeight;
+                }
+                resize();
+                window.addEventListener('resize', resize);
+
+                const particles = [];
+                const particleCount = 40;
+
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.3,
+                        vy: (Math.random() - 0.5) * 0.3,
+                        radius: Math.random() * 2 + 1
+                    });
+                }
+
+                function draw() {
+                    ctx.clearRect(0, 0, width, height);
+
+                    for (let i = 0; i < particleCount; i++) {
+                        const p = particles[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+
+                        if (p.x < 0 || p.x > width) p.vx *= -1;
+                        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                        ctx.fillStyle = '#e01a22';
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        for (let j = i + 1; j < particleCount; j++) {
+                            const p2 = particles[j];
+                            const dx = p.x - p2.x;
+                            const dy = p.y - p2.y;
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+
+                            if (dist < 120) {
+                                ctx.strokeStyle = `rgba(224, 26, 34, ${0.15 * (1 - dist / 120)})`;
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(p.x, p.y);
+                                ctx.lineTo(p2.x, p2.y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                    requestAnimationFrame(draw);
+                }
+                draw();
+            })();
+
+            // CSS 3D Card Parallax Mouse Tilt Listener for Products & Logo Cards
+            const cards = document.querySelectorAll('.ark-3d-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -8;
+                    const rotateY = ((x - centerX) / centerX) * 8;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+
+                    card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+                    card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
+            });
+        });
+    </script>
+
 @endsection
