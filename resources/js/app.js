@@ -32,7 +32,7 @@ const translations = {
             privateDesc: 'Perusahaan industri, manufaktur, operator, dan pengembang teknologi terkemuka yang bersinergi dalam ekosistem PT ARK.',
             ctaBadge: 'Konsultasi Sistem ITS',
             ctaTitle: 'Siap Mentransformasi Transportasi Kota Anda?',
-            ctaDesc: 'Diskusikan kebutuhan Intelligent Transportation System (ITS), ATCS, maupun VMS bersama tim teknis terkemuka PT Andalan Reka Karya.',
+            ctaDesc: 'Diskusikan kebutuhan Intelligent Transportation System (ITS) bersama tim teknis terkemuka PT Andalan Reka Karya.',
             ctaBtn1: 'Hubungi Tim Ahli',
             ctaBtn2: 'Lihat Katalog Produk'
         },
@@ -76,7 +76,7 @@ const translations = {
             timeline2025Desc: '4 Balai Pengelola Transportasi Darat (BPTD)<br>6 Dinas Perhubungan Kabupaten/Kota<br>1 Dinas Perhubungan Provinsi'
         },
         productsPage: {
-            badge: 'Inovasi Sistem Pintar',
+            badge: 'Inovasi Sistem Cerdas',
             title: 'PRODUK & LAYANAN KAMI',
             subtitle: 'Solusi Rekayasa Transportasi Berstandar Nasional yang inovatif, andal, dan berkualitas.'
         },
@@ -162,7 +162,7 @@ const translations = {
             privateDesc: 'Leading industrial, manufacturing, operating, and technology development companies synergizing within the PT ARK ecosystem.',
             ctaBadge: 'ITS System Consultation',
             ctaTitle: 'Ready to Transform Your City\'s Transportation?',
-            ctaDesc: 'Discuss your Intelligent Transportation System (ITS), ATCS, or VMS needs with the leading technical team at PT Andalan Reka Karya.',
+            ctaDesc: 'Discuss your Intelligent Transportation System (ITS) needs with the leading technical team at PT Andalan Reka Karya.',
             ctaBtn1: 'Contact Our Experts',
             ctaBtn2: 'View Product Catalog'
         },

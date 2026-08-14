@@ -13,7 +13,7 @@
                 Kembali ke Beranda
             </a>
             <br>
-            <span class="text-brand-red font-bold text-xs sm:text-sm tracking-wider uppercase" data-i18n="productsPage.badge">Inovasi Sistem Pintar</span>
+            <span class="text-brand-red font-bold text-xs sm:text-sm tracking-wider uppercase" data-i18n="productsPage.badge">Inovasi Sistem Cerdas</span>
             <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mt-2 text-black dark:text-white uppercase section-title-line" data-i18n="productsPage.title">PRODUK & LAYANAN KAMI</h1>
             <p class="text-xs sm:text-sm text-slate-655 dark:text-brand-light-grey mt-3 max-w-2xl leading-relaxed" data-i18n="productsPage.subtitle">
                 Solusi Rekayasa Transportasi Berstandar Nasional yang inovatif, andal, dan berkualitas.

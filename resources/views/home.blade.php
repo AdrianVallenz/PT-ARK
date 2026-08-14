@@ -48,19 +48,24 @@
                     </a>
                 </div>
 
-                <!-- ISO Logos below Jelajahi Solusi & Hubungi Kami buttons -->
-                <div class="mt-6 inline-flex items-center gap-3 border border-slate-700/60 hover:border-brand-red hover:bg-slate-800/35 bg-slate-800/20 backdrop-blur-md px-4 py-2.5 rounded-lg transition shadow-lg">
+                <!-- ISO & TKDN Certification Logos -->
+                <div class="mt-6 inline-flex flex-wrap items-center gap-3 sm:gap-4 bg-white/95 dark:bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/40 shadow-xl transition-all hover:shadow-2xl">
                     <img src="{{ asset('images/iso-9001.png') }}" 
                          alt="ISO 9001" 
                          onerror="this.onerror=null; this.src='{{ asset('images/iso1.png') }}';" 
-                         class="h-9 sm:h-10 w-auto object-contain drop-shadow hover:scale-105 transition-transform" 
+                         class="h-10 sm:h-12 w-auto object-contain drop-shadow-sm hover:scale-105 transition-transform" 
                          title="Sertifikasi ISO 9001">
-                    <div class="w-px h-7 bg-slate-700/60"></div>
+                    <div class="w-px h-8 bg-slate-300/80"></div>
                     <img src="{{ asset('images/iso-37001.png') }}" 
                          alt="ISO 37001" 
                          onerror="this.onerror=null; this.src='{{ asset('images/iso2.png') }}';" 
-                         class="h-9 sm:h-10 w-auto object-contain drop-shadow hover:scale-105 transition-transform" 
+                         class="h-10 sm:h-12 w-auto object-contain drop-shadow-sm hover:scale-105 transition-transform" 
                          title="Sertifikasi ISO 37001">
+                    <div class="w-px h-8 bg-slate-300/80"></div>
+                    <img src="{{ asset('images/tdkn.png') }}" 
+                         alt="TKDN" 
+                         class="h-10 sm:h-12 w-auto object-contain drop-shadow-sm hover:scale-105 transition-transform" 
+                         title="Sertifikasi TKDN">
                 </div>
             </div>
         </div>
@@ -368,66 +373,7 @@
                 </div>
             @endif
 
-            <!-- SECTION 2: MITRA SWASTA & TEKNOLOGI -->
-            @php
-                $privList = ($privateLogos ?? collect())->isNotEmpty() 
-                    ? $privateLogos 
-                    : $partnerLogos->filter(fn($l) => $l->category !== 'instansi_pemerintah');
-            @endphp
 
-            @if($privList->isNotEmpty())
-                <div class="space-y-8 pt-6 border-t border-slate-200/60 dark:border-zinc-800/40">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-                        <span class="text-brand-red font-bold text-xs sm:text-sm tracking-wider uppercase bg-brand-red/10 dark:bg-brand-red/15 px-3 py-1 rounded-full border border-brand-red/20" data-i18n="home.privateBadge">Kolaborasi Industri</span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3 text-slate-900 dark:text-white uppercase section-title-line" data-i18n="home.privateTitle">
-                            Mitra Swasta & Teknologi
-                        </h2>
-                        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-2 max-w-2xl mx-auto" data-i18n="home.privateDesc">
-                            Perusahaan industri, manufaktur, operator, dan pengembang teknologi terkemuka yang bersinergi dalam ekosistem PT ARK.
-                        </p>
-                    </div>
-
-                    <!-- Marquee Container Swasta -->
-                    <div class="relative overflow-hidden">
-                        <div class="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-slate-50 dark:from-[#0a0a0b] to-transparent z-10 pointer-events-none"></div>
-                        <div class="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-slate-50 dark:from-[#0a0a0b] to-transparent z-10 pointer-events-none"></div>
-
-                        <!-- Marquee Track -->
-                        <div class="partner-marquee-wrap flex gap-8 items-center py-6 ark-3d-cards-container"
-                            style="width: max-content; animation: partner-marquee 16s linear infinite;">
-                            @foreach($privList as $logo)
-                                <div class="ark-3d-card shrink-0 h-24 px-8 py-3 flex items-center justify-center bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-md dark:shadow-zinc-950 backdrop-blur-md transition-all duration-300 hover:border-brand-red/70 hover:shadow-2xl dark:hover:shadow-brand-red/10 hover:scale-105">
-                                    @if($logo->url)
-                                        <a href="{{ $logo->url }}" target="_blank" rel="noopener noreferrer" title="{{ $logo->name }}" class="flex items-center justify-center h-full w-full ark-depth-layer">
-                                            <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
-                                                alt="{{ $logo->name ?? 'Partner Swasta ARK' }}"
-                                                class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-110">
-                                        </a>
-                                    @else
-                                        <img src="{{ Storage::disk('public')->url($logo->logo_path) }}" alt="{{ $logo->name ?? 'Partner Swasta ARK' }}"
-                                            title="{{ $logo->name }}"
-                                            class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-110 ark-depth-layer">
-                                    @endif
-                                </div>
-                            @endforeach
-                            @foreach($privList as $logo)
-                                <div class="ark-3d-card shrink-0 h-24 px-8 py-3 flex items-center justify-center bg-white/90 dark:bg-black/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md backdrop-blur-md transition-all duration-300 hover:border-brand-red/70 hover:shadow-2xl hover:scale-105" aria-hidden="true">
-                                    @if($logo->url)
-                                        <a href="{{ $logo->url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" class="flex items-center justify-center h-full w-full ark-depth-layer">
-                                            <img src="{{ Storage::disk('public')->url($logo->logo_path) }}"
-                                                alt="{{ $logo->name ?? 'Partner Swasta ARK' }}"
-                                                class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-110">
-                                        </a>
-                                    @else
-                                        <img src="{{ Storage::disk('public')->url($logo->logo_path) }}" alt="{{ $logo->name ?? 'Partner Swasta ARK' }}"
-                                            class="max-h-16 max-w-[200px] w-auto h-auto object-contain opacity-95 dark:opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-110 ark-depth-layer">
-                                    @endif
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            @endif
 
         </section>
 
@@ -462,7 +408,7 @@
                             Siap Mentransformasi Transportasi Kota Anda?
                         </h2>
                         <p class="mt-4 text-sm sm:text-base text-white/85 leading-relaxed font-light" data-i18n="home.ctaDesc">
-                            Diskusikan kebutuhan Intelligent Transportation System (ITS), ATCS, maupun VMS bersama tim teknis terkemuka PT Andalan Reka Karya.
+                            Diskusikan kebutuhan Intelligent Transportation System (ITS) bersama tim teknis terkemuka PT Andalan Reka Karya.
                         </p>
                     </div>
 

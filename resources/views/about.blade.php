@@ -212,18 +212,23 @@
                                         Manajemen Mutu yang menjadi bukti komitmen kami terhadap kualitas, kepuasan
                                         pelanggan, dan perbaikan berkelanjutan.</p>
 
-                                    <!-- Logo ISO 1 & 2 -->
-                                    <div class="flex items-center gap-4 mt-4 pt-4 border-t border-slate-200/80 dark:border-slate-800/80">
-                                        <div class="h-16 px-3 py-2 bg-slate-100 dark:bg-black/60 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center transition-all hover:scale-105">
-                                            <img src="{{ asset('images/iso1.png') }}" 
-                                                 alt="Logo ISO 1" 
-                                                 onerror="this.onerror=null; this.src='https://via.placeholder.com/120x60?text=Logo+ISO+1';" 
+                                    <!-- Logo Sertifikasi ISO & TKDN -->
+                                    <div class="flex items-center gap-3 mt-4 pt-4 border-t border-slate-200/80 dark:border-slate-800/80">
+                                        <div class="h-16 px-3 py-2 bg-white dark:bg-white/95 rounded-xl border border-slate-200 flex items-center justify-center transition-all hover:scale-105 shadow-sm">
+                                            <img src="{{ asset('images/iso-9001.png') }}" 
+                                                 alt="Logo ISO 9001" 
+                                                 onerror="this.onerror=null; this.src='{{ asset('images/iso1.png') }}';" 
                                                  class="max-h-12 w-auto object-contain">
                                         </div>
-                                        <div class="h-16 px-3 py-2 bg-slate-100 dark:bg-black/60 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center transition-all hover:scale-105">
-                                            <img src="{{ asset('images/iso2.png') }}" 
-                                                 alt="Logo ISO 2" 
-                                                 onerror="this.onerror=null; this.src='https://via.placeholder.com/120x60?text=Logo+ISO+2';" 
+                                        <div class="h-16 px-3 py-2 bg-white dark:bg-white/95 rounded-xl border border-slate-200 flex items-center justify-center transition-all hover:scale-105 shadow-sm">
+                                            <img src="{{ asset('images/iso-37001.png') }}" 
+                                                 alt="Logo ISO 37001" 
+                                                 onerror="this.onerror=null; this.src='{{ asset('images/iso2.png') }}';" 
+                                                 class="max-h-12 w-auto object-contain">
+                                        </div>
+                                        <div class="h-16 px-3 py-2 bg-white dark:bg-white/95 rounded-xl border border-slate-200 flex items-center justify-center transition-all hover:scale-105 shadow-sm">
+                                            <img src="{{ asset('images/tdkn.png') }}" 
+                                                 alt="Logo TKDN" 
                                                  class="max-h-12 w-auto object-contain">
                                         </div>
                                     </div>

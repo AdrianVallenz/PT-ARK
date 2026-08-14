@@ -19,7 +19,7 @@
                 <!-- Header -->
                 <div>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-100 dark:text-slate-100 uppercase">Logo Partner & Klien</h2>
-                    <p class="text-xs text-brand-light-grey mt-1">Upload logo partner instansi pemerintah dan mitra swasta untuk ditampilkan di beranda.</p>
+                    <p class="text-xs text-brand-light-grey mt-1">Upload logo partner instansi pemerintah untuk ditampilkan di beranda.</p>
                 </div>
 
                 <!-- Flash Message -->
@@ -52,23 +52,12 @@
                     <form method="POST" action="{{ route('admin.partner.store') }}" enctype="multipart/form-data" class="space-y-4" id="upload-partner-form">
                         @csrf
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <!-- Kategori Partner -->
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Kategori Mitra *</label>
-                                <select name="category" required class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-red transition">
-                                    <option value="instansi_pemerintah" {{ old('category') == 'instansi_pemerintah' ? 'selected' : '' }}>🏛️ Instansi Pemerintah & BUMN</option>
-                                    <option value="mitra_swasta" {{ old('category', 'mitra_swasta') == 'mitra_swasta' ? 'selected' : '' }}>💼 Mitra Swasta & Teknologi</option>
-                                </select>
-                            </div>
-
-                            <!-- Nama Partner -->
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Nama Partner / Instansi</label>
-                                <input type="text" name="name" placeholder="Contoh: Dishub Surakarta / PTV Group" 
-                                    class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-red transition placeholder-slate-600"
-                                    value="{{ old('name') }}">
-                            </div>
+                        <input type="hidden" name="category" value="instansi_pemerintah">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Nama Partner / Instansi</label>
+                            <input type="text" name="name" placeholder="Contoh: Dishub Surakarta" 
+                                class="w-full px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-red transition placeholder-slate-600"
+                                value="{{ old('name') }}">
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -168,11 +157,10 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                             @foreach($logos as $logo)
                                 <div class="group relative rounded-xl border border-slate-800/60 bg-slate-900/50 p-4 flex flex-col items-center gap-3 hover:border-brand-red/50 transition">
-                                    <!-- Kategori & Status badge -->
+                                    <!-- Status badge -->
                                     <div class="w-full flex items-center justify-between gap-2">
-                                        <span class="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider
-                                            {{ $logo->category === 'instansi_pemerintah' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30' : 'bg-purple-500/20 text-purple-300 border border-purple-500/30' }}">
-                                            {{ $logo->category === 'instansi_pemerintah' ? '🏛️ Instansi' : '💼 Swasta' }}
+                                        <span class="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                                            🏛️ Instansi
                                         </span>
                                         <span class="text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider
                                             {{ $logo->is_active ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-slate-700/60 text-slate-500 border border-slate-700' }}">
@@ -257,19 +245,10 @@
             @csrf
             @method('PUT')
 
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Kategori Mitra</label>
-                    <select id="edit-partner-category" name="category" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
-                        <option value="instansi_pemerintah">🏛️ Instansi Pemerintah</option>
-                        <option value="mitra_swasta">💼 Mitra Swasta</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Nama Partner</label>
-                    <input type="text" id="edit-partner-name" name="name" placeholder="Contoh: Dishub Surakarta" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
-                </div>
+            <input type="hidden" id="edit-partner-category" name="category" value="instansi_pemerintah">
+            <div>
+                <label class="block font-bold uppercase text-slate-350 tracking-wider mb-1">Nama Partner</label>
+                <input type="text" id="edit-partner-name" name="name" placeholder="Contoh: Dishub Surakarta" class="w-full px-4 py-2.5 rounded-lg glass-input text-sm focus:outline-none focus:border-brand-red">
             </div>
 
             <div>
@@ -337,7 +316,7 @@ const storageUrl = "{{ Storage::disk('public')->url('') }}";
 
 function openEditPartnerModal(logo) {
     document.getElementById('edit-partner-form').action = '/admin/partners/' + logo.id;
-    document.getElementById('edit-partner-category').value = logo.category || 'mitra_swasta';
+    document.getElementById('edit-partner-category').value = logo.category || 'instansi_pemerintah';
     document.getElementById('edit-partner-name').value = logo.name || '';
     document.getElementById('edit-partner-subtitle').value = logo.subtitle || logo.caption || '';
     document.getElementById('edit-partner-url').value = logo.url || '';

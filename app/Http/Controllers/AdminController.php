@@ -413,7 +413,7 @@ class AdminController extends Controller
 
         PartnerLogo::create([
             'name'                => $request->name,
-            'category'            => $request->category ?? 'mitra_swasta',
+            'category'            => $request->category ?? 'instansi_pemerintah',
             'logo_path'           => $path,
             'secondary_logo_path' => $secondaryPath,
             'subtitle'            => $request->subtitle,
@@ -459,7 +459,7 @@ class AdminController extends Controller
         }
 
         $logo->name       = $request->name;
-        $logo->category   = $request->category ?? 'mitra_swasta';
+        $logo->category   = $request->category ?? 'instansi_pemerintah';
         $logo->subtitle   = $request->subtitle;
         $logo->caption    = $request->subtitle;
         $logo->order      = $request->order ?? 0;
